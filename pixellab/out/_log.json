@@ -1,6 +1,67 @@
 {
- "time": "2026-12-28 19:09 UTC",
- "tasks": [],
+ "time": "2026-12-28 19:10 UTC",
+ "tasks": [
+  [
+   "bg3_train_1",
+   "완료",
+   1
+  ],
+  [
+   "bg3_town_1",
+   "완료",
+   1
+  ],
+  [
+   "bg3_forest_2",
+   "완료",
+   1
+  ],
+  [
+   "bg3_forest_1",
+   "완료",
+   1
+  ],
+  [
+   "bg3_town_2",
+   "완료",
+   1
+  ],
+  [
+   "bg3x_town_1",
+   "완료",
+   1
+  ],
+  [
+   "bg3x_town_2",
+   "완료",
+   1
+  ],
+  [
+   "bg3x_forest_2",
+   "완료",
+   1
+  ],
+  [
+   "bg3x_forest_1",
+   "완료",
+   1
+  ],
+  [
+   "bg3x_train_1",
+   "완료",
+   1
+  ],
+  [
+   "bg3x_train_2",
+   "완료",
+   1
+  ],
+  [
+   "bg3_train_2",
+   "완료",
+   1
+  ]
+ ],
  "balance_raw": {
   "credits": {
    "type": "usd",
@@ -10,10 +71,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 15498.0,
+   "generations": 15432.0,
    "total": 20000.0
   }
  },
  "before": 15498.0,
- "result": "확인만 했습니다. 생성 없음."
+ "after": 15432.0,
+ "used": 66.0,
+ "result": "끝. 남은 횟수 15432.0, 사용 66.0"
 }
