@@ -6,135 +6,135 @@
   "lines": [
    {
     "id": "intro_006",
-    "text": "[hopeful, quietly] 좋아. 오늘도 가 볼까."
+    "text": "[quietly] [hopeful] 좋아. 오늘도 가 볼까."
    },
    {
     "id": "intro_008",
-    "text": "[polite, shy] 제가 갈 수 있는 의뢰가 있을까요?"
+    "text": "[shy] [polite] 제가 갈 수 있는 의뢰가 있을까요?"
    },
    {
     "id": "intro_012",
-    "text": "[gentle, good-natured] 질릴 만큼 잘하게 되면, 그때 생각해 볼게요."
+    "text": "[gentle] [shy] 질릴 만큼 잘하게 되면, 그때 생각해 볼게요."
    },
    {
     "id": "intro_015",
-    "text": "[hesitant, small voice] ...물약 주세요."
+    "text": "[hesitant] [softly] ...물약 주세요."
    },
    {
     "id": "intro_018",
-    "text": "[pleading, polite] 조금만 더 쓸 수 있게 해 주세요."
+    "text": "[pleading] [polite] 조금만 더 쓸 수 있게 해 주세요."
    },
    {
     "id": "intro_022",
-    "text": "[exhausted, counting under his breath] 구백구십팔... 구백구십구... 천...!"
+    "text": "[exhausted] [breathless] 구백구십팔... 구백구십구... 천...!"
    },
    {
     "id": "intro_027",
-    "text": "[panting, tired but happy] 헉... 헉... 그래도, 오늘은 세 마리나 잡았어."
+    "text": "[panting] [tired] [happy] 헉... 헉... 그래도, 오늘은 세 마리나 잡았어."
    },
    {
     "id": "intro_031",
-    "text": "[tired, softly] ...다녀왔습니다."
+    "text": "[tired] [softly] ...다녀왔습니다."
    },
    {
     "id": "intro_033",
-    "text": "[wistful, quietly] 언젠가는 나도, 깊은 곳까지 갈 수 있을까."
+    "text": "[wistful] [softly] 언젠가는 나도, 깊은 곳까지 갈 수 있을까."
    },
    {
     "id": "intro_035",
-    "text": "[quiet, praying] 강해지게 해 달라고는 안 할게요."
+    "text": "[softly] [sincere] 강해지게 해 달라고는 안 할게요."
    },
    {
     "id": "intro_036",
-    "text": "[lonely, hesitant] 그냥... 같이 걸을 사람이 한 명만 있었으면 좋겠어요."
+    "text": "[lonely] [hesitant] 그냥... 같이 걸을 사람이 한 명만 있었으면 좋겠어요."
    },
    {
     "id": "intro_040",
-    "text": "[startled, stammering] 저, 저요? 저는... 약한데요."
+    "text": "[startled] [nervous] 저, 저요? 저는... 약한데요."
    },
    {
     "id": "intro_048",
-    "text": "[whispers, moved] 이런 게... 동료구나."
+    "text": "[whispers] [moved] 이런 게... 동료구나."
    },
    {
     "id": "intro_050",
-    "text": "[confused] 네?"
+    "text": "[confused] [softly] 네?"
    },
    {
     "id": "intro_053",
-    "text": "[eager, bright] 가방 더 들 수 있어요! 저 주세요!"
+    "text": "[eager] [bright] 가방 더 들 수 있어요! 저 주세요!"
    },
    {
     "id": "intro_056",
-    "text": "[shy, hopeful] 저, 언젠가 제일 깊은 층을 보고 싶어요."
+    "text": "[shy] [hopeful] 저, 언젠가 제일 깊은 층을 보고 싶어요."
    },
    {
     "id": "intro_060",
-    "text": "[whispers, nervous] 무섭다. 하지만, 이제 혼자가 아니니까."
+    "text": "[whispers] [nervous] 무섭다. 하지만, 이제 혼자가 아니니까."
    },
    {
     "id": "intro_068",
-    "text": "[confused, small voice] ...네?"
+    "text": "[confused] [softly] ...네?"
    },
    {
     "id": "intro_070",
-    "text": "[weak, in pain, shocked] 왜... 대장..."
+    "text": "[weak voice] [in pain] [shocked] 왜... 대장..."
    },
    {
     "id": "intro_076",
-    "text": "[weak, bitter laugh] 하... 괴물도... 안 쳐다보네."
+    "text": "[weak voice] [bitter] 하... 괴물도... 안 쳐다보네."
    },
    {
     "id": "intro_077",
-    "text": "[whispers, trembling, on the verge of tears] ...살고 싶어."
+    "text": "[whispers] [trembling voice] [crying] ...살고 싶어."
    },
    {
     "id": "intro_083",
-    "text": "[weak, puzzled] ...반지?"
+    "text": "[weak voice] [puzzled] ...반지?"
    },
    {
     "id": "intro_085",
-    "text": "[very weak, fading] 신사에서... 그런 소원은... 빌지 말 걸."
+    "text": "[very weak voice] [breathless] [sad] 신사에서... 그런 소원은... 빌지 말 걸."
    },
    {
     "id": "intro_088",
-    "text": "[faint, barely conscious] ...누구..."
+    "text": "[very weak voice] [whispers] ...누구..."
    },
    {
     "id": "intro_091",
-    "text": "[trembling, suppressed anger] ......억울해."
+    "text": "[trembling voice] [suppressed anger] ......억울해."
    },
    {
     "id": "intro_094",
-    "text": "[faint, resolved] ...좋아."
+    "text": "[weak voice] [resolved] ...좋아."
    },
    {
     "id": "intro_095",
-    "text": "[quiet, determined] 받아들일게."
+    "text": "[quietly] [determined] 받아들일게."
    },
    {
     "id": "intro_097",
-    "text": "[whispers, disbelief] ...살아 있어?"
+    "text": "[whispers] [disbelief] ...살아 있어?"
    },
    {
     "id": "intro_100",
-    "text": "[panicked, struggling] 뭐야, 이거... 안 빠져!"
+    "text": "[panicked] [breathless] 뭐야, 이거... 안 빠져!"
    },
    {
     "id": "intro_102",
-    "text": "[shouting, frightened] 당신, 대체 뭐야?"
+    "text": "[shouting] [frightened] 당신, 대체 뭐야?"
    },
    {
     "id": "intro_104",
-    "text": "[sighs, self-mocking] 칼도 없고, 배낭은 텅 비었고."
+    "text": "[sighs] [self mocking] 칼도 없고, 배낭은 텅 비었고."
    },
    {
     "id": "intro_105",
-    "text": "[quiet, steadying himself] ...그래도, 걸을 수는 있잖아."
+    "text": "[quietly] [steady] ...그래도, 걸을 수는 있잖아."
    },
    {
     "id": "intro_106",
-    "text": "[low, determined] 나가자. 나가서 다시 만나자. 다섯 명 전부."
+    "text": "[low voice] [determined] [slowly] 나가자. 나가서 다시 만나자. 다섯 명 전부."
    },
    {
     "id": "first_death_005",
@@ -209,175 +209,175 @@
   "lines": [
    {
     "id": "intro_000",
-    "text": "던전이 세상 곳곳에 입을 벌린 시대."
+    "text": "[deep voice] [slowly] 던전이 세상 곳곳에 입을 벌린 시대."
    },
    {
     "id": "intro_001",
-    "text": "사람들은 그 어둠 속으로 들어가 돈과 이름을 얻었다."
+    "text": "[slowly] [solemn] 사람들은 그 어둠 속으로 들어가 돈과 이름을 얻었다."
    },
    {
     "id": "intro_002",
-    "text": "물론, 모두가 그런 것은 아니었다."
+    "text": "[quietly] [wry] 물론, 모두가 그런 것은 아니었다."
    },
    {
     "id": "intro_003",
-    "text": "대륙 끝자락의 작은 모험가 마을."
+    "text": "[calm] [storytelling] 대륙 끝자락의 작은 모험가 마을."
    },
    {
     "id": "intro_004",
-    "text": "이곳에 한 청년이 살았다. 가족도, 친구도 없었다."
+    "text": "[softly] [lonely] 이곳에 한 청년이 살았다. 가족도, 친구도 없었다."
    },
    {
     "id": "intro_005",
-    "text": "가진 것이라고는 낡은 배낭 하나와, 남아도는 시간뿐."
+    "text": "[softly] [wistful] 가진 것이라고는 낡은 배낭 하나와, 남아도는 시간뿐."
    },
    {
     "id": "intro_010",
-    "text": "그의 등급은 맨 아래. 삼 년째 그대로였다."
+    "text": "[quietly] [matter of fact] 그의 등급은 맨 아래. 삼 년째 그대로였다."
    },
    {
     "id": "intro_014",
-    "text": "동전 몇 닢. 빵을 사거나, 물약을 사거나. 둘 중 하나였다."
+    "text": "[quietly] [slowly] 동전 몇 닢. 빵을 사거나, 물약을 사거나. 둘 중 하나였다."
    },
    {
     "id": "intro_016",
-    "text": "배는 내일도 고프겠지만, 목숨은 내일이 없으니까."
+    "text": "[wry] [warmly] 배는 내일도 고프겠지만, 목숨은 내일이 없으니까."
    },
    {
     "id": "intro_020",
-    "text": "해가 지면 훈련장으로 갔다."
+    "text": "[calm] [quietly] 해가 지면 훈련장으로 갔다."
    },
    {
     "id": "intro_021",
-    "text": "남들이 술잔을 들 때, 그는 맨주먹을 휘둘렀다."
+    "text": "[quietly] [firm] 남들이 술잔을 들 때, 그는 맨주먹을 휘둘렀다."
    },
    {
     "id": "intro_023",
-    "text": "천 번을 휘둘러도, 재능 있는 사람의 열 번을 따라가지 못했다."
+    "text": "[sad] [slowly] 천 번을 휘둘러도, 재능 있는 사람의 열 번을 따라가지 못했다."
    },
    {
     "id": "intro_024",
-    "text": "갈 수 있는 던전은 늘 가장 얕은 곳이었다."
+    "text": "[quietly] [resigned] 갈 수 있는 던전은 늘 가장 얕은 곳이었다."
    },
    {
     "id": "intro_025",
-    "text": "슬라임 한 마리에 온 힘을 다하고,"
+    "text": "[storytelling] [slowly] 슬라임 한 마리에 온 힘을 다하고,"
    },
    {
     "id": "intro_026",
-    "text": "생쥐 두 마리에 도망쳐 나오는 날도 있었다."
+    "text": "[wry] [softly] 생쥐 두 마리에 도망쳐 나오는 날도 있었다."
    },
    {
     "id": "intro_028",
-    "text": "비가 오는 날에도 그는 걸었다."
+    "text": "[softly] [slowly] 비가 오는 날에도 그는 걸었다."
    },
    {
     "id": "intro_029",
-    "text": "쉬어도 될 만큼, 강하지 않았으니까."
+    "text": "[quietly] [sad] 쉬어도 될 만큼, 강하지 않았으니까."
    },
    {
     "id": "intro_030",
-    "text": "삐걱거리는 다락방. 돌아와도 반겨 주는 사람은 없었다."
+    "text": "[softly] [lonely] 삐걱거리는 다락방. 돌아와도 반겨 주는 사람은 없었다."
    },
    {
     "id": "intro_032",
-    "text": "대답은 없었다. 늘 그랬듯이."
+    "text": "[quietly] [sad] [slowly] 대답은 없었다. 늘 그랬듯이."
    },
    {
     "id": "intro_034",
-    "text": "쉬는 날에는 언덕 위 신사에 들렀다."
+    "text": "[calm] [softly] 쉬는 날에는 언덕 위 신사에 들렀다."
    },
    {
     "id": "intro_037",
-    "text": "그 소원이 닿은 걸까. 어느 날, 길드가 술렁였다."
+    "text": "[curious] [quietly] 그 소원이 닿은 걸까. 어느 날, 길드가 술렁였다."
    },
    {
     "id": "intro_044",
-    "text": "태어나서 처음으로, 동료가 생겼다."
+    "text": "[warmly] [moved] 태어나서 처음으로, 동료가 생겼다."
    },
    {
     "id": "intro_045",
-    "text": "그날 밤, 그는 처음으로 누군가와 잔을 부딪쳤다."
+    "text": "[warmly] [softly] 그날 밤, 그는 처음으로 누군가와 잔을 부딪쳤다."
    },
    {
     "id": "intro_052",
-    "text": "며칠을 함께 걸었다."
+    "text": "[calm] [warmly] 며칠을 함께 걸었다."
    },
    {
     "id": "intro_055",
-    "text": "모닥불 앞에서, 그는 처음으로 꿈을 이야기했다."
+    "text": "[warmly] [softly] 모닥불 앞에서, 그는 처음으로 꿈을 이야기했다."
    },
    {
     "id": "intro_058",
-    "text": "대장의 눈은 웃고 있지 않았다."
+    "text": "[ominous] [quietly] 대장의 눈은 웃고 있지 않았다."
    },
    {
     "id": "intro_059",
-    "text": "[ominous, slow] 이름 없는 깊은 던전. 돌아온 사람이 거의 없다는 곳."
+    "text": "[ominous] [slowly] 이름 없는 깊은 던전. 돌아온 사람이 거의 없다는 곳."
    },
    {
     "id": "intro_062",
-    "text": "지하 육 층. 팔 층. 그리고 십 층."
+    "text": "[ominous] [slowly] 지하 육 층. 팔 층. 그리고 십 층."
    },
    {
     "id": "intro_063",
-    "text": "그가 평생 와 본 적 없는 깊이였다."
+    "text": "[quietly] [tense] 그가 평생 와 본 적 없는 깊이였다."
    },
    {
     "id": "intro_069",
-    "text": "[quiet, tense] 가슴에 뜨거운 것이 스쳤다. 대장의 칼이었다."
+    "text": "[tense] [quietly] 가슴에 뜨거운 것이 스쳤다. 대장의 칼이었다."
    },
    {
     "id": "intro_074",
-    "text": "발소리가 멀어졌다. 횃불도 함께."
+    "text": "[quietly] [slowly] [desolate] 발소리가 멀어졌다. 횃불도 함께."
    },
    {
     "id": "intro_075",
-    "text": "괴물들조차 쓰러진 그를 그냥 지나쳤다."
+    "text": "[bleak] [quietly] 괴물들조차 쓰러진 그를 그냥 지나쳤다."
    },
    {
     "id": "intro_078",
-    "text": "벽을 짚고, 한 걸음. 또 한 걸음."
+    "text": "[slowly] [strained] 벽을 짚고, 한 걸음. 또 한 걸음."
    },
    {
     "id": "intro_079",
-    "text": "다시 짚으려던 벽이, 거기에 없었다."
+    "text": "[tense] [quietly] 다시 짚으려던 벽이, 거기에 없었다."
    },
    {
     "id": "intro_080",
-    "text": "[breathless] 떨어졌다. 끝도 없이."
+    "text": "[breathless] [tense] 떨어졌다. 끝도 없이."
    },
    {
     "id": "intro_081",
-    "text": "얼마나 지났을까."
+    "text": "[quietly] [slowly] 얼마나 지났을까."
    },
    {
     "id": "intro_082",
-    "text": "눈앞에 얼굴 없는 석상이 서 있었다. 두 손에 무언가를 받쳐 든 채."
+    "text": "[ominous] [whispers] 눈앞에 얼굴 없는 석상이 서 있었다. 두 손에 무언가를 받쳐 든 채."
    },
    {
     "id": "intro_084",
-    "text": "떨리는 손으로 반지를 쥐었다. 이상하게 따뜻했다."
+    "text": "[quietly] [mysterious] 떨리는 손으로 반지를 쥐었다. 이상하게 따뜻했다."
    },
    {
     "id": "intro_086",
-    "text": "[very soft, slow] 몸에서 온기가 빠져나갔다. 그는 천천히 눈을 감았다."
+    "text": "[softly] [slowly] [sad] 몸에서 온기가 빠져나갔다. 그는 천천히 눈을 감았다."
    },
    {
     "id": "intro_096",
-    "text": "흐릿한 빛. 차가운 돌바닥."
+    "text": "[quietly] [hazy] [slowly] 흐릿한 빛. 차가운 돌바닥."
    },
    {
     "id": "intro_098",
-    "text": "가슴의 상처가 없었다. 피도 멎어 있었다."
+    "text": "[quietly] [amazed] 가슴의 상처가 없었다. 피도 멎어 있었다."
    },
    {
     "id": "intro_099",
-    "text": "그리고 쥐고 있던 반지가, 어느새 손가락에 끼워져 있었다."
+    "text": "[ominous] [slowly] 그리고 쥐고 있던 반지가, 어느새 손가락에 끼워져 있었다."
    },
    {
     "id": "intro_103",
-    "text": "대답은 없었다."
+    "text": "[quietly] [cold] 대답은 없었다."
    },
    {
     "id": "first_death_000",
@@ -460,27 +460,27 @@
   "lines": [
    {
     "id": "intro_087",
-    "text": "[deep, slow, whispering] 약한 자여."
+    "text": "[deep voice] [whispers] [slowly] 약한 자여."
    },
    {
     "id": "intro_089",
-    "text": "[deep, slow, soothing yet cruel] 버려졌구나. 배신당했구나. 그리고 곧, 잊히겠지."
+    "text": "[deep voice] [slowly] [soothing] [cruel] 버려졌구나. 배신당했구나. 그리고 곧, 잊히겠지."
    },
    {
     "id": "intro_090",
-    "text": "[low, tempting] 억울한가?"
+    "text": "[low voice] [tempting] [slowly] 억울한가?"
    },
    {
     "id": "intro_092",
-    "text": "[deep, solemn] 복수를 도와주마, 약한 자여. 나를 받아들여라."
+    "text": "[deep voice] [solemn] [slowly] 복수를 도와주마, 약한 자여. 나를 받아들여라."
    },
    {
     "id": "intro_093",
-    "text": "[deep, solemn, slow] 그러면 너는, 죽음의 속박에서 벗어나리라."
+    "text": "[deep voice] [solemn] [slowly] 그러면 너는, 죽음의 속박에서 벗어나리라."
    },
    {
     "id": "intro_101",
-    "text": "[deep, calm, indifferent] 그 반지는 네 영혼에 귀속되었다. 누구도 벗길 수 없다."
+    "text": "[deep voice] [calm] [indifferent] 그 반지는 네 영혼에 귀속되었다. 누구도 벗길 수 없다."
    },
    {
     "id": "first_death_001",
@@ -523,19 +523,19 @@
   "lines": [
    {
     "id": "intro_007",
-    "text": "[warm, cheerful] 어서 오세요. 아, 오늘도 제일 먼저 오셨네요."
+    "text": "[warmly] [cheerful] 어서 오세요. 아, 오늘도 제일 먼저 오셨네요."
    },
    {
     "id": "intro_009",
-    "text": "[hesitant, apologetic] 음... 지하 일 층 슬라임 청소가 남아 있어요."
+    "text": "[hesitant] [apologetic] 음... 지하 일 층 슬라임 청소가 남아 있어요."
    },
    {
     "id": "intro_013",
-    "text": "[worried, softly] ...조심히 다녀오세요. 꼭요."
+    "text": "[worried] [softly] ...조심히 다녀오세요. 꼭요."
    },
    {
     "id": "intro_038",
-    "text": "[flustered, excited whisper] 저, 저분들 '붉은 매' 탐험대예요! 은 등급이요!"
+    "text": "[whispers] [excited] [nervous] 저, 저분들 '붉은 매' 탐험대예요! 은 등급이요!"
    },
    {
     "id": "ending_005",
@@ -554,27 +554,27 @@
   "lines": [
    {
     "id": "intro_039",
-    "text": "[calm, confident] 거기 너. 늘 여기 있던데, 시간 있나?"
+    "text": "[calm] [confident] 거기 너. 늘 여기 있던데, 시간 있나?"
    },
    {
     "id": "intro_041",
-    "text": "[casual, slightly cold] 상관없어. 짐을 들 손이 하나 필요하거든."
+    "text": "[casual] [cold] 상관없어. 짐을 들 손이 하나 필요하거든."
    },
    {
     "id": "intro_057",
-    "text": "[long pause, flat] ...그래. 곧 보게 될 거다."
+    "text": "[long pause] [flat] [cold] ...그래. 곧 보게 될 거다."
    },
    {
     "id": "intro_061",
-    "text": "[commanding, low] 들어간다. 뒤처지지 마."
+    "text": "[low voice] [commanding] 들어간다. 뒤처지지 마."
    },
    {
     "id": "intro_067",
-    "text": "[calm, chilling] 미끼가 하나 있으면 되겠군."
+    "text": "[calm] [chilling] 미끼가 하나 있으면 되겠군."
    },
    {
     "id": "intro_071",
-    "text": "[cold, emotionless] 원망하려거든, 약한 너를 원망해라."
+    "text": "[cold] [emotionless] 원망하려거든, 약한 너를 원망해라."
    },
    {
     "id": "meet_leader_000",
@@ -597,15 +597,15 @@
   "lines": [
    {
     "id": "intro_042",
-    "text": "[smirking, casual] 잘 부탁해, 신입."
+    "text": "[playful] [casual] 잘 부탁해, 신입."
    },
    {
     "id": "intro_054",
-    "text": "[amused, dry] 열심이네."
+    "text": "[amused] [dry] 열심이네."
    },
    {
     "id": "intro_072",
-    "text": "[awkward, avoiding eyes] 미안하게 됐다. 뭐... 처음도 아니라서."
+    "text": "[awkward] [quietly] 미안하게 됐다. 뭐... 처음도 아니라서."
    },
    {
     "id": "meet_thief_000",
@@ -628,11 +628,11 @@
   "lines": [
    {
     "id": "intro_043",
-    "text": "[calm, kind] 무리하진 마. 뒤는 우리가 볼게."
+    "text": "[calm] [kind] 무리하진 마. 뒤는 우리가 볼게."
    },
    {
     "id": "intro_073",
-    "text": "[quietly, guilty] ...뒤돌아보지 마. 가자."
+    "text": "[quietly] [guilty] ...뒤돌아보지 마. 가자."
    },
    {
     "id": "meet_archer_000",
@@ -655,11 +655,11 @@
   "lines": [
    {
     "id": "intro_046",
-    "text": "[loud, laughing] 마셔, 마셔! 오늘은 대장이 산다!"
+    "text": "[laughs] [loud] [cheerful] 마셔, 마셔! 오늘은 대장이 산다!"
    },
    {
     "id": "intro_064",
-    "text": "[shouting, panicked] 대장! 뒤에서 몰려온다! 너무 많아!"
+    "text": "[shouting] [panicked] 대장! 뒤에서 몰려온다! 너무 많아!"
    },
    {
     "id": "meet_guard_000",
@@ -682,11 +682,11 @@
   "lines": [
    {
     "id": "intro_047",
-    "text": "[annoyed, mumbling] 시끄러워... 술은 조용히 마시는 거야."
+    "text": "[annoyed] [mumbling] 시끄러워... 술은 조용히 마시는 거야."
    },
    {
     "id": "intro_065",
-    "text": "[breathless, cold] 마나가 없어. 이대로면 전멸이야."
+    "text": "[breathless] [cold] 마나가 없어. 이대로면 전멸이야."
    },
    {
     "id": "meet_mage_000",
@@ -709,15 +709,15 @@
   "lines": [
    {
     "id": "intro_011",
-    "text": "[gruff, teasing] 또 슬라임이냐? 질리지도 않나 보군."
+    "text": "[gruff] [teasing] 또 슬라임이냐? 질리지도 않나 보군."
    },
    {
     "id": "intro_049",
-    "text": "[low, serious] 이봐, 꼬맹이. 저 녀석들이 전에 데려간 짐꾼은 어디 갔는지, 물어봤나?"
+    "text": "[low voice] [serious] 이봐, 꼬맹이. 저 녀석들이 전에 데려간 짐꾼은 어디 갔는지, 물어봤나?"
    },
    {
     "id": "intro_051",
-    "text": "[sighs] ...아니다. 술이나 마셔라."
+    "text": "[sighs] [resigned] ...아니다. 술이나 마셔라."
    }
   ]
  },
@@ -728,11 +728,11 @@
   "lines": [
    {
     "id": "intro_017",
-    "text": "[gruff, clicking tongue] 이 칼, 또 이가 나갔구먼."
+    "text": "[gruff] [sighs] 이 칼, 또 이가 나갔구먼."
    },
    {
     "id": "intro_019",
-    "text": "[gruff but kind] 칼보다 네가 먼저 부러지겠다. 쉬엄쉬엄 해라."
+    "text": "[gruff] [warmly] 칼보다 네가 먼저 부러지겠다. 쉬엄쉬엄 해라."
    }
   ]
  }
