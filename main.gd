@@ -107,7 +107,13 @@ func _notification(w: int) -> void:
 	if w == NOTIFICATION_APPLICATION_PAUSED: AudioServer.set_bus_mute(0, true)
 	if w == NOTIFICATION_APPLICATION_RESUMED: AudioServer.set_bus_mute(0, false)
 	if w in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_FOCUS_OUT]: save_run()
-	if w == NOTIFICATION_WM_GO_BACK_REQUEST and scr == "play" and not cutx.on(): pop = "" if pop != "" else "menu"
+	if w == NOTIFICATION_WM_GO_BACK_REQUEST: back()
+func back() -> void: # 폰의 뒤로 가기: 한 단계씩만 물러난다. 이야기 장면에서는 실수로 꺼지지 않게 아무 일도 없다
+	if cutx == null or cutx.on() or scr == "dead": return
+	if pop != "": pop = ""
+	elif scr == "play": pop = "menu"
+	elif scr == "title": save_meta(); get_tree().quit()
+	else: scr = "title" if scr in ["mode", "help"] else "mode"; sure = ""
 
 func start_run() -> void:
 	s = Sim.new(); var cfg := md.duplicate(); cfg.mode = mode; s.new_run(randi() % 1000000000, cfg)
@@ -1006,6 +1012,7 @@ func d_title() -> void:
 		if k == 1 and meta.runs: l2 = "최고 %d턴 · 지하 %d층" % [meta.best, meta.deep]
 		txt(x + 66, y + 35, l1, Color("c9bba6"), 0, 9); txt(x + 66, y + 50, l2, GOLD, 0, 9); y += 82
 	tbtn(Rect2(x, y, 76, 32), "하는 법", "help"); sbtn(Rect2(x + 80, y, 62, 32), "sfx"); sbtn(Rect2(x + 146, y, 58, 32), "bgm")
+	txt(UL + 10, UV.y - 16, "v" + str(ProjectSettings.get_setting("application/config/version")), Color("5e566a"), 0, 9)
 func sbtn(r: Rect2, k: String) -> void: # 소리 켜고 끄기
 	var on: bool = snd.on[k]; btn(r, k); mid(r, {"sfx": "효과음", "bgm": "음악"}[k] + (" 켬" if on else " 끔"), INK if on else DIM, 9)
 func d_mode() -> void:

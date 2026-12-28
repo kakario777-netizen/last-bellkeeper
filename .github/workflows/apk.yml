@@ -1,0 +1,84 @@
+name: APK 빌드
+# build.txt 를 바꿔 올릴 때만 돈다(코드를 고칠 때마다 돌지 않는다).
+# 서명 키가 Secrets 에 있으면 릴리스까지, 없으면 시험 빌드만 하고 릴리스는 만들지 않는다.
+on:
+  push:
+    branches: [main]
+    paths: ['build.txt']
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: apk, cancel-in-progress: true }
+env: { GODOT: 4.4.1 }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: 고도 받아 두기
+        id: gd
+        uses: actions/cache@v4
+        with: { path: ~/gd, key: 'godot-4.4.1-android' }
+      - name: 고도 받기
+        if: steps.gd.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/gd && cd ~/gd
+          B=https://github.com/godotengine/godot/releases/download/${GODOT}-stable
+          curl -fsSLo e.zip $B/Godot_v${GODOT}-stable_linux.x86_64.zip
+          curl -fsSLo t.zip $B/Godot_v${GODOT}-stable_export_templates.tpz
+          unzip -q e.zip && mv Godot_v${GODOT}-stable_linux.x86_64 godot && chmod +x godot
+          unzip -qj t.zip templates/android_release.apk templates/android_debug.apk templates/version.txt
+          rm e.zip t.zip; ls -la
+      - name: 고도 설치
+        run: |
+          T=~/.local/share/godot/export_templates/${GODOT}.stable; mkdir -p $T ~/.config/godot
+          cp ~/gd/*.apk ~/gd/version.txt $T/; sudo cp ~/gd/godot /usr/local/bin/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > ~/.config/godot/editor_settings-4.4.tres
+      - name: 빌드
+        id: b
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: dungeon
+        run: |
+          V=0.1.${{ github.run_number }}; echo "v=$V" >> $GITHUB_OUTPUT
+          sed -i "s/^version\/code=.*/version\/code=${{ github.run_number }}/; s/^version\/name=.*/version\/name=\"$V\"/" export_presets.cfg
+          sed -i "s/^config\/version=.*/config\/version=\"$V\"/" project.godot
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/release.jks"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -di > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"; export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$KEYSTORE_PASSWORD"
+            echo "real=true" >> $GITHUB_OUTPUT
+          else
+            keytool -genkeypair -keystore "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" -storepass testtest -keypass testtest -alias dungeon -keyalg RSA -keysize 2048 -validity 30 -dname "CN=test"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=testtest; echo "real=false" >> $GITHUB_OUTPUT
+          fi
+          godot --headless --import 2>&1 | grep -E "SCRIPT ERROR|Parse Error" && exit 1 || true
+          mkdir -p build; A=build/dungeon-$V.apk
+          godot --headless --export-release Android "$A" 2>&1 | tail -30
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          {
+            echo "빌드 $V"; ls -la "$A"
+            $BT/apksigner verify --print-certs "$A" | grep -E "SHA-256|DN"
+            $BT/aapt dump badging "$A" | grep -E "^package|sdkVersion|targetSdk|application-label:|native-code|screenOrient|uses-permission" || true
+            echo "안에 든 것: 목소리 $(unzip -l $A | grep -c 'voice.*oggvorbisstr\|intro_.*oggvorbisstr') / 소리 $(unzip -l $A | grep -c oggvorbisstr) / 도구 $(unzip -l $A | grep -cE 'pixellab|tools/' || true)"
+          } 2>&1 | tee build/정보.txt
+          test -s "$A"
+      - name: 릴리스
+        if: steps.b.outputs.real == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.b.outputs.v }}
+          name: 던전에서 살아남는 법 ${{ steps.b.outputs.v }}
+          body_path: build.txt
+          files: build/dungeon-${{ steps.b.outputs.v }}.apk
+          make_latest: true
+      - name: 결과 적기
+        if: always()
+        run: |
+          mkdir -p .build; cp build/정보.txt .build/info.txt 2>/dev/null || echo "실패" > .build/info.txt
+          echo "실행 ${{ github.run_number }} · ${{ job.status }} · 릴리스 ${{ steps.b.outputs.real }}" >> .build/info.txt
+          git checkout -q -- project.godot export_presets.cfg
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -f .build/info.txt && git commit -qm "빌드 결과 [skip ci]" && git pull -q --rebase && git push -q || true

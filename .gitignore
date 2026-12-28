@@ -4,3 +4,4 @@
 *.apk
 shots/
 __pycache__/
+build/
