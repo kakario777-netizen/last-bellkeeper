@@ -31,11 +31,31 @@ put(m,[(11+o,19),(11+o,20),(11+o,21),(12+o,21)],C)
 put(m,[(11+o,19),(12+o,19),(11+o,20),(12+o,20)],K); put(m,[(8+o,21)],C); put(m,[(9+o,21)],K)
 put(m,[(13+o,21),(14+o,21)],B)
 sv('shroom',south=op('mv_shroom','south'),north=op('mv_shroom','north'),west=m,east=ImageOps.mirror(m))
-# 해골 뒷모습: 투구 뒤에 생긴 눈구멍을 막고 둥근 뒤통수로
-b=op('mv_skel','north'); o=2
-for x in range(5,21): b.putpixel((x+o,13),K)
-for y,(l,r) in {14:(7,19),15:(7,19),16:(6,20),17:(7,19)}.items():
-    for x in range(l,r+1): b.putpixel((x+o,y),h('effbff') if x<14 and y<17 else h('c3e0f3') if x<17 and y<17 else h('9db7cf'))
-for x in range(7,21): b.putpixel((x+o,18),K)
-sv('skel',south=op('mv_skel','south'),north=b,west=op('mv_skel','west'),east=op('mv_skel','east'))
-for n,src in(('hero','hero_n44'),('rat','mv_rat'),('bat','mv_bat2')): sv(n,**{d:op(src,d) for d in('south','north','west','east')})
+Z=(0,0,0,0)
+# 모험가: 옆모습 소매 구멍 메우기, 삐져나온 점 정리
+m=op('hero_n44','west'); put(m,[(15,21),(15,22)],h('c2ab6b')); put(m,[(24,20)],K); put(m,[(24,13)],Z)
+sv('hero',south=op('hero_n44','south'),north=op('hero_n44','north'),west=m,east=ImageOps.mirror(m))
+# 생쥐: 끊긴 꼬리 끝 정리
+m=op('g_rat4_6','south'); put(m,[(2,11),(3,12),(3,13),(4,13)],Z)
+w=op('g_rat4_6','west'); sv('rat',south=m,north=op('g_rat4_6','north'),west=w,east=ImageOps.mirror(w))
+# 박쥐: 옆모습 날개 끝 부스러기 정리
+w=op('g_bat4_4','west'); put(w,[(11,25)],Z); put(w,[(18,26)],K); put(w,[(x,y) for x in range(16,22) for y in(27,28)],Z)
+put(w,[(x,y) for x in range(12,21) for y in range(1,5)],Z); put(w,[(16,5),(17,5)],K)
+sv('bat',south=op('g_bat4_4','south'),north=op('g_bat4_4','north'),west=w,east=ImageOps.mirror(w))
+w=op('g_skel4_1','west'); sv('skel',south=op('g_skel4_1','south'),north=op('g_skel4_1','north'),west=w,east=ImageOps.mirror(w))
+# --- 검수: 방향끼리 키·폭 차이, 떨어진 점, 반투명, 가장자리
+for n in('hero','slime','rat','bat','skel','shroom'):
+    hs=[]
+    for d in('south','west','north','east'):
+        im=Image.open(f'pixellab/fix/{n}/{d}.png'); b=im.getbbox(); hs.append(b); px=im.load()
+        on={(x,y) for x in range(32) for y in range(32) if px[x,y][3]}; semi=sum(0<px[x,y][3]<255 for x,y in on); comps=[]
+        while on:
+            st=[on.pop()];c=1
+            while st:
+                x,y=st.pop()
+                for a in(-1,0,1):
+                    for e in(-1,0,1):
+                        if (x+a,y+e) in on: on.remove((x+a,y+e)); st.append((x+a,y+e)); c+=1
+            comps.append(c)
+        if len(comps)>1 or semi or min(b[0],b[1])<0 or b[2]>32: print('확인',n,d,'조각',sorted(comps),'반투명',semi)
+    print(n,'키',[b[3]-b[1] for b in hs],'폭',[b[2]-b[0] for b in hs],'발밑',[b[3] for b in hs])
