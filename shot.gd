@@ -43,11 +43,41 @@ func story() -> void: # 인트로 모든 줄을 한 장씩 + 스토리 화면들
 			if m.s.pend.get("k", "") == "scene": break
 		m.s.ev.clear(); m._enter(); await process_frame; await process_frame; m.cutx.t = 5; await snap("42_meet_" + q[0]); m.cutx.t = 5; m.cutx.end()
 		for z in 200:
-			if m.s.dead or not m.s.zone.is_empty() or m.s.pend.get("k", "") == "scene": break
+			if m.s.dead or m.s.zone.size() or m.s.pend.get("k", "") == "scene": break
 			Bot.step(m.s)
 		m.s.ev.clear(); m.sync(); m.cutx.id = ""; m.tl = []; m.tend = 0
 		await snap("43_fight_" + q[0])
 	m.set_mode("free")
+func stage(sd: int, dep: int, foes: Array) -> bool: # 넓은 방 한가운데에 세워 놓고 찍는다
+	m.s = m.Sim.new(); m.s.new_run(sd, m.meta); m.s.depth = dep; m.s.p.hp = 40; m.s.p.mhp = 46; m.s.p.lv = 9; m.s.p.skill = {"fire": 1, "frost": 1}; m.s.p.pot = 2; m.s.p.coin = 57; m.s.enter_floor(); m.scr = "play"
+	for r in m.s.du.rooms:
+		if r.r.size.x < 7 or r.r.size.y < 6: continue
+		var c: Vector2i = r.r.get_center(); var fr := []
+		for y in range(-2, 3): for x in range(-3, 4): if m.s.grid[m.s.ix(c.x + x, c.y + y)] == 1: fr.append(Vector2i(x, y))
+		if fr.size() < 33: continue
+		m.s.mons.clear(); for q in fr: m.s.objs.erase(m.s.ix(c.x + q.x, c.y + q.y))
+		m.s.p.x = c.x; m.s.p.y = c.y
+		for f in foes: var q: Dictionary = m.s._mon(f[0], c + f[1], false); q.st = "hunt"; q.met = true
+		m.s.look(); m.s.ev.clear(); m._enter(); return true
+	return false
+func st(dep: int, foes: Array) -> void:
+	for sd in range(1, 80): if stage(sd, dep, foes): return
+	print("방 못 찾음")
+func news() -> void: # 새 몬스터·함정·물건
+	var V := func(x, y): return Vector2i(x, y)
+	st(5, [["wisp", V.call(-2, -1)], ["frog", V.call(0, -2)], ["acorn", V.call(2, -1)], ["snail", V.call(2, 1)]]); m.s.p.tr = "candle"; m.s.p.scr = ["bomb", "smoke", "bread", "map"]; await snap("50_mobs1")
+	st(7, [["shaman", V.call(-2, -1)], ["ghost", V.call(0, -2)], ["knight", V.call(1, 0)], ["mimic", V.call(2, 2)]]); m.s.p.tr = "thorn"; m.s.p.scr = ["bolt", "bomb"]; await snap("51_mobs2")
+	st(4, [["acorn", V.call(1, 0)], ["rat", V.call(2, 0)]]); m.s.wait(); m.play_events(); await snap("52_fuse")
+	st(4, [["slime", V.call(-2, 0)]]); var i := 0
+	for t in ["dart", "rock", "curse", "warp", "web", "alarm", "pit", "fire", "gas"]: var q: Vector2i = m.s.pv() + Vector2i(-3 + i % 5, -2 + i / 5); i += 1; m.s.objs[m.s.ix(q.x, q.y)] = {k="trap", s=t, seen=true}
+	for y in range(1, 3): for x in range(-1, 3): m.s.objs[m.s.ix(m.s.p.x + x, m.s.p.y + y)] = {k="ice"}
+	await snap("53_traps")
+	st(4, [["rat", V.call(1, 1)], ["shroom", V.call(-3, 0)]]); m.s._spread("fire", 2, 4); m.s.p.x += 3; m.s.look(); m.sync(); await snap("54_fire")
+	st(4, [["rat", V.call(1, 1)]]); m.s._spread("gas", 2, 6); m.s.p.buff = {"poison": 3, "bind": 3}; await snap("55_gas")
+	m.s.p.buff = {}; m.s.haz = {}; m.s.p.tr = "fang"; m.s.p.wep = 3; m.s.p.scr = ["bomb", "smoke", "bread", "map"]; m.pop = "info"; await snap("56_info"); m.info_tab = 1; m.s.p.buff = {"hide": 6}; await snap("57_info2"); m.info_tab = 0; m.pop = ""
+	m.s.pend = {k="trinket", s="boots"}; await snap("58_trinket")
+	for e in ["cat", "mirror", "anvil", "grave"]: m.s.pend = {k="event", s=e, c=0}; await snap("59_" + e)
+	m.scr = "help"; m.hpage = 1; await snap("60_help2")
 func run() -> void:
 	m = load("res://main.tscn").instantiate(); root.add_child(m)
 	for a in OS.get_cmdline_user_args(): if a.begins_with("skin="): m.SK = a.substr(5)
@@ -55,6 +85,7 @@ func run() -> void:
 	m.meta = {cred=9, pas={hp=2, atk=1}, start="", best=512, deep=4, runs=4, story=m.STORY0.duplicate(true)}
 	m.md = m.meta
 	if "stouch" in OS.get_cmdline_user_args(): await story_touch(); await ending(); quit(); return
+	if "new" in OS.get_cmdline_user_args(): await news(); quit(); return
 	if "only" in OS.get_cmdline_user_args(): await story(); quit(); return
 	await snap("01_title")
 	m.scr = "altar"; await snap("02_altar"); m.scr = "help"; await snap("03_help")

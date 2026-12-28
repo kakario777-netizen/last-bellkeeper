@@ -10775,6 +10775,600 @@
     "no_background": true,
     "seed": 215
    }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_1_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: short rusty dagger with brown rust stains",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_1_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: short rusty dagger with brown rust stains",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_1_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: short rusty dagger with brown rust stains",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_2_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: old plain iron short sword with a chipped blade",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_2_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: old plain iron short sword with a chipped blade",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_2_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: old plain iron short sword with a chipped blade",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_3_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: woodcutter axe with a wooden handle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_3_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: woodcutter axe with a wooden handle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_3_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: woodcutter axe with a wooden handle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_4_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: heavy square iron war hammer with a wooden handle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_4_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: heavy square iron war hammer with a wooden handle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_4_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: heavy square iron war hammer with a wooden handle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_5_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: bright holy long sword with a golden guard and a white glowing blade",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_5_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: bright holy long sword with a golden guard and a white glowing blade",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_5_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: bright holy long sword with a golden guard and a white glowing blade",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_6_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: silver spear with a long shaft and a leaf-shaped tip",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_6_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: silver spear with a long shaft and a leaf-shaped tip",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_6_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: silver spear with a long shaft and a leaf-shaped tip",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_7_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: curved red dragon scale sword with a dark jagged edge",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_7_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: curved red dragon scale sword with a dark jagged edge",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_w_7_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single weapon drawn diagonally from bottom left to top right, handle at the bottom left, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: curved red dragon scale sword with a dark jagged edge",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_1_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: brown leather tunic armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_1_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: brown leather tunic armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_1_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: brown leather tunic armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_2_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: grey chainmail shirt armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_2_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: grey chainmail shirt armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_2_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: grey chainmail shirt armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_3_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: shiny steel plate chest armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_3_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: shiny steel plate chest armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_3_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: shiny steel plate chest armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_4_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: pale blue crystal chest armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_4_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: pale blue crystal chest armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "Y_장비",
+   "name": "f_a_4_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game item icon, cute Japanese indie game style pixel art, one single empty armor piece, front view, nobody wearing it, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face, no hand, no background, no text: pale blue crystal chest armor",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 183
+   }
   }
  ]
 }
