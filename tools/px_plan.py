@@ -209,6 +209,7 @@ guard="raises the round shield above his head, then bashes it up and away from t
 for n,x in BK.items():
     for sd in (3,11): add("R_뒤공격",f"c_{n}_atk_north_{sd}","clip","/animate-pixminimax",dict(first_frame=dict(file=f"pixellab/start/{n}_north.png"),last_frame=dict(file=f"pixellab/start/{n}_north.png"),
         description="Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character "+x+"."+STAY,frame_count=8,no_background=True,direction="north",view="low top-down",subject_description=CL[n][0]+", seen from behind, back view, face not visible",initial_pose="standing with the back to the viewer",seed=sd),1)
+for sd in (1,2,3): add("S_주먹",f"f_i_fist_{sd}","img","/create-image-pixen",dict(description="tiny game action icon, pixel art object, solid 1px black outline, few flat bright colors, very simple bold shape filling the canvas, no face, no background, no text: one clenched human fist punching toward the viewer, light skin, short teal sleeve cuff at the wrist",image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*37),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict

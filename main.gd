@@ -236,12 +236,22 @@ func _process(dt: float) -> void:
 func go(d: int) -> void:
 	if anim() or s.busy() or pop != "": return
 	if d == 4: did(s.wait()); return
+	if d == 5: # 공격 단추: 붙어 있는 적을 알아서 고른다
+		d = target()
+		if d < 0: held = -1; add_log("옆에 붙은 적이 없다.", DIM); return
 	var c: Vector2i = s.pv() + s.DIRS[d]
 	did(s.move(d)); act[0].dir = d
 	# 보이는 함정 앞에서는 저절로 멈춘다
 	var o: Dictionary = s.objs.get(s.ix(c.x + s.DIRS[d].x, c.y + s.DIRS[d].y), {})
 	if o.get("k", "") == "trap" and o.seen and not o.get("done", false): held = -1
 	if o.get("k", "") in ["event", "shrine"]: held = -1
+func target() -> int: # 보고 있는 쪽 먼저, 없으면 가장 약한 적
+	var b := -1; var bh := 1e9
+	for k in 4:
+		var q: Dictionary = s.mon_at(s.pv() + s.DIRS[k])
+		if not q.is_empty() and (-1.0 if k == s.p.dir else float(q.hp)) < bh: b = k; bh = -1.0 if k == s.p.dir else float(q.hp)
+	var f: Vector2i = s.pv() + s.DIRS[s.p.dir]
+	return s.p.dir if b < 0 and s.grid[s.ix(f.x, f.y)] == 3 else b
 func walk_to() -> void: # 가 본 길로만 찾아가고, 새 괴물이 보이면 멈춘다
 	var st: int = s.ix(s.p.x, s.p.y)
 	if trav == st: trav = -1; return
@@ -307,6 +317,7 @@ func tap(n: String, v) -> void:
 		"pop": pop = v; held = -1
 		"skill", "pot", "scr":
 			if anim(): want = [n, v]; return
+			if n == "skill" and v == "smash" and target() >= 0: s.p.dir = target(); act[0].dir = s.p.dir
 			did(s.skill(v) if n == "skill" else (s.potion() if n == "pot" else s.scroll(v)))
 		"giveup": s.dead = true; s.killer = "스스로 등불을 껐다"; finish()
 		"pick":
@@ -647,7 +658,11 @@ func d_hud() -> void:
 			for i in 7: var e := c + v * (4 - i) - q * i + Vector2(0, 1 - z); cv.draw_rect(Rect2(e, Vector2(1, 1) + q * i * 2), Color("050409") if z == 0 else (Color("fff0c4") if on else Color("d9ad62")))
 	var wr := Rect2(o + Vector2(37, 37), Vector2(36, 36)); hits.append([wr, "dir", 4]); mid(wr, "대기", INK if held == 4 else Color("a79fae"), 9)
 	# 오른손: 위 기술, 아래 물건
-	var S := 40.0; var ox := UV.x - UR - S * 3 - 14; var oy := UV.y - S * 2 - 12; var n := 0
+	var S := 40.0; var ox := UV.x - UR - S * 3 - 80; var oy := UV.y - S * 2 - 12; var n := 0
+	var ra := Rect2(UV.x - UR - 69, UV.y - 73, 62, 62); var tg := target() >= 0; nine("btn" if tg else "slot", ra); hits.append([ra.grow(4), "dir", 5]) # 공격
+	ic("i_fist" if p.wep == 0 else "i_atk", ra.get_center() - Vector2(0, 5), 2, Color.WHITE if tg else Color(.62, .6, .66)); txt(ra.get_center().x, ra.end.y - 14, "공격", INK if tg else DIM, 1, 9)
+	if tg: cv.draw_rect(ra.grow(-3), Color(1, .72, .3, .35 + .25 * sin(clock * 6)), false, 1)
+	if held == 5: rc(ra.position.x + 5, ra.position.y + 5, 52, 52, Color(1, .75, .35, .18))
 	for k in D.SKILL:
 		var r := Rect2(ox + n * (S + 3), oy, S, S); n += 1
 		if not p.skill.has(k): nine("off", r); gly("lock", r.get_center(), Color("4d4656")); continue
@@ -668,7 +683,7 @@ func d_hud() -> void:
 func chip(r: Rect2, t: String, c: Color) -> void: # 칸 오른쪽 아래 작은 숫자
 	var w := tw(t, 9) + 5; rc(r.end.x - w - 3, r.end.y - 14, w, 11, Color(.03, .025, .05, .85)); txt(r.end.x - 5, r.end.y - 13, t, c, 2, 9)
 func d_log() -> void:
-	var ly := UV.y - 8; var wmax := UV.x - UL - UR - 290
+	var ly := UV.y - 8; var wmax := UV.x - UL - UR - 350
 	for i in logs.size():
 		var g: Array = logs[-1 - i]; var al: float = clampf(5 - (clock - g[2]), 0, 1) * (1.0 if i == 0 else .65)
 		if al <= 0: continue
@@ -929,7 +944,7 @@ func cost(r: Rect2, t: String, n: String, v, on: bool, done := false) -> void:
 func d_help() -> void:
 	dust(Color(.8, .6, .3)); var r := Rect2(floorf(UV.x / 2) - 254, floorf(UV.y / 2) - 112, 508, 234); nine("win", r)
 	var t := Rect2(r.position.x + 204, r.position.y - 9, 100, 22); nine("tag", t); mid(t, "하는 법", W.tag, 12)
-	var a := [["i_foot", "한 번 움직이면 적도 한 번", "가 본 곳을 누르면 알아서 걸어가요."], ["i_atk", "적 쪽으로 움직이면 공격", "마주친 다음 턴부터 한 대씩 주고받아요."], ["i_dark", "잠든 괴물은 z", "피해 가거나 먼저 때리세요. 문을 지나 도망치면 놓치기도 해요."], ["spike1", "가시는 3턴마다", "붉은 테두리가 뜨면 밟지 마세요."], ["shop", "금 간 벽은 부서져요", "비밀 상점이 숨어 있기도 해요."], ["i_soul", "오래 버틸수록 크레딧", "동전은 그 판에서만, 크레딧은 부활 제단에서 써요."]]
+	var a := [["i_foot", "한 번 움직이면 적도 한 번", "가 본 곳을 누르면 알아서 걸어가요."], ["i_atk", "적 쪽으로 움직이면 공격", "공격 단추를 눌러도 돼요. 마주친 다음 턴부터 한 대씩 주고받아요."], ["i_dark", "잠든 괴물은 z", "피해 가거나 먼저 때리세요. 문을 지나 도망치면 놓치기도 해요."], ["spike1", "가시는 3턴마다", "붉은 테두리가 뜨면 밟지 마세요."], ["shop", "금 간 벽은 부서져요", "비밀 상점이 숨어 있기도 해요."], ["i_soul", "오래 버틸수록 크레딧", "동전은 그 판에서만, 크레딧은 부활 제단에서 써요."]]
 	for i in a.size():
 		var c := Rect2(r.position + Vector2(13 + i / 3 * 242, 22 + i % 3 * 56), Vector2(239, 53)); nine("inset", c); ic(a[i][0], c.position + Vector2(23, 26)); txt(c.position.x + 44, c.position.y + 8, a[i][1], W.hi, 0, 12)
 		var ls := bal(a[i][2], 186, 9); for j in ls.size(): txt(c.position.x + 44, c.position.y + 24 + j * 12, ls[j], W.ink, 0, 9)

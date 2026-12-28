@@ -115,7 +115,7 @@ def put(name,im,crop=True):
     im.save(DST+name+'.png'); img[name]=[im.width,im.height]
 P=dict(chest='chest2_1',chest_open='chest2_open_2',crate='crate2_3',barrel='barrel_2',pot='pot_3',bones='bones_2',grass='grass_3',shroomlet='shroomlet_2',fire0='fire0_3',shrine='shrine_3',coin='coin_2',potion='potion_3',scroll='scroll_3',
  bookshelf='bookshelf_3',table='table_3',key='key_3',shop='shop_1',altar='altar_2',corpse='corpse_3',well='well_2',crow='crow_1',coffin='coffin_2',mush='mush_2',gamble='gamble_1',cage='cage_2',
- i_fire='i_fire_1',i_frost='i_frost_1',i_smash='i_smash_1',i_bolt='i_bolt_1',i_heal='i_heal_1',i_time='i_time_1',i_blink='i_blink_1',i_atk='i_atk_1',i_poison='i_poison_1',i_dark='i_dark_1',i_soul='i_soul_1',i_foot='i_foot_1',i_def='i_def2_1',i_weak='i_weak2_1')
+ i_fire='i_fire_1',i_frost='i_frost_1',i_smash='i_smash_1',i_bolt='i_bolt_1',i_heal='i_heal_1',i_time='i_time_1',i_blink='i_blink_1',i_atk='i_atk_1',i_poison='i_poison_1',i_dark='i_dark_1',i_soul='i_soul_1',i_foot='i_foot_1',i_fist='i_fist_1',i_def='i_def2_1',i_weak='i_weak2_1')
 for k,v in P.items():
     f=f'{O}f_{v}/img.png'
     if os.path.exists(f): put('o_'+k,rd(f))

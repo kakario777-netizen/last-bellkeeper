@@ -8423,6 +8423,60 @@
     "initial_pose": "standing with the back to the viewer",
     "seed": 11
    }
+  },
+  {
+   "batch": "S_주먹",
+   "name": "f_i_fist_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game action icon, pixel art object, solid 1px black outline, few flat bright colors, very simple bold shape filling the canvas, no face, no background, no text: one clenched human fist punching toward the viewer, light skin, short teal sleeve cuff at the wrist",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "S_주먹",
+   "name": "f_i_fist_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game action icon, pixel art object, solid 1px black outline, few flat bright colors, very simple bold shape filling the canvas, no face, no background, no text: one clenched human fist punching toward the viewer, light skin, short teal sleeve cuff at the wrist",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "S_주먹",
+   "name": "f_i_fist_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game action icon, pixel art object, solid 1px black outline, few flat bright colors, very simple bold shape filling the canvas, no face, no background, no text: one clenched human fist punching toward the viewer, light skin, short teal sleeve cuff at the wrist",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 111
+   }
   }
  ]
 }
