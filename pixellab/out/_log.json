@@ -1,63 +1,63 @@
 {
- "time": "2026-12-28 15:20 UTC",
+ "time": "2026-12-28 15:21 UTC",
  "tasks": [
   [
-   "bg2_inn_250_1",
+   "bg2_guild_160_1",
    "완료",
    1
   ],
   [
-   "bg2_guild_420_2",
+   "bg2_inn_90_1",
    "완료",
    1
   ],
   [
-   "bg2_guild_250_2",
+   "bg2_guild_90_1",
    "완료",
    1
   ],
   [
-   "bg2_guild_420_1",
+   "bg2_guild_90_2",
    "완료",
    1
   ],
   [
-   "bg2_guild_250_1",
+   "bg2_guild_160_2",
    "완료",
    1
   ],
   [
-   "bg2_inn_420_1",
+   "bg2_inn_160_2",
    "완료",
    1
   ],
   [
-   "bg2_inn_250_2",
+   "bg2_inn_90_2",
    "완료",
    1
   ],
   [
-   "bg2_inn_420_2",
+   "bg2_deep_90_1",
    "완료",
    1
   ],
   [
-   "bg2_deep_250_1",
+   "bg2_inn_160_1",
    "완료",
    1
   ],
   [
-   "bg2_deep_250_2",
+   "bg2_deep_160_1",
    "완료",
    1
   ],
   [
-   "bg2_deep_420_1",
+   "bg2_deep_160_2",
    "완료",
    1
   ],
   [
-   "bg2_deep_420_2",
+   "bg2_deep_90_2",
    "완료",
    1
   ]
@@ -71,12 +71,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 16136.0,
+   "generations": 16124.0,
    "total": 20000.0
   }
  },
- "before": 16153.0,
- "after": 16136.0,
- "used": 17.0,
- "result": "끝. 남은 횟수 16136.0, 사용 17.0"
+ "before": 16136.0,
+ "after": 16124.0,
+ "used": 12.0,
+ "result": "끝. 남은 횟수 16124.0, 사용 12.0"
 }
