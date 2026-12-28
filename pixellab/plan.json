@@ -3093,6 +3093,1128 @@
     "detail": "low detail",
     "seed": 606
    }
+  },
+  {
+   "batch": "H_타일",
+   "name": "floor_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, cool blue-grey stone (#4a5268, #3e4559, #565f78), no black outlines, the surface fills the whole tile. 1). plain large square flagstones seen from directly above 2). the same flagstones with one thin crack 3). the same flagstones with a small patch of green moss in one corner 4). the same flagstones with three tiny pebbles 5). the same flagstones slightly worn and lighter 6). round iron drain grate set in the flagstones 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "H_타일",
+   "name": "wall_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, warm-grey purple stone bricks (#6d6680, #5a5470, #8a829c), lighter top row, darker bottom row, all tiles share exactly the same brick layout. 1). plain brick wall 2). brick wall with a few cracked bricks 3). brick wall with green moss hanging from the top 4). brick wall with a small iron torch bracket and a bright orange flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the brick wall 6). open doorway in the brick wall, pitch dark inside 7). brick wall with a small barred window 8). brick wall with a faded teal cloth banner",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "H_타일",
+   "name": "floor_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, cool blue-grey stone (#4a5268, #3e4559, #565f78), no black outlines, the surface fills the whole tile. 1). plain large square flagstones seen from directly above 2). the same flagstones with one thin crack 3). the same flagstones with a small patch of green moss in one corner 4). the same flagstones with three tiny pebbles 5). the same flagstones slightly worn and lighter 6). round iron drain grate set in the flagstones 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "H_타일",
+   "name": "wall_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, warm-grey purple stone bricks (#6d6680, #5a5470, #8a829c), lighter top row, darker bottom row, all tiles share exactly the same brick layout. 1). plain brick wall 2). brick wall with a few cracked bricks 3). brick wall with green moss hanging from the top 4). brick wall with a small iron torch bracket and a bright orange flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the brick wall 6). open doorway in the brick wall, pitch dark inside 7). brick wall with a small barred window 8). brick wall with a faded teal cloth banner",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "H_타일",
+   "name": "floor_58",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, cool blue-grey stone (#4a5268, #3e4559, #565f78), no black outlines, the surface fills the whole tile. 1). plain large square flagstones seen from directly above 2). the same flagstones with one thin crack 3). the same flagstones with a small patch of green moss in one corner 4). the same flagstones with three tiny pebbles 5). the same flagstones slightly worn and lighter 6). round iron drain grate set in the flagstones 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "H_타일",
+   "name": "wall_58",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, warm-grey purple stone bricks (#6d6680, #5a5470, #8a829c), lighter top row, darker bottom row, all tiles share exactly the same brick layout. 1). plain brick wall 2). brick wall with a few cracked bricks 3). brick wall with green moss hanging from the top 4). brick wall with a small iron torch bracket and a bright orange flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the brick wall 6). open doorway in the brick wall, pitch dark inside 7). brick wall with a small barred window 8). brick wall with a faded teal cloth banner",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_chest_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small closed wooden treasure chest with gold bands",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_chest_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small closed wooden treasure chest with gold bands",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_chest_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small closed wooden treasure chest with gold bands",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_chest_open_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small open wooden treasure chest, lid up, empty inside",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_chest_open_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small open wooden treasure chest, lid up, empty inside",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_chest_open_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small open wooden treasure chest, lid up, empty inside",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_barrel_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small wooden barrel with two iron rings",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_barrel_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small wooden barrel with two iron rings",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_barrel_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small wooden barrel with two iron rings",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_pot_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: round brown clay jar",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_pot_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: round brown clay jar",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_pot_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: round brown clay jar",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_crate_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small wooden crate",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_crate_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small wooden crate",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_crate_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small wooden crate",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_bones_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: tiny pile of two clean white bones and a small round skull",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_bones_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: tiny pile of two clean white bones and a small round skull",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_bones_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: tiny pile of two clean white bones and a small round skull",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_grass_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: tuft of tall green dungeon grass",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_grass_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: tuft of tall green dungeon grass",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_grass_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: tuft of tall green dungeon grass",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_shroomlet_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: three tiny pale blue glowing mushrooms",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_shroomlet_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: three tiny pale blue glowing mushrooms",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_shroomlet_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: three tiny pale blue glowing mushrooms",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_fire0_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small campfire, three logs and orange flame",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_fire0_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small campfire, three logs and orange flame",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_fire0_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small campfire, three logs and orange flame",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_shrine_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small mossy grey stone guardian statue with glowing teal eyes",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_shrine_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small mossy grey stone guardian statue with glowing teal eyes",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_shrine_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small mossy grey stone guardian statue with glowing teal eyes",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_coin_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: three gold coins",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_coin_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: three gold coins",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_coin_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: three gold coins",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_potion_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: round glass bottle of red potion with cork",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_potion_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: round glass bottle of red potion with cork",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_potion_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: round glass bottle of red potion with cork",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_scroll_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: rolled parchment scroll with red ribbon",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_scroll_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: rolled parchment scroll with red ribbon",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_scroll_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: rolled parchment scroll with red ribbon",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_bookshelf_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: wooden bookshelf full of colorful books, front view",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_bookshelf_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: wooden bookshelf full of colorful books, front view",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_bookshelf_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: wooden bookshelf full of colorful books, front view",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_table_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small round wooden table with a candle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_table_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small round wooden table with a candle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_table_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: small round wooden table with a candle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_key_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: golden key",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_key_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: golden key",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_key_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: golden key",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_shop_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: friendly mysterious little merchant in a violet hooded cloak with glowing yellow eyes and a huge backpack",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_shop_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: friendly mysterious little merchant in a violet hooded cloak with glowing yellow eyes and a huge backpack",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_shop_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: friendly mysterious little merchant in a violet hooded cloak with glowing yellow eyes and a huge backpack",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_spike_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: square iron plate with nine sharp steel spikes sticking up",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 37
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_spike_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: square iron plate with nine sharp steel spikes sticking up",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 74
+   }
+  },
+  {
+   "batch": "I_물건",
+   "name": "f_spike_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: square iron plate with nine sharp steel spikes sticking up",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "low top-down",
+    "no_background": true,
+    "seed": 111
+   }
   }
  ]
 }

@@ -96,6 +96,11 @@ def one(t):
         for a in S:
             for d in a["directions"]:
                 for k, u in enumerate(d["frames"]): saved += png(u, f"{OUT}/{n}/{d['direction']}_{k}.png")
+    elif t["kind"] == "tiles":
+        i = r.get("tile_id") or (last or {}).get("tile_id") or ((last or {}).get("last_response") or {}).get("tile_id")
+        g = req("GET", f"/tiles-pro/{i}")
+        for k, x in enumerate(g.get("tiles") or []): saved += png(x, f"{OUT}/{n}/{x.get('index', k)}.png")
+        if not saved: print(str(r)[:300], str(g)[:300])
     else: saved += png(find(last) or find(r), f"{OUT}/{n}/img.png")
     log["tasks"].append([n, "완료" if ok and saved else "실패", saved])
     if ok and saved: os.makedirs(f"{OUT}/{n}", exist_ok=True); json.dump({"saved": saved}, open(done, "w"))

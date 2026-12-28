@@ -118,6 +118,21 @@ G2=[("rat4","a small brown-grey mouse standing on all four short legs, long low 
 for n,d,tp in G2:
     for sd in range(1,7):
         v3("G_다시고르기",f"g_{n}_{sd}",d+LOOK,32,tp); T[-1]["body"]["description"]=BEAST+d+LOOK; T[-1]["body"]["seed"]=sd*101
+# --- 던전 필드 (첫 구역: 오래된 지하 던전)
+def tiles(b,n,desc,sd,view="top-down"): add(b,n,"tiles","/create-tiles-pro",dict(description=desc,tile_type="square_topdown",tile_size=24,tile_view=view,tile_depth_ratio=0.0,outline_mode="segmentation",seed=sd),25)
+FS="Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, cool blue-grey stone (#4a5268, #3e4559, #565f78), no black outlines, the surface fills the whole tile. "
+WS="Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, warm-grey purple stone bricks (#6d6680, #5a5470, #8a829c), lighter top row, darker bottom row, all tiles share exactly the same brick layout. "
+for sd in (7,21,58):
+    tiles("H_타일",f"floor_{sd}",FS+"1). plain large square flagstones seen from directly above 2). the same flagstones with one thin crack 3). the same flagstones with a small patch of green moss in one corner 4). the same flagstones with three tiny pebbles 5). the same flagstones slightly worn and lighter 6). round iron drain grate set in the flagstones 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",sd)
+    tiles("H_타일",f"wall_{sd}",WS+"1). plain brick wall 2). brick wall with a few cracked bricks 3). brick wall with green moss hanging from the top 4). brick wall with a small iron torch bracket and a bright orange flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the brick wall 6). open doorway in the brick wall, pitch dark inside 7). brick wall with a small barred window 8). brick wall with a faded teal cloth banner",sd)
+OB=("cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, seen slightly from above, one single object centered, no background, no shadow, no text: ")
+FO=[("chest","small closed wooden treasure chest with gold bands",24),("chest_open","small open wooden treasure chest, lid up, empty inside",24),("barrel","small wooden barrel with two iron rings",24),("pot","round brown clay jar",24),
+("crate","small wooden crate",24),("bones","tiny pile of two clean white bones and a small round skull",24),("grass","tuft of tall green dungeon grass",24),("shroomlet","three tiny pale blue glowing mushrooms",24),
+("fire0","small campfire, three logs and orange flame",24),("shrine","small mossy grey stone guardian statue with glowing teal eyes",24),("coin","three gold coins",24),("potion","round glass bottle of red potion with cork",24),
+("scroll","rolled parchment scroll with red ribbon",24),("bookshelf","wooden bookshelf full of colorful books, front view",24),("table","small round wooden table with a candle",24),("key","golden key",24),
+("shop","friendly mysterious little merchant in a violet hooded cloak with glowing yellow eyes and a huge backpack",32),("spike","square iron plate with nine sharp steel spikes sticking up",24)]
+for n,d,z in FO:
+    for sd in (1,2,3): add("I_물건",f"f_{n}_{sd}","img","/create-image-pixen",dict(description=OB+d,image_size=dict(width=z,height=z),outline="single color black outline",detail="low detail",view="low top-down",no_background=True,seed=sd*37),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict
