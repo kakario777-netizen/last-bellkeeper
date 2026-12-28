@@ -6767,6 +6767,1386 @@
     "detail": "low detail",
     "seed": 262
    }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_hero_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_south.png"
+    },
+    "description": "walking in place with small quick steps: left foot forward, then right foot forward, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_hero_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_north.png"
+    },
+    "description": "walking in place with small quick steps: left foot forward, then right foot forward, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_hero_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "walking in place with small quick steps: left foot forward, then right foot forward, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_hero_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_south.png"
+    },
+    "description": "throws one quick straight punch forward: pulls the fist back, punches forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_hero_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_north.png"
+    },
+    "description": "throws one quick straight punch forward: pulls the fist back, punches forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_hero_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "throws one quick straight punch forward: pulls the fist back, punches forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_hero_cast_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_south.png"
+    },
+    "description": "casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_hero_cast_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_north.png"
+    },
+    "description": "casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_hero_cast_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_slime_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_south.png"
+    },
+    "description": "hops in place: squashes flat and wide, then stretches tall, then lands and squashes again. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_slime_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_north.png"
+    },
+    "description": "hops in place: squashes flat and wide, then stretches tall, then lands and squashes again. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_slime_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_west.png"
+    },
+    "description": "hops in place: squashes flat and wide, then stretches tall, then lands and squashes again. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_slime_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_south.png"
+    },
+    "description": "crouches down flat, then springs forward stretching its body to tackle, then returns to its starting shape. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_slime_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_north.png"
+    },
+    "description": "crouches down flat, then springs forward stretching its body to tackle, then returns to its starting shape. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_slime_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_west.png"
+    },
+    "description": "crouches down flat, then springs forward stretching its body to tackle, then returns to its starting shape. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_rat_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/rat_south.png"
+    },
+    "description": "scurrying in place, the four short legs move quickly back and forth, tail swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small grey brown mouse on four legs with big pink ears",
+    "initial_pose": "standing on four short legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_rat_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/rat_north.png"
+    },
+    "description": "scurrying in place, the four short legs move quickly back and forth, tail swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small grey brown mouse on four legs with big pink ears",
+    "initial_pose": "standing on four short legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_rat_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/rat_west.png"
+    },
+    "description": "scurrying in place, the four short legs move quickly back and forth, tail swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small grey brown mouse on four legs with big pink ears",
+    "initial_pose": "standing on four short legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_rat_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/rat_south.png"
+    },
+    "description": "lowers its body, then lunges forward with an open mouth to bite, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small grey brown mouse on four legs with big pink ears",
+    "initial_pose": "standing on four short legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_rat_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/rat_north.png"
+    },
+    "description": "lowers its body, then lunges forward with an open mouth to bite, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small grey brown mouse on four legs with big pink ears",
+    "initial_pose": "standing on four short legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_rat_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/rat_west.png"
+    },
+    "description": "lowers its body, then lunges forward with an open mouth to bite, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small grey brown mouse on four legs with big pink ears",
+    "initial_pose": "standing on four short legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_bat_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bat_south.png"
+    },
+    "description": "flaps its wings up and down while hovering in place. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small round violet bat with wide wings",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_bat_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bat_north.png"
+    },
+    "description": "flaps its wings up and down while hovering in place. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small round violet bat with wide wings",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_bat_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bat_west.png"
+    },
+    "description": "flaps its wings up and down while hovering in place. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small round violet bat with wide wings",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_bat_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bat_south.png"
+    },
+    "description": "raises both wings high, then dives forward and bites, then returns to hovering. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small round violet bat with wide wings",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_bat_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bat_north.png"
+    },
+    "description": "raises both wings high, then dives forward and bites, then returns to hovering. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small round violet bat with wide wings",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_bat_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bat_west.png"
+    },
+    "description": "raises both wings high, then dives forward and bites, then returns to hovering. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small round violet bat with wide wings",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_skel_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/skel_south.png"
+    },
+    "description": "walking in place, bony legs stepping left and right, arms swinging. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small cute skeleton wearing a round iron pot as a hat",
+    "initial_pose": "standing still with empty hands",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_skel_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/skel_north.png"
+    },
+    "description": "walking in place, bony legs stepping left and right, arms swinging. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small cute skeleton wearing a round iron pot as a hat",
+    "initial_pose": "standing still with empty hands",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_skel_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/skel_west.png"
+    },
+    "description": "walking in place, bony legs stepping left and right, arms swinging. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small cute skeleton wearing a round iron pot as a hat",
+    "initial_pose": "standing still with empty hands",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_skel_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/skel_south.png"
+    },
+    "description": "raises one bony arm up high, then slams it down forward, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small cute skeleton wearing a round iron pot as a hat",
+    "initial_pose": "standing still with empty hands",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_skel_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/skel_north.png"
+    },
+    "description": "raises one bony arm up high, then slams it down forward, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small cute skeleton wearing a round iron pot as a hat",
+    "initial_pose": "standing still with empty hands",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_skel_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/skel_west.png"
+    },
+    "description": "raises one bony arm up high, then slams it down forward, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small cute skeleton wearing a round iron pot as a hat",
+    "initial_pose": "standing still with empty hands",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_shroom_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shroom_south.png"
+    },
+    "description": "waddling in place, tilting left and right on two tiny feet. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chubby walking mushroom with a red cap with cream dots",
+    "initial_pose": "standing still on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_shroom_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shroom_north.png"
+    },
+    "description": "waddling in place, tilting left and right on two tiny feet. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chubby walking mushroom with a red cap with cream dots",
+    "initial_pose": "standing still on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_shroom_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shroom_west.png"
+    },
+    "description": "waddling in place, tilting left and right on two tiny feet. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chubby walking mushroom with a red cap with cream dots",
+    "initial_pose": "standing still on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_shroom_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shroom_south.png"
+    },
+    "description": "leans back, then headbutts forward with its big red cap, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chubby walking mushroom with a red cap with cream dots",
+    "initial_pose": "standing still on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_shroom_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shroom_north.png"
+    },
+    "description": "leans back, then headbutts forward with its big red cap, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chubby walking mushroom with a red cap with cream dots",
+    "initial_pose": "standing still on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_shroom_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shroom_west.png"
+    },
+    "description": "leans back, then headbutts forward with its big red cap, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chubby walking mushroom with a red cap with cream dots",
+    "initial_pose": "standing still on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_thief_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_south.png"
+    },
+    "description": "walking in place with quick sneaky steps, cloak swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still holding a dagger low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_thief_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_north.png"
+    },
+    "description": "walking in place with quick sneaky steps, cloak swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still holding a dagger low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_thief_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_west.png"
+    },
+    "description": "walking in place with quick sneaky steps, cloak swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still holding a dagger low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_thief_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_south.png"
+    },
+    "description": "pulls the dagger back, then makes one fast stab forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still holding a dagger low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_thief_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_north.png"
+    },
+    "description": "pulls the dagger back, then makes one fast stab forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still holding a dagger low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_thief_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_west.png"
+    },
+    "description": "pulls the dagger back, then makes one fast stab forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still holding a dagger low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_archer_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_south.png"
+    },
+    "description": "walking in place with small steps, ponytail swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still holding a bow",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_archer_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_north.png"
+    },
+    "description": "walking in place with small steps, ponytail swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still holding a bow",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_archer_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_west.png"
+    },
+    "description": "walking in place with small steps, ponytail swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still holding a bow",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_archer_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_south.png"
+    },
+    "description": "raises the bow, pulls the bowstring back, then releases it, then lowers the bow. No arrow flying. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still holding a bow",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_archer_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_north.png"
+    },
+    "description": "raises the bow, pulls the bowstring back, then releases it, then lowers the bow. No arrow flying. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still holding a bow",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_archer_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_west.png"
+    },
+    "description": "raises the bow, pulls the bowstring back, then releases it, then lowers the bow. No arrow flying. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still holding a bow",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_guard_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_south.png"
+    },
+    "description": "walking in place with heavy steps. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still holding a round shield",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_guard_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_north.png"
+    },
+    "description": "walking in place with heavy steps. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still holding a round shield",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_guard_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_west.png"
+    },
+    "description": "walking in place with heavy steps. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still holding a round shield",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_guard_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_south.png"
+    },
+    "description": "pulls the round shield back, then bashes it hard forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still holding a round shield",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_guard_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_north.png"
+    },
+    "description": "pulls the round shield back, then bashes it hard forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still holding a round shield",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_guard_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_west.png"
+    },
+    "description": "pulls the round shield back, then bashes it hard forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still holding a round shield",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_mage_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_south.png"
+    },
+    "description": "walking in place with small steps, robe swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem",
+    "initial_pose": "standing still holding a staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_mage_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_north.png"
+    },
+    "description": "walking in place with small steps, robe swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem",
+    "initial_pose": "standing still holding a staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_mage_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_west.png"
+    },
+    "description": "walking in place with small steps, robe swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem",
+    "initial_pose": "standing still holding a staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_mage_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_south.png"
+    },
+    "description": "lifts the staff up high, then thrusts it forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem",
+    "initial_pose": "standing still holding a staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_mage_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_north.png"
+    },
+    "description": "lifts the staff up high, then thrusts it forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem",
+    "initial_pose": "standing still holding a staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_mage_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_west.png"
+    },
+    "description": "lifts the staff up high, then thrusts it forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem",
+    "initial_pose": "standing still holding a staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_leader_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_south.png"
+    },
+    "description": "walking in place with confident steps, cape swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still holding a long sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_leader_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_north.png"
+    },
+    "description": "walking in place with confident steps, cape swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still holding a long sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_leader_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_west.png"
+    },
+    "description": "walking in place with confident steps, cape swaying. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still holding a long sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_leader_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_south.png"
+    },
+    "description": "raises the long sword above his head, then slashes it down forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still holding a long sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_leader_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_north.png"
+    },
+    "description": "raises the long sword above his head, then slashes it down forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still holding a long sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "Q_동작",
+   "name": "c_leader_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_west.png"
+    },
+    "description": "raises the long sword above his head, then slashes it down forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still holding a long sword",
+    "seed": 7
+   }
   }
  ]
 }

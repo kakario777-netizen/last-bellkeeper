@@ -109,6 +109,9 @@ def one(t):
         g = req("GET", f"/tiles-pro/{i}")
         for k, u in (g.get("storage_urls") or {}).items(): saved += png(u, f"{OUT}/{n}/{str(k).split('_')[-1]}.png")
         if not saved: print(str(r)[:300], str(g)[:300])
+    elif t["kind"] == "clip":   # 시작 그림 하나로 만든 동작: 0번은 시작 그림
+        for k, u in enumerate(((last or {}).get("last_response") or {}).get("images") or []): saved += png(u, f"{OUT}/{n}/{k}.png")
+        if not saved: log["tasks"].append([n, str(last)[:400]])
     else: saved += png(find(last) or find(r), f"{OUT}/{n}/img.png")
     log["tasks"].append([n, "완료" if ok and saved else "실패", saved])
     if ok and saved: os.makedirs(f"{OUT}/{n}", exist_ok=True); json.dump({"saved": saved}, open(done, "w"))
