@@ -8,7 +8,7 @@ const T16 := 16
 const PS := 2.0 / 3.0   # 새 그림 24점 = 한 칸(16)
 const INK := Color("e8e0cc"); const DIM := Color("8c8494"); const GOLD := Color("e6b450"); const RED := Color("e4574a"); const GRN := Color("8fc26a"); const BLU := Color("6fa0e0")
 const COL := {"w": INK, "y": GOLD, "r": RED, "g": GRN}
-var f9: FontFile; var f11: FontFile
+var fnt := {}
 var tx := {}
 var s = null
 var meta := {cred=0, pas={}, start="", best=0, deep=0, runs=0}
@@ -37,13 +37,15 @@ var VS := Vector2(390, 180)
 var view_hp := 0
 
 func _ready() -> void:
-	f9 = load("res://fonts/Galmuri9.ttf"); f11 = load("res://fonts/Galmuri11.ttf")
-	for f in [f9, f11]:
+	for k in FN:
+		var f: FontFile = load(FN[k][0]); fnt[k] = f
 		f.antialiasing = TextServer.FONT_ANTIALIASING_NONE; f.hinting = TextServer.HINTING_NONE; f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
 	tx["dungeon"] = load("res://art/px/dungeon.png")
 	for n in ["objs"]: tx[n] = load("res://art/%s.png" % n)
 	for n in PX.CHARS: tx["c_" + n] = load("res://art/px/%s.png" % n)
 	for n in PX.IMG: tx["p_" + n] = load("res://art/px/%s.png" % n)
+	for n in ["map", "bag", "menu", "lock", "skull", "moon", "stair", "x", "tri", "bell"]: tx["g_" + n] = load("res://art/ui/g_%s.png" % n)
+	for k in SKIN: tx[k + "_pad"] = load("res://art/ui/%s_pad.png" % k)
 	var fi := FileAccess.open("user://meta.dat", FileAccess.READ)
 	if fi: meta.merge(fi.get_var(), true)
 	var sa := DisplayServer.get_display_safe_area(); var ws := DisplayServer.window_get_size()
@@ -175,7 +177,7 @@ func anim() -> bool: return tl.size() > 0 or tt < tend
 
 func _process(dt: float) -> void:
 	clock += dt; shake = maxf(0, shake - dt); flash = move_toward(flash, 0, dt)
-	VS = get_viewport_rect().size
+	VS = get_viewport_rect().size; ghost = maxf(view_hp, move_toward(ghost, view_hp, dt * maxf(10, (ghost - view_hp) * 3)))
 	if scr == "play":
 		if anim():
 			tt += dt
@@ -243,7 +245,7 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch:
 		if e.pressed:
 			for i in range(hits.size() - 1, -1, -1):
-				if hits[i][0].has_point(e.position): press[e.index] = hits[i][1]; tap(hits[i][1], hits[i][2]); return
+				if hits[i][0].has_point(e.position / US): press[e.index] = hits[i][1]; tap(hits[i][1], hits[i][2]); return
 			if scr == "play" and pop == "" and s.pend.is_empty():
 				if true:
 					var c: Vector2i = Vector2i(((e.position - center() + Vector2(8, 8)) / T16).floor()) + s.pv(); var v: Vector2i = c - s.pv()
@@ -287,32 +289,72 @@ func tap(n: String, v) -> void:
 		"sitem":
 			if meta.start == "" and meta.cred >= D.START[v].c: meta.cred -= D.START[v].c; meta.start = v; save_meta()
 
-# ------------------------------------------------ 그리기 도구
-func tw(t: String, big := false) -> float: return (f11 if big else f9).get_string_size(t, 0, -1, 12 if big else 10).x
-func txt(x: float, y: float, t: String, c := INK, al := 0, big := false, mul := 1) -> void:
-	var f := f11 if big else f9; var sz := (12 if big else 10) * mul
-	var w := f.get_string_size(t, 0, -1, sz).x
-	var p := Vector2(roundf(x - w * al / 2.0), roundf(y + (9 if not big else 11) * mul))
-	cv.draw_string(f, p + Vector2(0, mul), t, 0, -1, sz, Color(0, 0, 0, c.a))
-	cv.draw_string(f, p + Vector2(mul, 0), t, 0, -1, sz, Color(0, 0, 0, c.a))
+# ------------------------------------------------ 그리기 도구 (화면 글·틀은 그림과 같은 도트 크기: UV 좌표)
+const FN := {7: ["res://fonts/Galmuri7.ttf", 8, 7], 9: ["res://fonts/Galmuri9.ttf", 10, 9], 11: ["res://fonts/Galmuri11.ttf", 12, 10], 12: ["res://fonts/Galmuri11-Bold.ttf", 12, 10], 14: ["res://fonts/Galmuri14.ttf", 15, 13]}
+const SKIN := {
+	"a": {ink=Color("e8e0cc"), dim=Color("958da0"), hi=Color("ecb95a"), good=Color("93c56e"), bad=Color("e4604f"), blu=Color("7fb0ea"), tag=Color("f6dfae"), bg=Color("0c0a11")},
+	"b": {ink=Color("24150c"), dim=Color("3f2c19"), hi=Color("6b1d1a"), good=Color("2f4d1d"), bad=Color("7a1a16"), blu=Color("1f3f6b"), tag=Color("f6dfae"), bg=Color("120b08")},
+	"c": {ink=Color("e4dccb"), dim=Color("857d8c"), hi=Color("e9ae56"), good=Color("8fc26a"), bad=Color("dd5c4c"), blu=Color("74a5e2"), tag=Color("e9ae56"), bg=Color("060509")},
+}
+var W := {}            # 창 안 글자색
+var SK := "a"          # UI 벌
+var US := 2.0 / 3.0    # UI 한 점이 화면 단위로 얼마인가
+var UV := Vector2(585, 270); var UL := 0.0; var UR := 0.0
+var ghost := 0.0       # 방금 잃은 생명력 자국
+var sbx := {}
+func ui_fit() -> void: # 한 점이 늘 정수 픽셀이 되면서 520x240 이 들어가는 가장 큰 크기
+	var k: float = get_viewport().get_stretch_transform().get_scale().x
+	var n: float = maxf(1, floorf(minf(VS.x * k / 520.0, VS.y * k / 240.0) + .01))
+	US = n / k; UV = (VS / US).floor(); UL = ceilf(li / US); UR = ceilf(ri / US); W = SKIN[SK]
+	ui.scale = Vector2(US, US)
+func tw(t: String, k := 11) -> float: return fnt[k].get_string_size(t, 0, -1, FN[k][1]).x
+func txt(x: float, y: float, t: String, c := INK, al := 0, k := 11, mul := 1) -> void: # y = 글자 윗선
+	var f: FontFile = fnt[k]; var sz: int = FN[k][1] * mul; var w := f.get_string_size(t, 0, -1, sz).x
+	var p := Vector2(roundf(x - w * al / 2.0), roundf(y + FN[k][2] * mul))
+	if c.get_luminance() > .36:
+		var sc := Color(.02, .015, .03, c.a * .9)
+		cv.draw_string(f, p + Vector2(0, mul), t, 0, -1, sz, sc); cv.draw_string(f, p + Vector2(mul, 0), t, 0, -1, sz, sc); cv.draw_string(f, p + Vector2(mul, mul), t, 0, -1, sz, sc)
 	cv.draw_string(f, p, t, 0, -1, sz, c)
-func cut(t: String, w: float) -> Array:
+func mid(r: Rect2, t: String, c := INK, k := 11) -> void: txt(r.get_center().x, floorf(r.get_center().y - FN[k][2] / 2.0) + 1, t, c, 1, k)
+func cut(t: String, w: float, k := 11) -> Array:
 	var o := []; var l := ""
 	for word in t.split(" "):
 		var n: String = word if l == "" else l + " " + word
-		if tw(n) > w and l != "": o.append(l); l = word
+		if tw(n, k) > w and l != "": o.append(l); l = word
 		else: l = n
 	o.append(l); return o
-func box(r: Rect2, bg := Color("15121c"), ed := Color("6b5a3c")) -> void:
-	r = Rect2(r.position.round(), r.size.round())
-	cv.draw_rect(r, Color("050409")); cv.draw_rect(r.grow(-1), ed); cv.draw_rect(r.grow(-2), bg)
-	cv.draw_rect(Rect2(r.position + Vector2(2, 2), Vector2(r.size.x - 4, 1)), bg.lightened(.1))
-	for c in [Vector2(1, 1), Vector2(r.size.x - 3, 1), Vector2(1, r.size.y - 3), r.size - Vector2(3, 3)]: cv.draw_rect(Rect2(r.position + c, Vector2(2, 2)), ed.lightened(.35))
+func bal(t: String, w: float, k := 11) -> Array: # 마지막 줄에 한 단어만 떨어지지 않게 고르게 나눈다
+	var o := cut(t, w, k); var n := o.size()
+	while n > 1 and w > 60:
+		w -= 5; var q := cut(t, w, k)
+		if q.size() > n or q.any(func(l): return tw(l, k) > w): break
+		o = q
+	return o
+func nine(n: String, r: Rect2, a := 1.0) -> void: # 모서리는 그대로, 가운데만 이어 붙인다
+	var key := SK + "_" + n
+	if not sbx.has(key):
+		var b := StyleBoxTexture.new(); b.texture = load("res://art/ui/%s.png" % key); b.set_texture_margin_all(12)
+		b.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE; b.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE; sbx[key] = b
+	var m := 12.0 if minf(r.size.x, r.size.y) >= 30 else floorf(minf(r.size.x, r.size.y) / 3)
+	sbx[key].set_texture_margin_all(m); sbx[key].modulate_color = Color(1, 1, 1, a)
+	sbx[key].draw(cv.get_canvas_item(), Rect2(r.position.round(), r.size.round()))
+func gly(n: String, c: Vector2, col := INK, sc := 1) -> void:
+	var t: Texture2D = tx["g_" + n]; var z := t.get_size() * sc; var p := (c - z / 2).round()
+	cv.draw_texture_rect(t, Rect2(p + Vector2(sc, sc), z), false, Color(0, 0, 0, col.a * .8) if col.get_luminance() > .2 else Color(0, 0, 0, 0)); cv.draw_texture_rect(t, Rect2(p, z), false, col)
+func ic(n: String, c: Vector2, sc := 1.0, mod := Color.WHITE) -> void: # 아이콘: 가운데 기준, 그림 한 점 = UI 한 점
+	if not PX.IMG.has(n if n.begins_with("o_") else "o_" + n): return
+	var z := Vector2(PX.IMG["o_" + n][0], PX.IMG["o_" + n][1]) * sc
+	cv.draw_texture_rect(tx["p_o_" + n], Rect2((c - z / 2).round(), z), false, mod)
+func chr(n: String, foot: Vector2, sc: float, f := 0, mod := Color.WHITE) -> void: # 창 안에 세우는 캐릭터
+	var c: Dictionary = PX.CHARS[n]
+	cv.draw_texture_rect_region(tx["c_" + n], Rect2((foot - Vector2(c.cx, c.foot) * sc).round(), Vector2(c.w, c.h) * sc), Rect2((c.a.idle[0] + f) * c.w, 0, c.w, c.h), mod)
 func btn(r: Rect2, n: String, v = null, on := true) -> void:
-	box(r, Color("2b2333") if on else Color("17141d"), Color("9a7b45") if on else Color("3c3642"))
+	nine("btn" if on else "btnoff", r)
 	if on: hits.append([r, n, v])
-func tbtn(r: Rect2, t: String, n: String, v = null, on := true) -> void:
-	btn(r, n, v, on); txt(r.get_center().x, r.position.y + (r.size.y - 11) / 2 , t, INK if on else DIM, 1)
+func tbtn(r: Rect2, t: String, n: String, v = null, on := true, main := false) -> void:
+	if main and SK != "c": nine("tag", r); hits.append([r, n, v])
+	else: btn(r, n, v, on)
+	mid(r, t, (W.tag if main else INK) if on else (DIM if SK != "b" else Color("3d2d1b")), 12 if main else 11)
 func obj(n: String, p: Vector2, mod := Color.WHITE) -> void:
 	if pimg("o_" + n, p + Vector2(8, 8), PS, mod, false): return
 	if not A.OBJ.has(n): return
@@ -323,20 +365,29 @@ func pimg(n: String, p: Vector2, sc := PS, mod := Color.WHITE, foot := true) -> 
 	cv.draw_texture_rect(tx["p_" + n], Rect2((p - Vector2(z.x / 2, z.y if foot else z.y / 2)).round(), z), false, mod); return true
 func wobj(n: String, p: Vector2, mod := Color.WHITE) -> void: # 길 위의 물건
 	if not pimg("o_" + n, p + Vector2(8, 15), PS, mod): obj(n, p, mod)
-func bar(r: Rect2, k: float, c: Color) -> void:
-	cv.draw_rect(r, Color("050409")); cv.draw_rect(r.grow(-1), Color("241e2a"))
+func rc(x: float, y: float, w: float, h: float, c: Color) -> void: cv.draw_rect(Rect2(x, y, w, h), c)
+func bar(r: Rect2, k: float, c: Color, g := 0.0) -> void: # 위는 밝고 아래는 어두운 막대, g = 방금 줄어든 자국
+	r = Rect2(r.position.round(), r.size.round()); var x := r.position.x; var y := r.position.y; var h := r.size.y
+	cv.draw_rect(r, Color("050409")); cv.draw_rect(r.grow(-1), Color("221b26")); rc(x + 1, y + 1, r.size.x - 2, 1, Color("120d16"))
 	var w := roundf((r.size.x - 2) * clampf(k, 0, 1))
-	cv.draw_rect(Rect2(r.position + Vector2(1, 1), Vector2(w, r.size.y - 2)), c); cv.draw_rect(Rect2(r.position + Vector2(1, 1), Vector2(w, 1)), c.lightened(.3))
+	if k > 0: w = maxf(1, w)
+	if g > k: rc(x + 1, y + 1, roundf((r.size.x - 2) * clampf(g, 0, 1)), h - 2, Color("e9cfa0"))
+	rc(x + 1, y + 1, w, h - 2, c)
+	if h >= 6: rc(x + 1, y + 1, w, 1, c.lightened(.35)); rc(x + 1, y + h - 1 - maxf(1, floorf(h / 4)), w, maxf(1, floorf(h / 4)), c.darkened(.28))
+	if w > 2 and k < 1: rc(x + w, y + 1, 1, h - 2, c.lightened(.45))
 func center() -> Vector2: return (VS / 2).floor()
 
 func _draw() -> void:
 	cv = self
 	if scr == "play": d_world()
 func _draw_ui() -> void:
-	cv = ui; hits = []
+	cv = ui; hits = []; ui_fit()
 	match scr:
 		"title": d_title()
-		"play": d_over(); d_hud(); d_pop()
+		"play":
+			d_over()
+			if (s.pend.is_empty() and pop == "") or anim() or s.dead or s.won: d_hud()
+			else: d_pop()
 		"dead": d_dead()
 		"altar": d_altar()
 		"help": d_help()
@@ -367,20 +418,19 @@ func d_world() -> void:
 	for a in L: d_act(a, off)
 	for f in fxs: d_fx(f, off)
 func d_over() -> void: # 어둠 위에 또렷하게 보여야 하는 것
-	var off := woff
 	for a in L:
-		if a.k != "hero" and a.st == "sleep" and fmod(clock + a.p.x * .3, 1.6) < 1.1: txt(off.x + a.p.x * T16 + 14, off.y + a.p.y * T16 - 11 - roundf(fmod(clock + a.p.x * .3, 1.6) * 4), "z", DIM)
+		var q: Vector2 = ((woff + a.p * T16) / US).round()
+		if a.k != "hero" and a.st == "sleep" and fmod(clock + a.p.x * .3, 1.6) < 1.1: txt(q.x + 20, q.y - 16 - roundf(fmod(clock + a.p.x * .3, 1.6) * 6), "z", Color("b9a6e0"))
 		if a.k == "hero" or a.hp >= a.mhp: continue
-		var bp: Vector2 = off + a.p * T16 + Vector2(0, -9)
-		bar(Rect2(bp.round(), Vector2(16, 4)), float(a.hp) / a.mhp, RED)
+		bar(Rect2(q + Vector2(0, -12), Vector2(24, 5)), float(a.hp) / a.mhp, RED)
 	for f in flo:
-		var k: float = (clock - f.t) / .8
-		txt(off.x + f.p.x * T16 + 8, off.y + f.p.y * T16 - 14 - k * 12, f.s, Color(f.c, 1.0 if k < .7 else (1 - k) / .3), 1, f.s.length() < 5)
-	if flash > 0: cv.draw_rect(Rect2(Vector2.ZERO, VS), Color(1, 1, .9, flash * 3))
-	elif flash < 0: cv.draw_rect(Rect2(Vector2.ZERO, VS), Color(.25, 0, .1, -flash * .8))
-	if view_hp < s.p.mhp * .3:
-		var a := .25 + .15 * sin(clock * 5)
-		for i in 4: cv.draw_rect(Rect2(Vector2(i * 2, i * 2), VS - Vector2(i * 4, i * 4)), Color(.8, .05, .05, a * (1 - i * .25)), false, 2)
+		var k: float = (clock - f.t) / .8; var q: Vector2 = (woff + f.p * T16) / US; var num: bool = f.s.length() < 5
+		txt(q.x + 12, q.y - 22 - roundf(k * 16), f.s, Color(f.c, 1.0 if k < .7 else (1 - k) / .3), 1, 14 if num else 12)
+	if flash > 0: cv.draw_rect(Rect2(Vector2.ZERO, UV), Color(1, 1, .9, flash * 3))
+	elif flash < 0: cv.draw_rect(Rect2(Vector2.ZERO, UV), Color(.25, 0, .1, -flash * .8))
+	if view_hp < s.p.mhp * .3: # 위험: 가장자리가 붉게
+		var a := .16 + .10 * sin(clock * 5)
+		for i in 8: cv.draw_rect(Rect2(Vector2(i * 2, i * 2), UV - Vector2(i * 4, i * 4)), Color(.8, .05, .05, a * (1 - i / 8.0)), false, 2)
 const TOP := Color("0e0c15")
 func d_cell(x: int, y: int, p: Vector2) -> void:
 	var i: int = s.ix(x, y); var g: PackedByteArray = s.grid; var W: int = s.W; var t: int = g[i]
@@ -500,192 +550,312 @@ func d_fx(f: Dictionary, off: Vector2) -> void:
 		_:
 			for i in 14: px(p + Vector2((i * 7 % 17) - 8, 8 - fmod(k * 26 + i * 5, 26)), 2, Color("ffe08a", 1 - k * .7))
 
-# ------------------------------------------------ 위아래 정보
+# ------------------------------------------------ 던전 화면의 정보와 단추
 func d_hud() -> void:
-	var p: Dictionary = s.p; var w := VS.x
-	box(Rect2(li + 3, 3, 134, 40), Color(.07, .06, .1, .88))
-	txt(li + 9, 7, "Lv.%d" % p.lv, GOLD); obj("coin", Vector2(li + 88, 3)); txt(li + 131, 7, str(p.coin), GOLD, 2)
-	bar(Rect2(li + 7, 18, 126, 11), float(view_hp) / p.mhp, Color("a83434")); txt(li + 70, 18, "%d / %d" % [view_hp, p.mhp], INK, 1)
-	bar(Rect2(li + 7, 29, 62, 10), float(p.mp) / p.mmp, Color("38589f")); txt(li + 38, 29, "%d / %d" % [p.mp, p.mmp], INK, 1)
-	bar(Rect2(li + 71, 29, 62, 10), float(p.xp) / s.need(), Color("93742a")); txt(li + 102, 29, "경험 %d%%" % (100 * p.xp / s.need()), INK, 1)
-	var x := li + 3
+	var p: Dictionary = s.p; var x := UL + 6; var low: bool = view_hp < p.mhp * .35
+	# 왼쪽 위: 얼굴·생명력·마나·동전
+	nine("plate", Rect2(x, 6, 190, 48)); hits.append([Rect2(x, 6, 190, 48), "pop", "info"])
+	nine("slot", Rect2(x + 3, 9, 42, 42)); var hc: Dictionary = PX.CHARS[hero_look()]
+	var hurt: float = clock - act[0].sh if act[0].sh > 0 else 9.0
+	rc(x + 7, 13, 34, 34, Color("3a1a1e") if low else Color("2a2f3b"))
+	cv.draw_texture_rect_region(tx["c_" + hero_look()], Rect2(x + 7 + (roundf(sin(hurt * 70) * 2) if hurt < .25 else 0.0), 13, 34, 34), Rect2(hc.cx - 9, hc.top + 1, 17, 17), Color(1.6, .7, .7) if hurt < .25 else Color.WHITE)
+	nine("tag" if SK != "c" else "inset", Rect2(x, 40, 19, 16)); txt(x + 10, 44, str(p.lv), W.tag, 1, 9)
+	var bx := x + 49
+	bar(Rect2(bx, 11, 135, 14), float(view_hp) / p.mhp, Color("b03a36") if not low or fmod(clock, .8) < .5 else Color("e2574a"), ghost / p.mhp)
+	txt(bx + 67, 14, "%d / %d" % [view_hp, p.mhp], INK, 1, 9)
+	bar(Rect2(bx, 27, 86, 13), float(p.mp) / p.mmp, Color("3f66b4")); txt(bx + 43, 29, "%d / %d" % [p.mp, p.mmp], INK, 1, 9)
+	bar(Rect2(bx, 43, 135, 5), float(p.xp) / s.need(), Color("c0923a"))
+	ic("coin", Vector2(bx + 99, 34)); txt(bx + 110, 29, str(p.coin), GOLD, 0, 11)
+	# 걸린 효과: 아이콘 + 남은 턴
+	var bfx := x
 	for k in p.buff:
-		box(Rect2(x, 45, 20, 29), Color("18211b") if D.BUFF[k].good else Color("261318"), Color("4c7a4c") if D.BUFF[k].good else Color("8a3a40"))
-		obj(D.BUFF[k].i, Vector2(x + 2, 46)); txt(x + 10, 61, str(p.buff[k]), INK, 1); x += 21
-	txt(w / 2 + 14, 5, "지하 %d층" % s.depth, INK, 1); txt(w / 2 + 14, 17, "%d턴 · 밤 %d" % [s.turn, s.night() + 1], DIM, 1)
-	for k in 3: tbtn(Rect2(w - ri - 93 + k * 30.5, 3, 29, 22), ["지도", "상태", "메뉴"][k], "pop", ["map", "info", "menu"][k])
-	# 기록 글: 가운데 아래
-	var ly := VS.y - 5
-	for i in logs.size():
-		var g: Array = logs[-1 - i]; var al: float = clampf(5 - (clock - g[2]), 0, 1)
-		if al <= 0: continue
-		var ls := cut(g[0], w - li - ri - 206); ly -= ls.size() * 12
-		for j in ls.size(): txt(w / 2, ly + j * 12, ls[j], Color(g[1], al * (1.0 if i == 0 else .55)), 1)
-	# 왼손: 이동
-	var B := 30.0; var o := Vector2(li + 6, VS.y - B * 3 - 6)
-	for d in [[1, 1, 0], [2, 0, 1], [3, 2, 1], [0, 1, 2]]:
-		var r := Rect2(o + Vector2(d[1], d[2]) * (B + .5), Vector2(B, B)); btn(r, "dir", d[0])
-		var c := r.get_center().round(); var v := Vector2(s.DIRS[d[0]]); var q := Vector2(v.y, v.x)
-		for i in 5: cv.draw_rect(Rect2(c + v * (4 - i) - q.abs() * i - Vector2(1, 1), Vector2(2, 2) + q.abs() * i * 2), GOLD if held != d[0] else INK)
-	var rw := Rect2(o + Vector2(1, 1) * (B + .5), Vector2(B, B)); btn(rw, "dir", 4); txt(rw.get_center().x, rw.position.y + 10, "대기", DIM, 1)
-	# 오른손: 기술·물약·두루마리
-	var S := 30.0; var ox := w - ri - S * 3 - 7; var oy := VS.y - S * 2 - 7; var i2 := 0
+		var g: bool = D.BUFF[k].good; var bw := 42 if p.buff[k] < 100 else 50; nine("plate", Rect2(bfx, 59, bw, 22)); rc(bfx + 4, 77, bw - 8, 1, GRN if g else RED)
+		ic(D.BUFF[k].i, Vector2(bfx + 13, 69), 1.0); txt(bfx + 31 + (bw - 42) / 2, 65, str(p.buff[k]), GRN if g else Color("f08a7a"), 1, 9); bfx += bw + 2
+	# 가운데 위: 층, 밤이 깊어지는 정도
+	var cx := floorf(maxf(UV.x / 2, UL + 262)); nine("tag", Rect2(cx - 42, 5, 84, 20)); mid(Rect2(cx - 42, 5, 84, 20), "지하 %d층" % s.depth, W.tag, 12)
+	var ng := float(s.turn % D.NIGHT) / D.NIGHT; gly("moon", Vector2(cx - 36, 34), Color("b9a6e0")); bar(Rect2(cx - 28, 31, 42, 6), ng, Color("7a63b0")); txt(cx + 18, 29, "밤 %d" % (s.night() + 1), Color("b9a6e0"), 0, 9)
+	# 지금 상대하는 적
+	var foe := {}; var fd := 99.0
+	for m in s.mons:
+		var q := Vector2i(m.x, m.y); var di: float = absi(q.x - s.p.x) + absi(q.y - s.p.y) + float(m.hp) / m.mhp * .5 # 같은 거리면 다친 쪽
+		if di < fd and di < 6 and m.st != "sleep" and s.sees(q) and act.has(m.id): fd = di; foe = m
+	if not foe.is_empty():
+		var a: Dictionary = act[foe.id]; var r := Rect2(cx - 62, 43, 124, 27); nine("plate", r)
+		var cc: Dictionary = PX.CHARS["m_" + foe.k]; cv.draw_texture_rect_region(tx["c_m_" + foe.k], Rect2(r.position + Vector2(4, 3), Vector2(20, 20)), Rect2(cc.cx - 10, cc.foot - 20, 20, 20))
+		txt(r.position.x + 28, 48, D.MON[foe.k].n if not foe.boss else "우두머리 " + D.MON[foe.k].n, INK if not foe.boss else Color("f08a7a"), 0, 9); txt(r.end.x - 6, 48, "%d" % maxi(0, a.hp), Color("f0a08e"), 2, 9)
+		bar(Rect2(r.position.x + 27, 59, 91, 6), float(a.hp) / a.mhp, RED)
+	# 오른쪽 위: 작은 지도, 가방, 메뉴
+	var mr := Rect2(UV.x - UR - 6 - 94, 6, 94, 64); nine("slot", mr); hits.append([mr, "pop", "map"]); mini_map(mr.grow(-5))
+	for k in 2:
+		var r := Rect2(mr.position.x - 36 - k * 36, 6, 33, 33); nine("slot", r); hits.append([r, "pop", ["menu", "info"][k]]); gly(["menu", "bag"][k], r.get_center(), INK)
+	d_log()
+	# 왼손: 이동판
+	var o := Vector2(UL + 8, UV.y - 118); cv.draw_texture(tx[SK + "_pad"], o)
+	for d in [[1, 36, 0], [2, 0, 36], [3, 72, 36], [0, 36, 72]]:
+		var r := Rect2(o + Vector2(d[1], d[2]), Vector2(38, 38)); hits.append([r.grow(3), "dir", d[0]])
+		var on: bool = held == d[0]
+		if on: rc(r.position.x + 5, r.position.y + 5, 28, 28, Color(1, .75, .35, .22))
+		var v := Vector2(s.DIRS[d[0]]); var q := Vector2(v.y, v.x).abs(); var c := r.get_center().round() + v * (4 if on else 3)
+		for z in 2:
+			for i in 7: var e := c + v * (4 - i) - q * i + Vector2(0, 1 - z); cv.draw_rect(Rect2(e, Vector2(1, 1) + q * i * 2), Color("050409") if z == 0 else (Color("fff0c4") if on else Color("d9ad62")))
+	var wr := Rect2(o + Vector2(37, 37), Vector2(36, 36)); hits.append([wr, "dir", 4]); mid(wr, "대기", INK if held == 4 else Color("a79fae"), 9)
+	# 오른손: 위 기술, 아래 물건
+	var S := 40.0; var ox := UV.x - UR - S * 3 - 14; var oy := UV.y - S * 2 - 12; var n := 0
 	for k in D.SKILL:
-		var r := Rect2(ox + i2 * (S + .5), oy, S, S); var has: bool = p.skill.has(k); var sk: Dictionary = D.SKILL[k]
-		var ok: bool = has and p.mp >= sk.mp and (sk.cd == 0 or p.cd <= 0)
-		btn(r, "skill", k, has)
-		if has:
-			obj(sk.i, r.position + Vector2(7, 5), Color.WHITE if ok else Color(.35, .35, .4))
-			if sk.cd and p.cd > 0: txt(r.get_center().x, r.position.y + 10, str(p.cd), INK, 1)
-			elif sk.mp: txt(r.end.x - 4, r.end.y - 12, str(sk.mp), BLU, 2)
-		else: cv.draw_rect(Rect2(r.get_center() - Vector2(2, 2), Vector2(4, 4)), Color("3c3642"))
-		i2 += 1
-	var rp := Rect2(ox, oy + S + .5, S, S); btn(rp, "pot", null, p.pot > 0)
-	obj("potion", rp.position + Vector2(7, 5), Color.WHITE if p.pot > 0 else Color(.35, .35, .4)); txt(rp.end.x - 4, rp.end.y - 12, str(p.pot), INK, 2)
+		var r := Rect2(ox + n * (S + 3), oy, S, S); n += 1
+		if not p.skill.has(k): nine("off", r); gly("lock", r.get_center(), Color("4d4656")); continue
+		var sk: Dictionary = D.SKILL[k]; var ok: bool = p.mp >= sk.mp and (sk.cd == 0 or p.cd <= 0)
+		nine("slot", r); hits.append([r, "skill", k]); ic(sk.i, r.get_center() - Vector2(0, 2), 1.0, Color.WHITE if ok else Color(.38, .36, .42))
+		if sk.cd and p.cd > 0:
+			var hh := roundf(30.0 * p.cd / sk.cd); rc(r.position.x + 5, r.position.y + 5, 30, hh, Color(0, 0, 0, .55)); mid(r, str(p.cd), INK, 14)
+		elif sk.mp: chip(r, str(sk.mp), Color("9cc4ff") if ok else Color("f08a7a"))
+	oy += S + 3
+	var rp := Rect2(ox, oy, S, S); nine("slot" if p.pot > 0 else "off", rp); ic("potion", rp.get_center() - Vector2(0, 1), 1.0, Color.WHITE if p.pot > 0 else Color(.3, .28, .34))
+	if p.pot > 0:
+		hits.append([rp, "pot", null]); chip(rp, "x%d" % p.pot, INK)
+		if low: cv.draw_rect(rp.grow(-2), Color(1, .8, .35, .35 + .35 * sin(clock * 6)), false, 2) # 위험할 때 알려 준다
 	for i in 2:
-		var r := Rect2(ox + (i + 1) * (S + .5), oy + S + .5, S, S); var has: bool = i < p.scr.size()
-		btn(r, "scr", i, has)
-		if has: obj(D.SCROLL[p.scr[i]].i, r.position + Vector2(7, 7))
-		else: obj("scroll", r.position + Vector2(7, 7), Color(.25, .25, .3))
+		var r := Rect2(ox + (i + 1) * (S + 3), oy, S, S)
+		if i < p.scr.size(): nine("slot", r); hits.append([r, "scr", i]); ic("scroll", r.get_center() - Vector2(4, 2), 1.0, Color(.62, .58, .55)); ic(D.SCROLL[p.scr[i]].i, r.get_center() + Vector2(4, 3))
+		else: nine("off", r); ic("scroll", r.get_center(), 1.0, Color(.24, .22, .27))
+func chip(r: Rect2, t: String, c: Color) -> void: # 칸 오른쪽 아래 작은 숫자
+	var w := tw(t, 9) + 5; rc(r.end.x - w - 3, r.end.y - 14, w, 11, Color(.03, .025, .05, .85)); txt(r.end.x - 5, r.end.y - 13, t, c, 2, 9)
+func d_log() -> void:
+	var ly := UV.y - 8; var wmax := UV.x - UL - UR - 290
+	for i in logs.size():
+		var g: Array = logs[-1 - i]; var al: float = clampf(5 - (clock - g[2]), 0, 1) * (1.0 if i == 0 else .65)
+		if al <= 0: continue
+		var ls := cut(g[0], wmax); ly -= ls.size() * 15
+		for j in ls.size():
+			var w := tw(ls[j]) + 14; var q := Vector2(roundf(UL + 126 + wmax / 2 + 6), ly + j * 15)
+			rc(q.x - w / 2, q.y - 2, w, 15, Color(0, 0, 0, .55 * al)); txt(q.x, q.y, ls[j], Color(g[1], al), 1)
+func mcol(i: int) -> Color:
+	var t: int = s.grid[i]
+	if t == 0 or t == 3: return Color("4a4260")
+	if t == 2: return Color("c08048")
+	return Color("8f98b0") if s.vis.has(i) else Color("5d6580")
+func mpoi(i: int) -> bool:
+	var q: Dictionary = s.objs.get(i, {}); return q.get("k", "") in ["chest", "event", "shop", "shrine", "potion", "scroll"] and not q.get("open", false) and not q.get("done", false)
+func mini_map(r: Rect2) -> void: # 내 둘레만, 한 칸 = 2점
+	cv.draw_rect(r, Color("07060b")); var hw := int(r.size.x / 4); var hh := int(r.size.y / 4)
+	for dy in range(-hh, hh):
+		for dx in range(-hw, hw):
+			var x: int = s.p.x + dx; var y: int = s.p.y + dy
+			if x < 0 or y < 0 or x >= s.W or y >= s.W: continue
+			var i: int = s.ix(x, y)
+			if not s.seen[i]: continue
+			var c := mcol(i)
+			if s.grid[i] == 6: c = GOLD
+			elif mpoi(i): c = Color("9fe070")
+			rc(r.position.x + (dx + hw) * 2, r.position.y + (dy + hh) * 2, 2, 2, c)
+	for m in s.mons:
+		var v := Vector2i(m.x - s.p.x, m.y - s.p.y)
+		if s.sees(Vector2i(m.x, m.y)) and absi(v.x) < hw and absi(v.y) < hh: rc(r.position.x + (v.x + hw) * 2, r.position.y + (v.y + hh) * 2, 2, 2, Color("ff5a48"))
+	rc(r.position.x + hw * 2 - 1, r.position.y + hh * 2 - 1, 4, 4, Color.BLACK); rc(r.position.x + hw * 2, r.position.y + hh * 2, 2, 2, Color.WHITE)
 
 # ------------------------------------------------ 창
-func win(h: float, title: String, w := 168.0) -> Rect2:
-	hits = []; cv.draw_rect(Rect2(Vector2.ZERO, VS), Color(0, 0, 0, .62)); hits.append([Rect2(Vector2.ZERO, VS), "none", null])
-	var r := Rect2(floorf(VS.x / 2) - w / 2, floorf((VS.y - h) / 2), w, h); box(r); txt(VS.x / 2, r.position.y + 7, title, GOLD, 1, true); return r
+func win(w: float, h: float, title: String, close := false) -> Rect2: # 돌려주는 값은 창 안쪽
+	cv.draw_rect(Rect2(Vector2.ZERO, UV), Color(0, 0, 0, .5)); hits.append([Rect2(Vector2.ZERO, UV), "pop" if close else "none", "" if close else null])
+	var r := Rect2(floorf((UV.x - w) / 2), floorf((UV.y - h) / 2) + 5, w, h); nine("win", r); hits.append([r, "none", null])
+	if title != "":
+		var tww := maxf(96, tw(title, 12) + 40); var t := Rect2(floorf(UV.x / 2 - tww / 2), r.position.y - 9, tww, 22); nine("tag", t); mid(t, title, W.tag, 12)
+	if close: var b := Rect2(r.end.x - 31, r.position.y + 5, 26, 26); btn(b, "pop", ""); gly("x", b.get_center()); hits.append([b.grow(5), "pop", ""])
+	return r
+func scene(r: Rect2, n: String, sc := 3.0) -> void: # 등불 아래 물건 하나: 사건·상점·계단 그림칸
+	nine("inset", r); var q := r.grow(-3); var gy := q.end.y - 26
+	for x in ceili(q.size.x / 24):
+		for y in ceili((gy - q.position.y) / 24): reg(Rect2(q.position.x + x * 24, gy - (y + 1) * 24, 24, 24), q, (x * 7 + y * 3) % 2, 1)
+		reg(Rect2(q.position.x + x * 24, gy, 24, 24), q, (x * 5) % 2, 0); reg(Rect2(q.position.x + x * 24, gy + 24, 24, 24), q, (x * 3 + 1) % 2, 0)
+	var c := Vector2(q.get_center().x, gy); var fl := sin(clock * 7) * 1.5
+	if n == "stairs": cv.draw_texture_rect_region(tx.dungeon, Rect2(c - Vector2(24, 26), Vector2(48, 48)), Rect2(12 * 24, 0, 24, 24))
+	for y in ceili(q.size.y / 4):
+		for x in ceili(q.size.x / 4):
+			var pp := q.position + Vector2(x, y) * 4; var l := 1.0 - (pp + Vector2(2, 2)).distance_to(c - Vector2(0, 14)) / (62 + fl); var z := (q.end - pp).min(Vector2(4, 4))
+			cv.draw_rect(Rect2(pp, z), Color(.03, .02, .06, clampf(.92 - l * 1.1, .12, .92))); if l > .1: cv.draw_rect(Rect2(pp, z), Color(1, .5, .15, l * .13))
+	if n != "stairs":
+		var z := Vector2(PX.IMG["o_" + n][0], PX.IMG["o_" + n][1]) * sc; rc(c.x - z.x * .4, c.y + 7, z.x * .8, 4, Color(0, 0, 0, .4)); cv.draw_texture_rect(tx["p_o_" + n], Rect2((c - Vector2(z.x / 2, z.y - 10)).round(), z), false)
+func reg(r: Rect2, clip: Rect2, k: int, row: int) -> void: # 그림칸 밖으로 안 나가게 잘라 붙인다
+	var q := r.intersection(clip)
+	if q.has_area(): cv.draw_texture_rect_region(tx.dungeon, q, Rect2(Vector2(k * 24, row * 24) + q.position - r.position, q.size))
+func ask(title: String, pic: String, t: String, col: Color, opts: Array) -> void: # 그림 + 글 + 고를 것
+	var ls := bal(t, 226); var ch := 22 + ls.size() * 16 + 10 + opts.size() * 33; var h := maxf(150, ch + 10)
+	var r := win(376, h, title); scene(Rect2(r.position + Vector2(12, 20), Vector2(112, h - 32)), pic)
+	var x := r.position.x + 134; var y := r.position.y + 24
+	for l in ls: txt(x, y, l, col); y += 16
+	y = r.end.y - 12 - opts.size() * 33 + 3
+	for o in opts:
+		var b := Rect2(x, y, 230, 30); btn(b, "pick", o[1], o[2]); gly("tri", Vector2(x + 13, y + 15), GOLD if o[2] else Color("5a5260")); txt(x + 23, y + 9, o[0], INK if o[2] else (DIM if SK != "b" else Color("3d2d1b"))); y += 33
 func d_pop() -> void:
-	if anim() or s.dead or s.won: return
 	if not s.pend.is_empty():
 		var q: Dictionary = s.pend
 		match q.k:
 			"level":
-				var r := win(24 + 3 * 45, "레벨 %d! 하나를 고르세요" % s.p.lv)
+				var r := win(424, 186, "레벨 %d" % s.p.lv); txt(UV.x / 2, r.position.y + 20, "하나를 골라 몸에 익힌다", W.dim, 1)
 				for i in 3:
-					var k: String = q.o[i]; var b := Rect2(r.position + Vector2(6, 24 + i * 44), Vector2(156, 41)); btn(b, "pick", i)
-					var u: Dictionary = D.LEVELUP.get(k, D.SKILL.get(k)); obj(u.i, b.position + Vector2(5, 12))
-					var lv: int = s.p.skill.get(k, 0)
-					txt(b.position.x + 25, b.position.y + (9 if tw(u.d) <= 126 else 5), u.n + ("" if D.LEVELUP.has(k) else (" (새 기술)" if lv == 0 else " %d단계" % (lv + 1))), GOLD)
-					var ls := cut(u.d, 126)
-					for j in ls.size(): txt(b.position.x + 25, b.position.y + (22 if ls.size() == 1 else 17) + j * 11, ls[j], INK)
+					var k: String = q.o[i]; var b := Rect2(r.position + Vector2(13 + i * 134, 38), Vector2(130, 136)); btn(b, "pick", i)
+					var u: Dictionary = D.LEVELUP.get(k, D.SKILL.get(k)); var lv: int = s.p.skill.get(k, 0); var c := b.position.x + 65
+					nine("inset" if SK != "b" else "slot", Rect2(c - 24, b.position.y + 10, 48, 48)); ic(u.i, Vector2(c, b.position.y + 34), 2)
+					txt(c, b.position.y + 65, u.n, GOLD, 1, 12)
+					if D.SKILL.has(k): txt(c, b.position.y + 81, "새 기술" if lv == 0 else "%d단계 > %d단계" % [lv, lv + 1], GRN, 1, 9)
+					var ls := bal(u.d, 114); var y := b.position.y + (97 if D.SKILL.has(k) else 88)
+					for j in ls.size(): txt(c, y + j * 13, ls[j], INK, 1, 11 if ls.size() < 3 else 9)
 			"stairs":
-				var r := win(112, "내려가는 계단"); var room: int = s.mons.filter(func(m): return m.st == "hunt").size()
-				txt(VS.x / 2, r.position.y + 26, "내려가면 올라올 수 없다." if room == 0 else "쫓아오는 괴물을 따돌릴 수 있다!", INK if room == 0 else RED, 1)
-				tbtn(Rect2(r.position + Vector2(6, 46), Vector2(156, 28)), "지하 %d층으로 내려간다" % (s.depth + 1), "pick", 0); tbtn(Rect2(r.position + Vector2(6, 78), Vector2(156, 28)), "아직 둘러본다", "pick", 1)
+				var room: int = s.mons.filter(func(m): return m.st == "hunt").size()
+				ask("내려가는 계단", "stairs", "아래에서 찬 바람이 올라온다. 내려가면 다시 올라올 수 없다." if room == 0 else "괴물이 쫓아온다! 지금 내려가면 따돌릴 수 있다.", W.ink if room == 0 else W.bad, [["지하 %d층으로 내려간다" % (s.depth + 1), 0, true], ["아직 둘러본다", 1, true]])
 			"event":
-				var e: Dictionary = D.EVENT[q.s]; var ls := cut(e.t, 150)
-				var r := win(50 + ls.size() * 13 + e.o.size() * 29, e.n)
-				obj(q.s if q.s != "fire" else "fire%d" % (int(clock * 5) % 2), Vector2(VS.x / 2 - 8, r.position.y + 21))
-				for j in ls.size(): txt(VS.x / 2, r.position.y + 41 + j * 13, ls[j], INK, 1)
-				for i in e.o.size(): tbtn(Rect2(r.position + Vector2(6, 45 + ls.size() * 13 + i * 29), Vector2(156, 26)), e.o[i][0], "pick", i, s.can(i))
+				var e: Dictionary = D.EVENT[q.s]; var o := []
+				for i in e.o.size(): o.append([e.o[i][0], i, s.can(i)])
+				ask(e.n, q.s if q.s != "fire" else "fire%d" % (int(clock * 5) % 2), e.t, W.ink, o)
 			"shop":
-				var r := win(150, "비밀 상점", 312)
-				obj("shop", Vector2(r.position.x + 9, r.position.y + 25)); txt(r.position.x + 32, r.position.y + 29, "'나가면 두 번 다시 못 만날 걸세.'")
-				obj("coin", Vector2(r.end.x - 50, r.position.y + 25)); txt(r.end.x - 10, r.position.y + 29, str(s.p.coin), GOLD, 2)
+				var r := win(460, 196, "비밀 상점"); scene(Rect2(r.position + Vector2(12, 20), Vector2(112, 118)), "shop")
+				var ls := cut("나가면 두 번 다시 못 만날 걸세.", 110)
+				for j in ls.size(): txt(r.position.x + 68, r.position.y + 146 + j * 15, ls[j], W.dim, 1)
+				var x := r.position.x + 134; txt(x, r.position.y + 25, "이번 판 동전으로만 살 수 있다", W.dim); ic("coin", Vector2(r.end.x - 44, r.position.y + 30)); txt(r.end.x - 14, r.position.y + 25, str(s.p.coin), W.hi, 2, 12)
 				for i in q.items.size():
-					var it: Array = q.items[i]; var sold: bool = it.size() > 4
-					var b := Rect2(r.position + Vector2(6 + i % 2 * 151, 50 + i / 2 * 32), Vector2(149, 29)); btn(b, "pick", i, not sold and s.p.coin >= it[3])
-					obj(it[2], b.position + Vector2(5, 6)); txt(b.position.x + 25, b.position.y + 9, it[1], DIM if sold else INK); txt(b.end.x - 6, b.position.y + 9, "판매됨" if sold else str(it[3]), DIM if sold else GOLD, 2)
-				tbtn(Rect2(r.position + Vector2(76, 118), Vector2(160, 26)), "떠난다", "pick", -1)
-	elif pop == "map":
-		var r := win(158, "", 262); var o := r.position + Vector2(7, 7)
-		cv.draw_rect(Rect2(o - Vector2(1, 1), Vector2(146, 146)), Color("08070c"))
-		for i in s.W * s.W:
-			if not s.seen[i]: continue
-			var t: int = s.grid[i]; var c := Color("7a84a0")
-			if t == 0 or t == 3: c = Color("3b3550")
-			elif t == 2: c = Color("c08048")
-			elif t == 5: c = BLU
-			elif t == 6: c = GOLD
-			var q: Dictionary = s.objs.get(i, {})
-			if q.get("k", "") in ["chest", "event", "shop", "shrine", "potion", "scroll"] and not q.get("open", false) and not q.get("done", false): c = GRN
-			cv.draw_rect(Rect2(o + Vector2(i % s.W, i / s.W) * 3, Vector2(3, 3)), c)
-		for m in s.mons: if s.sees(Vector2i(m.x, m.y)): cv.draw_rect(Rect2(o + Vector2(m.x, m.y) * 3, Vector2(3, 3)), RED)
-		if fmod(clock, .6) < .4: cv.draw_rect(Rect2(o + Vector2(s.p.x, s.p.y) * 3 - Vector2(1, 1), Vector2(5, 5)), INK)
-		var tx0 := o.x + 154
-		txt(tx0, o.y + 2, "지하 %d층" % s.depth, GOLD, 0, true)
-		var ly2 := o.y + 24
-		for a in [[INK, "나"], [GOLD, "내려가는 계단"], [GRN, "살펴볼 곳"], [Color("c08048"), "문"], [RED, "괴물"]]: cv.draw_rect(Rect2(tx0, ly2 + 2, 6, 6), a[0]); txt(tx0 + 11, ly2, a[1]); ly2 += 15
-		tbtn(Rect2(Vector2(tx0, r.end.y - 34), Vector2(94, 27)), "닫기", "pop", "")
+					var it: Array = q.items[i]; var sold: bool = it.size() > 4; var can: bool = not sold and s.p.coin >= it[3]
+					var b := Rect2(x + i % 2 * 158, r.position.y + 42 + i / 2 * 54, 155, 51); btn(b, "pick", i, can); nine("slot" if can else "off", Rect2(b.position + Vector2(6, 8), Vector2(34, 34))); ic(it[2], b.position + Vector2(23, 25), 1, Color.WHITE if not sold else Color(.35, .33, .38))
+					var nl: PackedStringArray = it[1].split(" ("); var nc: Color = INK if can else (DIM if SK != "b" else Color("3d2d1b"))
+					txt(b.position.x + 46, b.position.y + 11, nl[0], nc)
+					if nl.size() > 1: txt(b.end.x - 9, b.end.y - 16, nl[1].trim_suffix(")"), GRN if can else nc, 2, 9)
+					if sold: txt(b.end.x - 9, b.end.y - 17, "팔렸다", DIM, 2, 9)
+					else: ic("coin", Vector2(b.position.x + 53, b.end.y - 12), 1, Color.WHITE if can else Color(.5, .48, .5)); txt(b.position.x + 64, b.end.y - 18, str(it[3]), GOLD if can else Color("e07a68"), 0, 12)
+				tbtn(Rect2(x, r.end.y - 41, 313, 29), "떠난다", "pick", -1)
+	elif pop == "map": d_map()
 	elif pop == "menu":
-		var r := win(140, "잠시 멈춤")
-		txt(VS.x / 2, r.position.y + 23, "지금 끝나면 크레딧 %d" % s.credit(), DIM, 1)
-		tbtn(Rect2(r.position + Vector2(6, 40), Vector2(156, 28)), "계속하기", "pop", "")
-		tbtn(Rect2(r.position + Vector2(6, 72), Vector2(156, 28)), "저장하고 첫 화면으로", "title")
-		tbtn(Rect2(r.position + Vector2(6, 104), Vector2(156, 28)), "이번 판 포기하기", "giveup")
-	elif pop == "info":
-		var rows := [["공격", "%d" % roundi(s.atk())], ["방어", str(s.dfn())], ["무기", D.WEP[s.p.wep][0]], ["갑옷", D.ARM[s.p.arm][0]], ["지금 있는 곳", "지하 %d층" % s.depth], ["쓰러뜨린 적", str(s.kills)]]
-		var r := win(162, "내 상태", 356)
-		var y := r.position.y + 28; var x1 := r.position.x + 12
-		for a in rows: txt(x1, y, a[0], DIM); txt(x1 + 128, y, a[1], INK, 2); y += 16
-		y = r.position.y + 26; var x2 := x1 + 144
-		if s.p.skill.is_empty() and s.p.scr.is_empty(): txt(x2, y, "아직 배운 기술이 없다.", DIM)
-		for k in s.p.skill: obj(D.SKILL[k].i, Vector2(x2, y)); txt(x2 + 21, y - 1, "%s %d단계" % [D.SKILL[k].n, s.p.skill[k]], GOLD); txt(x2 + 21, y + 10, D.SKILL[k].d); y += 24
-		for k in s.p.scr: obj(D.SCROLL[k].i, Vector2(x2, y)); txt(x2 + 21, y - 1, D.SCROLL[k].n, GOLD); txt(x2 + 21, y + 10, D.SCROLL[k].d); y += 24
-		tbtn(Rect2(x1, r.end.y - 34, 128, 27), "닫기", "pop", "")
+		var r := win(236, 164, "잠시 멈춤", true)
+		txt(UV.x / 2, r.position.y + 22, "%d턴째 · 지금 끝나면 크레딧 %d" % [s.turn, s.credit()], W.dim, 1, 9)
+		var y := r.position.y + 42
+		for a in [["계속하기", "pop", "", true], ["저장하고 첫 화면으로", "title", null, false], ["이번 판 포기하기", "giveup", null, false]]: tbtn(Rect2(r.position.x + 14, y, 208, 32), a[0], a[1], a[2], true, a[3]); y += 36
+	elif pop == "info": d_info()
+func d_map() -> void:
+	var r := win(470, 222, "", true); var q := Rect2(r.position + Vector2(12, 12), Vector2(312, 198)); nine("inset", q)
+	var a := Vector2i(99, 99); var b := Vector2i(-1, -1)
+	for i in s.W * s.W: if s.seen[i]: var v := Vector2i(i % s.W, i / s.W); a = a.min(v); b = b.max(v)
+	var n := b - a + Vector2i.ONE; var z := clampi(int(minf(300.0 / n.x, 186.0 / n.y)), 3, 7); var o := (q.get_center() - Vector2(n) * z / 2).round() - Vector2(a) * z
+	for i in s.W * s.W: if s.seen[i]: rc(o.x + i % s.W * z, o.y + i / s.W * z, z, z, mcol(i))
+	for i in s.W * s.W:
+		if not s.seen[i]: continue
+		var c := o + (Vector2(i % s.W, i / s.W) + Vector2(.5, .5)) * z
+		if s.grid[i] == 6: gly("stair", c, GOLD)
+		elif s.grid[i] == 5: rc(c.x - 2, c.y - 2, 5, 5, Color("7fb0ea"))
+		elif mpoi(i): rc(c.x - 3, c.y - 3, 6, 6, Color.BLACK); rc(c.x - 2, c.y - 2, 4, 4, Color("9fe070"))
+	for m in s.mons: if s.sees(Vector2i(m.x, m.y)): var c := o + (Vector2(m.x, m.y) + Vector2(.5, .5)) * z; rc(c.x - 3, c.y - 3, 6, 6, Color.BLACK); rc(c.x - 2, c.y - 2, 4, 4, Color("ff5a48"))
+	var hc: Dictionary = PX.CHARS[hero_look()]; var h := o + (Vector2(s.p.x, s.p.y) + Vector2(.5, .5)) * z + Vector2(0, roundf(sin(clock * 5)))
+	cv.draw_texture_rect_region(tx["c_" + hero_look()], Rect2((h - Vector2(10, 12)).round(), Vector2(20, 17)), Rect2(hc.cx - 10, hc.top, 20, 17)) # 내 얼굴이 내 자리
+	var x := q.end.x + 14; var y := r.position.y + 16; txt(x, y + 4, "지하 %d층" % s.depth, W.hi, 0, 12); y += 34
+	for k in 5:
+		var c := Vector2(x + 6, y + 6)
+		match k:
+			0: cv.draw_texture_rect_region(tx["c_" + hero_look()], Rect2(c - Vector2(10, 9), Vector2(20, 17)), Rect2(hc.cx - 10, hc.top, 20, 17))
+			1: gly("stair", c, GOLD)
+			_: rc(c.x - 3, c.y - 3, 7, 7, Color.BLACK); rc(c.x - 2, c.y - 2, 5, 5, [Color("9fe070"), Color("c08048"), Color("ff5a48")][k - 2])
+		txt(x + 22, y + 1, ["나", "내려가는 계단", "살펴볼 곳", "문", "괴물"][k], W.ink); y += 21
+	txt(x, r.end.y - 30, "가 본 곳을 누르면", W.dim, 0, 9); txt(x, r.end.y - 18, "알아서 걸어가요", W.dim, 0, 9)
+func d_info() -> void:
+	var r := win(484, 224, "내 가방", true); var x := r.position.x + 14; var y := r.position.y + 22; var p: Dictionary = s.p
+	nine("inset", Rect2(x, y, 82, 92)); rc(x + 23, y + 78, 36, 5, Color(0, 0, 0, .5)); chr(hero_look(), Vector2(x + 41, y + 82), 2, [0, 1, 2, 1][int(clock * 3) % 4])
+	for k in 2: # 무기, 갑옷
+		var yy := y + k * 47; var have: bool = (p.wep if k == 0 else p.arm) > 0
+		nine("slot" if have else "off", Rect2(x + 88, yy, 40, 40)); ic("i_atk" if k == 0 else "i_def", Vector2(x + 108, yy + 20), 1, Color.WHITE if have else Color(.26, .24, .3))
+		txt(x + 134, yy + 5, ["무기", "갑옷"][k], W.dim, 0, 9); txt(x + 134, yy + 19, D.WEP[p.wep][0] if k == 0 else D.ARM[p.arm][0], W.ink)
+	y += 100
+	var rows := [["공격", str(roundi(s.atk())), "i_atk"], ["방어", str(s.dfn()), "i_def"], ["쓰러뜨린 적", str(s.kills), ""], ["버틴 턴", str(s.turn), ""], ["생명력", "%d/%d" % [p.hp, p.mhp], ""], ["경험", "%d/%d" % [p.xp, s.need()], ""]]
+	for i in rows.size():
+		var c := Rect2(x + i % 2 * 104, y + i / 2 * 30, 100, 27); nine("inset", c); txt(c.position.x + 8, c.position.y + 8, rows[i][0], W.dim, 0, 9); txt(c.end.x - 8, c.position.y + 8, rows[i][1], W.ink, 2, 12)
+	var x2 := x + 220; y = r.position.y + 24; var lst := []
+	for k in p.skill: lst.append([D.SKILL[k].i, "%s %d단계" % [D.SKILL[k].n, p.skill[k]], D.SKILL[k].d])
+	for k in p.scr: lst.append([D.SCROLL[k].i, D.SCROLL[k].n, D.SCROLL[k].d])
+	for k in p.buff: lst.append([D.BUFF[k].i, "%s (%d턴)" % [D.BUFF[k].n, p.buff[k]], D.BUFF[k].d])
+	if lst.is_empty(): nine("off", Rect2(x2, y, 34, 34), .6); txt(x2 + 42, y + 4, "아직 배운 기술도 두루마리도 없다.", W.dim); txt(x2 + 42, y + 20, "레벨이 오르면 기술을 고를 수 있다.", W.dim)
+	for a in lst.slice(0, 5):
+		nine("slot", Rect2(x2, y, 34, 34)); ic(a[0], Vector2(x2 + 17, y + 17)); txt(x2 + 41, y + 3, a[1], W.hi, 0, 12); txt(x2 + 41, y + 19, a[2], W.ink, 0, 9); y += 38
+	for i in range(maxi(1, lst.size()), 5): nine("off", Rect2(x2, r.position.y + 24 + i * 38, 34, 34), .6)
 
 # ------------------------------------------------ 첫 화면·죽음·제단
-func backdrop() -> void: # 횃불만 켜진 어두운 복도
-	cv.draw_rect(Rect2(Vector2.ZERO, VS), Color("07060b"))
-	var gy := VS.y - 64
+var glow: ImageTexture; var glow_k := Vector2.ZERO
+func backdrop() -> void: # 모닥불만 켜진 어두운 복도. 던전과 같은 크기로 그린다
+	cv.draw_rect(Rect2(Vector2.ZERO, UV), Color("07060b")); cv.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE / US)
+	var gy := VS.y - 64; var c := Vector2(floorf(VS.x * .27), gy + 30)
 	for x in int(VS.x / 16) + 1:
-		tile(x * 7 % 2, 1, Vector2(x * 16, gy - 32)); tile(6 if x % 7 == 3 else (4 if x % 7 == 5 else x * 5 % 2), 1, Vector2(x * 16, gy - 16))
+		for y in 4: tile(x * 7 % 2 if y < 3 or x % 7 != 3 else 6, 1, Vector2(x * 16, gy - 64 + y * 16))
 		for y in 4: tile((x * 5 + y * 3) % 2 if (x * 7 + y * 5) % 11 else 3, 0, Vector2(x * 16, gy + y * 16))
-	wobj("fire%d" % (int(clock * 5) % 2), Vector2(floorf(VS.x * .30), gy + 22)); wobj("chest", Vector2(floorf(VS.x * .08), gy + 4))
+	wobj("fire%d" % (int(clock * 5) % 2), c - Vector2(8, 8)); wobj("chest", Vector2(c.x - 62, gy + 2)); wobj("bones", Vector2(c.x + 46, gy + 38))
 	if s == null: s = Sim.new(); s.p = {arm=0, wep=0}
-	for q in [["hero", .235, 24, 3], ["bat", .44, 2, 0], ["slime", .03, 34, 0], ["skel", .52, 20, 2]]:
-		var a := {k=q[0], p=Vector2.ZERO, dir=q[3], an="idle", at=0.0, sh=0.0, fz=0}
-		var kp: Dictionary = PX.CHARS.get("m_" + q[0], PX.CHARS["hero_a0w0"]); var pp := Vector2(floorf(VS.x * q[1]), gy + q[2])
-		if q[0] == "hero": d_px(a, pp, 0, Color.WHITE)
-		else: var sr := Rect2(int(clock * 3) % 3 * kp.w, mini(q[3], 2) * kp.h, kp.w, kp.h); cv.draw_texture_rect_region(tx["c_m_" + q[0]], Rect2(pp + Vector2(8 - kp.cx * PS, 15 - kp.foot * PS), Vector2(kp.w, kp.h) * PS), sr)
-	var c := Vector2(VS.x * .30 + 8, gy + 30); var fl := sin(clock * 7) * 2 # 모닥불 둘레만 밝게
-	for y in int(VS.y / 4) + 1:
-		if y * 4 < gy - 32: continue
-		for x in int(VS.x / 4) + 1:
-			var q := Vector2(x * 4 + 2, y * 4 + 2); var l := 1.0 - q.distance_to(c) / (92 + fl)
-			for t in range(3, int(VS.x / 16) + 1, 7): l = maxf(l, .62 - q.distance_to(Vector2(t * 16 + 8, gy - 8)) / 62)
-			cv.draw_rect(Rect2(x * 4, y * 4, 4, 4), Color(.02, .02, .05, snappedf(clampf(.93 - l * 1.25, 0, .93), .08)))
-			if l > .1: cv.draw_rect(Rect2(x * 4, y * 4, 4, 4), Color(1, .42, .08, snappedf(minf(l, .8) * .24, .04)))
+	d_px({k="hero", p=Vector2.ZERO, dir=3, an="idle", at=0.0, sh=0.0, fz=0}, c + Vector2(-34, -7), 0, Color.WHITE)
+	for q in [["bat", c.x + 70, gy - 6, 2], ["slime", c.x - 90, gy + 32, 0]]:
+		var kp: Dictionary = PX.CHARS["m_" + q[0]]; cv.draw_texture_rect_region(tx["c_m_" + q[0]], Rect2(Vector2(q[1], q[2]) + Vector2(8 - kp.cx * PS, 15 - kp.foot * PS), Vector2(kp.w, kp.h) * PS), Rect2([0, 1, 2, 1][int(clock * 3) % 4] * kp.w, q[3] * kp.h, kp.w, kp.h))
+	if glow_k != VS:
+		glow_k = VS; var im := Image.create(int(VS.x / 2) + 1, int(VS.y / 2) + 1, false, Image.FORMAT_RGBA8)
+		for y in im.get_height():
+			for x in im.get_width():
+				var p := Vector2(x * 2 + 1, y * 2 + 1); var l := maxf(0, 1.0 - (p - c).length() / 104); var t := 0.0
+				for k in range(3, int(VS.x / 16) + 1, 7): t = maxf(t, .5 - p.distance_to(Vector2(k * 16 + 8, gy - 9)) / 70)
+				l = maxf(l, t); im.set_pixel(x, y, Color(.30 * l, .10 * l, .03 * l + .012, clampf(.97 - pow(l, 1.35) * 1.12, 0, .97)).blend(Color(1, .42, .10, pow(l, 1.5) * .34)))
+		glow = ImageTexture.create_from_image(im)
+	cv.draw_texture_rect(glow, Rect2(Vector2.ZERO, glow.get_size() * 2), false, Color(1, 1, 1, 1.0 - .03 * (1 + sin(clock * 7))))
+	cv.draw_set_transform(Vector2.ZERO)
+func logo(x: float, y: float) -> void:
+	var put := func(q: Vector2, w: String, sz: int, gap: float, hi: Color, lo: Color, o: int) -> void:
+		for pass_ in 3:
+			var xx := q.x
+			for ch in w:
+				if pass_ == 0:
+					for a in range(-1, 2):
+						for b in range(-1, 4): cv.draw_string(fnt[12], Vector2(xx + a * o, q.y + b * o), ch, 0, -1, sz, Color("1d0c0d"))
+				else: cv.draw_string(fnt[12], Vector2(xx, q.y + (o if pass_ == 1 else 0)), ch, 0, -1, sz, lo if pass_ == 1 else hi)
+				xx += sz + gap
+	put.call(Vector2(x, y - 14), "마지막", 24, 3.0, Color("d9c9a8"), Color("7d6a50"), 1)
+	put.call(Vector2(x, y + 36), "종지기", 48, 5.0, Color("f0c060"), Color("9a6028"), 2)
+	gly("bell", Vector2(x + 108, y - 24), Color("f0c060"), 2)
 func d_title() -> void:
-	backdrop()
-	var c := floorf(VS.x * .30)
-	txt(c, 22, "마지막 종지기", GOLD, 1, true, 2); txt(c, 52, "오늘도 한 층만 더 버티자", DIM, 1)
-	if meta.runs: txt(c, 67, "최고 기록 %d턴 · 지하 %d층" % [meta.best, meta.deep], DIM, 1)
-	var A2 := []
-	if has_run(): A2.append(["이어하기", "cont"])
-	A2.append(["새로 시작", "new"]); A2.append(["부활 제단  (크레딧 %d)" % meta.cred, "altar"]); A2.append(["하는 법", "help"])
-	var y := floorf((VS.y - A2.size() * 35) / 2)
-	for a in A2: tbtn(Rect2(VS.x - ri - 156, y, 142, 31), a[0], a[1]); y += 35
+	backdrop(); var x := UL + 34; logo(x, 60)
+	if meta.runs: txt(x + 2, 110, "최고 %d턴 · 지하 %d층" % [meta.best, meta.deep], Color("b5a994"))
+	var a := []
+	if has_run(): a.append(["이어하기", "cont"])
+	a.append(["새로 시작", "new"]); a.append(["부활 제단", "altar"]); a.append(["하는 법", "help"])
+	var y := floorf((UV.y - a.size() * 43) / 2); var bx := UV.x - UR - 206
+	for i in a.size():
+		var r := Rect2(bx, y, 176, 37); tbtn(r, a[i][0], a[i][1], null, true, i == 0); y += 43
+		if a[i][1] == "altar": ic("i_soul", Vector2(r.end.x - 38, r.get_center().y - 1)); txt(r.end.x - 24, r.get_center().y - 5, str(meta.cred), BLU, 0, 12)
+func dust(c: Color) -> void:
+	cv.draw_rect(Rect2(Vector2.ZERO, UV), W.bg)
+	for i in 46: rc((i * 97) % int(UV.x), roundf(fposmod((i * 61) - clock * (4 + i % 5), UV.y)), 1 + i % 2, 1 + i % 2, Color(c, .10 + .08 * (i % 3)))
 func d_dead() -> void:
-	cv.draw_rect(Rect2(Vector2.ZERO, VS), Color("0b0609"))
-	for i in 40: px(Vector2((i * 97) % int(VS.x), fposmod((i * 61) - clock * (4 + i % 5), VS.y)), 1 + i % 2, Color(.6, .2, .18, .12 + .08 * (i % 3)))
-	var c := floorf(VS.x / 2) - 88; var y := floorf(VS.y / 2) - 78
-	txt(c, y, "쓰러졌다", RED, 1, true, 2); y += 29; txt(c, y, "원인: " + last.why, DIM, 1); y += 17; box(Rect2(c - 78, y, 156, 76))
-	for a in [["버틴 시간", "%d턴" % last.turn], ["내려간 깊이", "지하 %d층" % last.deep], ["레벨", str(last.lv)], ["쓰러뜨린 적", str(last.kills)]]: txt(c - 68, y + 7, a[0], DIM); txt(c + 68, y + 7, a[1], INK, 2); y += 17
-	if last.rec: txt(c, y + 13, "새 기록!", GRN, 1)
-	var x := floorf(VS.x / 2) + 18; y = floorf(VS.y / 2) - 66
-	obj("i_soul", Vector2(x + 14, y - 4)); txt(x + 80, y, "부활 크레딧 +%d" % last.cred, BLU, 1); y += 20
-	for a in [["부활 제단으로", "altar"], ["바로 다시 시작", "new"], ["첫 화면", "title"]]: tbtn(Rect2(x, y, 150, 31), a[0], a[1]); y += 35
+	dust(Color(.8, .28, .22)); var cx := floorf(UV.x / 2); var y := floorf(UV.y / 2) - 104
+	txt(cx, y, "쓰러졌다" if not last.won else "살아 나왔다", RED if not last.won else GOLD, 1, 12, 2); txt(cx, y + 34, "원인: " + last.why if not last.won else "끝까지 버텼다", DIM, 1); y += 60
+	var r := Rect2(cx - 226, y, 262, 146); nine("win", r)
+	for i in 4:
+		var c := Rect2(r.position + Vector2(13 + i % 2 * 119, 14 + i / 2 * 37), Vector2(116, 33)); nine("inset", c)
+		txt(c.position.x + 8, c.position.y + 11, ["버틴 시간", "깊이", "레벨", "쓰러뜨린 적"][i], W.dim, 0, 9); txt(c.end.x - 9, c.position.y + 11, ["%d턴" % last.turn, "지하 %d층" % last.deep, str(last.lv), str(last.kills)][i], W.ink, 2, 12)
+	var g := Rect2(r.position + Vector2(13, 92), Vector2(235, 40)); nine("inset", g); ic("i_soul", g.position + Vector2(20, 20)); txt(g.position.x + 36, g.position.y + 15, "부활 크레딧", W.ink); txt(g.end.x - 10, g.position.y + 14, "+%d" % last.cred, W.blu, 2, 14)
+	if last.rec: nine("tag", Rect2(r.end.x - 74, r.position.y - 9, 66, 19)); mid(Rect2(r.end.x - 74, r.position.y - 9, 66, 19), "새 기록!", W.tag, 12)
+	for a in [["부활 제단으로", "altar", true], ["바로 다시 시작", "new", false], ["첫 화면", "title", false]]: tbtn(Rect2(cx + 50, y, 176, 42), a[0], a[1], null, true, a[2]); y += 52
 func d_altar() -> void:
-	cv.draw_rect(Rect2(Vector2.ZERO, VS), Color("0a0810"))
-	var x := floorf(VS.x / 2) - 184; var y := maxf(4, floorf((VS.y - 172) / 2)); var y0 := y
-	txt(x + 2, y + 2, "부활 제단", GOLD, 0, true); txt(x + 60, y + 4, "영구 능력", DIM); y += 19
+	dust(Color(.35, .5, .9)); var r := Rect2(floorf(UV.x / 2) - 254, floorf(UV.y / 2) - 110, 508, 230); nine("win", r)
+	var t := Rect2(r.position.x + 206, r.position.y - 9, 96, 22); nine("tag", t); mid(t, "부활 제단", W.tag, 12)
+	var x := r.position.x + 14; var y := r.position.y + 15; txt(x, y, "몸에 새기는 힘", W.hi, 0, 12); y += 17
 	for k in D.PASSIVE:
 		var u: Dictionary = D.PASSIVE[k]; var l := int(meta.pas.get(k, 0)); var mx: bool = l >= u.c.size()
-		box(Rect2(x, y, 196, 29)); obj(u.i, Vector2(x + 5, y + 6)); txt(x + 26, y + 4, u.n, INK); txt(x + 26, y + 15, u.d, DIM)
-		for i in u.c.size(): cv.draw_rect(Rect2(x + 84 + i * 6, y + 7, 4, 4), GOLD if i < l else Color("3a3344"))
-		tbtn(Rect2(x + 158, y + 3, 35, 23), "끝" if mx else str(u.c[l]), "pas", k, not mx and meta.cred >= u.c[l]); y += 30.5
-	x += 204; y = y0
-	txt(x + 2, y + 4, "다음 판 시작 물건 (하나만)", DIM); obj("i_soul", Vector2(x + 126, y)); txt(x + 162, y + 4, str(meta.cred), BLU, 2); y += 19
+		nine("inset", Rect2(x, y, 268, 36)); ic(u.i, Vector2(x + 18, y + 18)); txt(x + 35, y + 6, u.n, W.ink, 0, 12); txt(x + 35, y + 21, u.d, W.dim, 0, 9)
+		for i in u.c.size(): rc(x + 162 + i * 9, y + 9, 7, 7, Color("050409")); rc(x + 163 + i * 9, y + 10, 5, 5, Color("e8b04c") if i < l else Color("3a3344"))
+		cost(Rect2(x + 214, y + 4, 50, 28), "끝" if mx else str(u.c[l]), "pas", k, not mx and meta.cred >= u.c[l], mx); y += 38
+	x += 280; y = r.position.y + 15; txt(x, y, "챙겨 갈 물건", W.hi, 0, 12); ic("i_soul", Vector2(r.end.x - 48, y + 5)); txt(r.end.x - 15, y, str(meta.cred), W.blu, 2, 12); y += 17
 	for k in D.START:
 		var u: Dictionary = D.START[k]; var own: bool = meta.start == k
-		box(Rect2(x, y, 164, 23), Color("18211b") if own else Color("15121c")); obj(u.i, Vector2(x + 5, y + 3)); txt(x + 26, y + 6, u.n)
-		tbtn(Rect2(x + (115 if own else 126), y + 2, 46 if own else 35, 19), "준비됨" if own else str(u.c), "sitem", k, meta.start == "" and meta.cred >= u.c); y += 24
-	y += 4; tbtn(Rect2(x, y, 80, 28), "첫 화면", "title"); tbtn(Rect2(x + 84, y, 80, 28), "이어하기" if has_run() else "새로 시작", "cont" if has_run() else "new")
+		nine("inset", Rect2(x, y, 200, 29)); ic(u.i, Vector2(x + 16, y + 14)); txt(x + 32, y + 9, u.n, W.ink)
+		if own: txt(x + 191, y + 9, "챙겼다", W.good, 2, 12)
+		else: cost(Rect2(x + 147, y + 2, 50, 25), str(u.c), "sitem", k, meta.start == "" and meta.cred >= u.c)
+		y += 31
+	y = r.end.y - 41; tbtn(Rect2(x, y, 98, 33), "첫 화면", "title"); tbtn(Rect2(x + 102, y, 98, 33), "이어하기" if has_run() else "새로 시작", "cont" if has_run() else "new", null, true, true)
+func cost(r: Rect2, t: String, n: String, v, on: bool, done := false) -> void:
+	btn(r, n, v, on)
+	if done: mid(r, t, DIM if SK != "b" else Color("3d2d1b"), 9); return
+	ic("i_soul", r.position + Vector2(14, r.size.y / 2 - 1), 1, Color.WHITE if on else Color(.42, .42, .48)); txt(r.end.x - 9, r.get_center().y - 5, t, INK if on else (DIM if SK != "b" else Color("3d2d1b")), 2)
 func d_help() -> void:
-	cv.draw_rect(Rect2(Vector2.ZERO, VS), Color("0a0810"))
-	var x0 := floorf(VS.x / 2) - 184; var y0 := maxf(4, floorf((VS.y - 172) / 2)); txt(VS.x / 2, y0 + 2, "하는 법", GOLD, 1, true)
-	var A2 := [["i_foot", "내가 한 번 움직이면 적도 한 번 움직여요. 가 본 곳을 누르면 알아서 걸어가요."], ["i_atk", "적 쪽으로 움직이면 공격해요. 마주친 다음 턴부터 한 대씩 주고받아요."], ["i_dark", "잠든 괴물(z)은 피해 가거나 먼저 때리세요. 문을 지나 도망치면 놓치기도 해요."], ["spike1", "가시는 3턴마다 솟아요. 붉은 테두리가 뜨면 밟지 마세요."], ["shop", "금 간 벽은 부술 수 있어요. 비밀 상점이 숨어 있어요."], ["i_soul", "오래 버틸수록 죽을 때 부활 크레딧을 받아요. 동전은 그 판에서만 써요."]]
-	for i in A2.size():
-		var x := x0 + i / 3 * 188; var y := y0 + 24 + i % 3 * 40
-		obj(A2[i][0], Vector2(x, y + 2)); var ls := cut(A2[i][1], 156)
-		for j in ls.size(): txt(x + 22, y + j * 12, ls[j])
-	tbtn(Rect2(VS.x / 2 - 70, y0 + 144, 140, 27), "돌아가기", "title")
+	dust(Color(.8, .6, .3)); var r := Rect2(floorf(UV.x / 2) - 254, floorf(UV.y / 2) - 112, 508, 234); nine("win", r)
+	var t := Rect2(r.position.x + 204, r.position.y - 9, 100, 22); nine("tag", t); mid(t, "하는 법", W.tag, 12)
+	var a := [["i_foot", "한 번 움직이면 적도 한 번", "가 본 곳을 누르면 알아서 걸어가요."], ["i_atk", "적 쪽으로 움직이면 공격", "마주친 다음 턴부터 한 대씩 주고받아요."], ["i_dark", "잠든 괴물은 z", "피해 가거나 먼저 때리세요. 문을 지나 도망치면 놓치기도 해요."], ["spike1", "가시는 3턴마다", "붉은 테두리가 뜨면 밟지 마세요."], ["shop", "금 간 벽은 부서져요", "비밀 상점이 숨어 있기도 해요."], ["i_soul", "오래 버틸수록 크레딧", "동전은 그 판에서만, 크레딧은 부활 제단에서 써요."]]
+	for i in a.size():
+		var c := Rect2(r.position + Vector2(13 + i / 3 * 242, 22 + i % 3 * 56), Vector2(239, 53)); nine("inset", c); ic(a[i][0], c.position + Vector2(23, 26)); txt(c.position.x + 44, c.position.y + 8, a[i][1], W.hi, 0, 12)
+		var ls := bal(a[i][2], 186, 9); for j in ls.size(): txt(c.position.x + 44, c.position.y + 24 + j * 12, ls[j], W.ink, 0, 9)
+	tbtn(Rect2(UV.x / 2 - 80, r.end.y - 41, 160, 30), "돌아가기", "title", null, true, true)

@@ -22,6 +22,7 @@ func find(cond: Callable) -> void:
 	print("못 찾음")
 func run() -> void:
 	m = load("res://main.tscn").instantiate(); root.add_child(m)
+	for a in OS.get_cmdline_user_args(): if a.begins_with("skin="): m.SK = a.substr(5)
 	await process_frame
 	m.meta = {cred=9, pas={hp=2, atk=1}, start="", best=512, deep=4, runs=4}
 	await snap("01_title")
@@ -35,6 +36,9 @@ func run() -> void:
 		find(func(s): return s.pend.is_empty() and s.du.rooms.any(func(r): return r.k == kd and r.r.has_point(s.pv())) and s.objs.values().size() > 0 and s.turn > n * 12)
 		await snap("1%d_%s" % [n, kd])
 	find(func(s): return s.pend.is_empty() and s.depth > 1 and s.seen_mons(4).size() > 1); await snap("20_fight")
+	var sp = m.s.p; sp.hp = 9; sp.pot = 2; sp.mp = 3; sp.skill = {"fire": 2, "frost": 1, "smash": 1}; sp.cd = 5; sp.coin = 128; sp.lv = 12; sp.buff = {"atk": 28, "poison": 5, "dark": 12, "def": 104}; m.sync()
+	for q in m.s.mons: if m.s.sees(Vector2i(q.x, q.y)): q.boss = true; q.hp = int(q.hp * .4); m.act[q.id].hp = q.hp; m.act[q.id].boss = true; break
+	m.add_log("독이 온몸에 퍼진다.", m.RED); m.add_log("해골 병사가 문을 부수고 들어왔다!", m.INK); await snap("27_danger"); m.pop = "info"; await snap("28_info"); m.pop = "menu"; await snap("29_menu"); m.pop = ""
 	find(func(s): return s.pend.get("k", "") == "stairs"); await snap("21_stairs"); m.s.pend = {}; m.pop = "map"; await snap("22_map"); m.pop = "info"; await snap("25_info"); m.pop = ""
 	find(func(s): return s.pend.get("k", "") == "shop"); m.s.p.coin = maxi(m.s.p.coin, 24); await snap("23_shop")
 	find(func(s): return s.pend.is_empty() and s.grid[s.ix(s.p.x, s.p.y)] == 2 and s.turn > 40); await snap("26_door")
@@ -48,7 +52,7 @@ func run() -> void:
 	if "touch" in OS.get_cmdline_user_args(): await touch()
 	quit()
 func finger(p: Vector2, down: bool) -> void:
-	var e := InputEventScreenTouch.new(); e.index = 0; e.position = p; e.pressed = down; m._input(e)
+	var e := InputEventScreenTouch.new(); e.index = 0; e.position = p * m.US; e.pressed = down; m._input(e)
 func hit(n: String, v = null) -> bool:
 	for h in m.hits: if h[1] == n and (v == null or h[2] == v): finger(h[0].get_center(), true); await process_frame; finger(h[0].get_center(), false); return true
 	return false
