@@ -66,7 +66,7 @@
    },
    {
     "id": "intro_057",
-    "text": "저랑 같이 걸어 줘서, 고마워요. 정말로."
+    "text": "[softly] [moved] 저랑 같이 걸어 줘서, 고마워요. 정말로."
    },
    {
     "id": "intro_058",
@@ -106,15 +106,15 @@
    },
    {
     "id": "intro_093",
-    "text": "......고마웠는데."
+    "text": "[weak voice] [sad] ......고마웠는데."
    },
    {
     "id": "intro_094",
-    "text": "처음이었어. 같이 걸어 준 사람들. ...믿었는데."
+    "text": "[weak voice] [holding back tears] 처음이었어. 같이 걸어 준 사람들. ...믿었는데."
    },
    {
     "id": "intro_095",
-    "text": "왜 그랬는지... 만나서, 물어보고 싶어."
+    "text": "[trembling voice] [longing] 왜 그랬는지... 만나서, 물어보고 싶어."
    },
    {
     "id": "intro_098",
@@ -150,219 +150,219 @@
    },
    {
     "id": "intro_111",
-    "text": "만나서, 물어볼 거야. 왜 그랬는지."
+    "text": "[quietly] [determined] 만나서, 물어볼 거야. 왜 그랬는지."
    },
    {
     "id": "first_death_005",
-    "text": "...나, 분명히 죽었는데."
+    "text": "[whispers] [confused] ...나, 분명히 죽었는데."
    },
    {
     "id": "first_death_008",
-    "text": "죽어도 끝이 아니라면."
+    "text": "[quietly] [realizing] 죽어도 끝이 아니라면."
    },
    {
     "id": "first_death_009",
-    "text": "몇 번이든 좋아. 악으로, 깡으로 살아남겠어."
+    "text": "[low voice] [determined] [gritted teeth] 몇 번이든 좋아. 악으로, 깡으로 살아남겠어."
    },
    {
     "id": "meet_thief_002",
-    "text": "여전하네, 하루."
+    "text": "[calm] [tired] 여전하네, 하루."
    },
    {
     "id": "meet_thief_005",
-    "text": "죽었어. 물어볼 게 있어서, 돌아왔고."
+    "text": "[calm] [quietly] 죽었어. 물어볼 게 있어서, 돌아왔고."
    },
    {
     "id": "meet_thief_007",
-    "text": "원망하러 온 거 아니야. 왜 그랬는지, 그게 알고 싶어."
+    "text": "[sincere] [restrained] 원망하러 온 거 아니야. 왜 그랬는지, 그게 알고 싶어."
    },
    {
     "id": "meet_thief_008",
-    "text": "그날 네가 그랬지. 처음도 아니라고."
+    "text": "[quietly] [serious] 그날 네가 그랬지. 처음도 아니라고."
    },
    {
     "id": "meet_thief_011",
-    "text": "이름은. 기억해?"
+    "text": "[low voice] [serious] 이름은. 기억해?"
    },
    {
     "id": "meet_thief_013",
-    "text": "무서워서... 그게 다야? 겨우, 그게 이유야?"
+    "text": "[disbelief] [trembling voice] 무서워서... 그게 다야? 겨우, 그게 이유야?"
    },
    {
     "id": "meet_thief_015",
-    "text": "난 널... 동료라고 불렀어!"
+    "text": "[shouting] [angry] [hurt] 난 널... 동료라고 불렀어!"
    },
    {
     "id": "fall_thief_002",
-    "text": "그래서, 데려왔구나."
+    "text": "[quietly] [heavy] 그래서, 데려왔구나."
    },
    {
     "id": "fall_thief_004",
-    "text": "무서웠어. 지금도."
+    "text": "[softly] [honest] 무서웠어. 지금도."
    },
    {
     "id": "meet_archer_002",
-    "text": "알아. 빗나간 적 없잖아, 시아."
+    "text": "[calm] [quietly] 알아. 빗나간 적 없잖아, 시아."
    },
    {
     "id": "meet_archer_005",
-    "text": "들렸구나. 그런데도, 안 돌아봤고."
+    "text": "[quietly] [hurt] 들렸구나. 그런데도, 안 돌아봤고."
    },
    {
     "id": "meet_archer_008",
-    "text": "뒤는 우리가 본다고 했잖아. 그 말, 진짜로 믿었어."
+    "text": "[hurt] [trembling voice] 뒤는 우리가 본다고 했잖아. 그 말, 진짜로 믿었어."
    },
    {
     "id": "meet_archer_009",
-    "text": "그날 밤에 말해 줬으면 됐잖아. 도망치라고, 한마디만."
+    "text": "[frustrated] [hurt] 그날 밤에 말해 줬으면 됐잖아. 도망치라고, 한마디만."
    },
    {
     "id": "meet_archer_012",
-    "text": "다 알면서... 나한테 웃어 준 거였어?"
+    "text": "[disbelief] [rising anger] 다 알면서... 나한테 웃어 준 거였어?"
    },
    {
     "id": "meet_archer_013",
-    "text": "활 들어, 시아. 이번엔 고개 돌리지 말고."
+    "text": "[low voice] [suppressed anger] 활 들어, 시아. 이번엔 고개 돌리지 말고."
    },
    {
     "id": "fall_archer_002",
-    "text": "...응."
+    "text": "[quietly] [sad] ...응."
    },
    {
     "id": "fall_archer_005",
-    "text": "어두웠어. 그래도, 같이 봤으면 좋았을 거야."
+    "text": "[softly] [wistful] 어두웠어. 그래도, 같이 봤으면 좋았을 거야."
    },
    {
     "id": "meet_guard_002",
-    "text": "안 놀라네."
+    "text": "[calm] [dry] 안 놀라네."
    },
    {
     "id": "meet_guard_004",
-    "text": "마셔, 마셔. 오늘은 대장이 산다. 네가 그랬잖아. 그게 내 첫 술자리였어. 정말, 좋았어."
+    "text": "[bitter] [wistful] 마셔, 마셔. 오늘은 대장이 산다. 네가 그랬잖아. [sad] 그게 내 첫 술자리였어. 정말, 좋았어."
    },
    {
     "id": "meet_guard_006",
-    "text": "그때도 알고 있었어? 며칠 뒤에 날 버릴 거."
+    "text": "[quietly] [restrained] 그때도 알고 있었어? 며칠 뒤에 날 버릴 거."
    },
    {
     "id": "meet_guard_009",
-    "text": "...뭐?"
+    "text": "[shocked] [whispers] ...뭐?"
    },
    {
     "id": "meet_guard_011",
-    "text": "그래서 또 보고만 있었어? 두 번째도, 세 번째도, 나도?"
+    "text": "[angry] [hurt] 그래서 또 보고만 있었어? 두 번째도, 세 번째도, 나도?"
    },
    {
     "id": "meet_guard_013",
-    "text": "비켜, 태오. ...아니. 비키지 마."
+    "text": "[low voice] [suppressed anger] 비켜, 태오. [pause] [cold] ...아니. 비키지 마."
    },
    {
     "id": "fall_guard_002",
-    "text": "하루가 이름표를 줬어. 동생 이름, 태윤이지."
+    "text": "[quietly] [gentle] 하루가 이름표를 줬어. 동생 이름, 태윤이지."
    },
    {
     "id": "fall_guard_004",
-    "text": "밖으로 데려다줄게. 이름이라도."
+    "text": "[softly] [sincere] 밖으로 데려다줄게. 이름이라도."
    },
    {
     "id": "meet_mage_002",
-    "text": "넌 안 도망쳐?"
+    "text": "[calm] [cold] 넌 안 도망쳐?"
    },
    {
     "id": "meet_mage_004",
-    "text": "...이 반지를 알아?"
+    "text": "[surprised] [quietly] ...이 반지를 알아?"
    },
    {
     "id": "meet_mage_007",
-    "text": "미끼가 아니라... 제물이었다고?"
+    "text": "[shocked] [trembling voice] 미끼가 아니라... 제물이었다고?"
    },
    {
     "id": "meet_mage_009",
-    "text": "사람 목숨을, 그렇게 말하지 마."
+    "text": "[low voice] [angry] 사람 목숨을, 그렇게 말하지 마."
    },
    {
     "id": "meet_mage_013",
-    "text": "전부 알고 있었구나. 그 술자리에서도, 모닥불 앞에서도."
+    "text": "[trembling voice] [suppressed anger] 전부 알고 있었구나. 그 술자리에서도, 모닥불 앞에서도."
    },
    {
     "id": "fall_mage_003",
-    "text": "다섯이 차면, 어떻게 되는데?"
+    "text": "[tense] [quietly] 다섯이 차면, 어떻게 되는데?"
    },
    {
     "id": "fall_mage_005",
-    "text": "왜 이제 와서 알려 주는 거야."
+    "text": "[confused] [quietly] 왜 이제 와서 알려 주는 거야."
    },
    {
     "id": "meet_leader_002",
-    "text": "짐이 좀 무거웠어. 네 사람 몫이라."
+    "text": "[calm] [heavy] 짐이 좀 무거웠어. 네 사람 몫이라."
    },
    {
     "id": "meet_leader_003",
-    "text": "그래도 묻고 싶었어. 왜, 나였어?"
+    "text": "[quietly] [sincere] 그래도 묻고 싶었어. 왜, 나였어?"
    },
    {
     "id": "meet_leader_006",
-    "text": "그런데 왜, 반지가 없어?"
+    "text": "[quietly] [puzzled] 그런데 왜, 반지가 없어?"
    },
    {
     "id": "meet_leader_009",
-    "text": "버려지는 게 어떤 건지 알면서! 넌, 네 번이나 그랬어!"
+    "text": "[shouting] [angry] 버려지는 게 어떤 건지 알면서! 넌, 네 번이나 그랬어!"
    },
    {
     "id": "meet_leader_011",
-    "text": "맞아. 난 약해. 그래서 셀 수도 없이 죽었어."
+    "text": "[calm] [unshaken] [slowly] 맞아. 난 약해. 그래서 셀 수도 없이 죽었어."
    },
    {
     "id": "meet_leader_013",
-    "text": "몇 번이든. 넌, 한 번이면 끝이고."
+    "text": "[low voice] [cold] [fearless] 몇 번이든. 넌, 한 번이면 끝이고."
    },
    {
     "id": "fall_leader_002",
-    "text": "세다가 말았어."
+    "text": "[flat] [exhausted] 세다가 말았어."
    },
    {
     "id": "fall_leader_004",
-    "text": "...고마웠어. 그날, 말 걸어 줘서. 그건, 진짜였거든."
+    "text": "[softly] [holding back tears] ...고마웠어. 그날, 말 걸어 줘서. 그건, 진짜였거든."
    },
    {
     "id": "fall_leader_007",
-    "text": "알아. 너도 안 믿었는걸."
+    "text": "[quietly] [dry] 알아. 너도 안 믿었는걸."
    },
    {
     "id": "again_thief_001",
-    "text": "몇 번이든 와. 아직, 화가 안 풀렸거든."
+    "text": "[low voice] [suppressed anger] 몇 번이든 와. 아직, 화가 안 풀렸거든."
    },
    {
     "id": "again_archer_001",
-    "text": "걷는 거 하나는, 잘하거든."
+    "text": "[dry] [tired] 걷는 거 하나는, 잘하거든."
    },
    {
     "id": "again_guard_001",
-    "text": "안 웃겨. 방패나 들어."
+    "text": "[cold] [quietly] 안 웃겨. 방패나 들어."
    },
    {
     "id": "again_mage_001",
-    "text": "기록해 둬. 이번이 마지막 장이니까."
+    "text": "[cold] [determined] 기록해 둬. 이번이 마지막 장이니까."
    },
    {
     "id": "again_leader_001",
-    "text": "질릴 만큼 잘하게 되면, 그때 생각해 볼게."
+    "text": "[dry] [calm] 질릴 만큼 잘하게 되면, 그때 생각해 볼게."
    },
    {
     "id": "again_000",
-    "text": "또 왔어."
+    "text": "[tired] [determined] 또 왔어."
    },
    {
     "id": "ending_004",
-    "text": "...돌아가자. 이번엔, 빵을 사야지."
+    "text": "[sighs] [gentle] [relieved] ...돌아가자. 이번엔, 빵을 사야지."
    },
    {
     "id": "ending_006",
-    "text": "다녀왔습니다."
+    "text": "[softly] [warmly] [moved] 다녀왔습니다."
    },
    {
     "id": "ending_010",
-    "text": "네. 이름은, 찾아왔어요."
+    "text": "[quietly] [holding back tears] 네. 이름은, 찾아왔어요."
    }
   ]
  },
@@ -469,7 +469,7 @@
    },
    {
     "id": "intro_053",
-    "text": "넘어지면 누군가 손을 내밀었다. 불침번을 서면, 누군가 담요를 덮어 주었다."
+    "text": "[warmly] [softly] 넘어지면 누군가 손을 내밀었다. 불침번을 서면, 누군가 담요를 덮어 주었다."
    },
    {
     "id": "intro_056",
@@ -549,123 +549,123 @@
    },
    {
     "id": "first_death_000",
-    "text": "숨이 끊어졌다."
+    "text": "[cold] [quietly] 숨이 끊어졌다."
    },
    {
     "id": "first_death_002",
-    "text": "어디선가 속삭이는 소리. 식어 가던 온몸에 기운이 돌았다."
+    "text": "[ominous] [whispers] 어디선가 속삭이는 소리. 식어 가던 온몸에 기운이 돌았다."
    },
    {
     "id": "first_death_004",
-    "text": "눈을 뜨니, 처음 그 석상 앞이었다."
+    "text": "[quietly] [slowly] 눈을 뜨니, 처음 그 석상 앞이었다."
    },
    {
     "id": "first_death_006",
-    "text": "몸은 여전히 약했다. 팔도 다리도 그대로였다."
+    "text": "[quietly] [matter of fact] 몸은 여전히 약했다. 팔도 다리도 그대로였다."
    },
    {
     "id": "first_death_007",
-    "text": "하지만 던전을 돌았던 경험만은, 몸 어딘가에 남아 있었다."
+    "text": "[softly] [hopeful] 하지만 던전을 돌았던 경험만은, 몸 어딘가에 남아 있었다."
    },
    {
     "id": "meet_thief_000",
-    "text": "버려진 창고. 누군가 상자를 뒤지고 있었다."
+    "text": "[quietly] [tense] 버려진 창고. 누군가 상자를 뒤지고 있었다."
    },
    {
     "id": "fall_thief_000",
-    "text": "하루의 단검이 바닥을 굴렀다."
+    "text": "[quietly] [heavy] 하루의 단검이 바닥을 굴렀다."
    },
    {
     "id": "fall_thief_006",
-    "text": "닳은 이름표 세 개. 그리고 아직 아무것도 새기지 않은, 네 번째 이름표."
+    "text": "[quietly] [sad] [slowly] 닳은 이름표 세 개. 그리고 아직 아무것도 새기지 않은, 네 번째 이름표."
    },
    {
     "id": "fall_thief_008",
-    "text": "반지가 희미하게 떨렸다. 몸에 조금, 힘이 붙었다."
+    "text": "[quietly] [mysterious] 반지가 희미하게 떨렸다. 몸에 조금, 힘이 붙었다."
    },
    {
     "id": "meet_archer_000",
-    "text": "끊어진 다리 건너편. 화살 하나가 발치에 꽂혔다."
+    "text": "[tense] [quietly] 끊어진 다리 건너편. 화살 하나가 발치에 꽂혔다."
    },
    {
     "id": "meet_archer_007",
-    "text": "모닥불 앞에서, 그녀만은 웃지 않았다. 꿈 이야기를 듣다 말고 고개를 돌렸다."
+    "text": "[softly] [wistful] 모닥불 앞에서, 그녀만은 웃지 않았다. 꿈 이야기를 듣다 말고 고개를 돌렸다."
    },
    {
     "id": "fall_archer_000",
-    "text": "활시위가 끊어졌다. 시아는 끝까지 고개를 돌리지 않았다."
+    "text": "[quietly] [sad] 활시위가 끊어졌다. 시아는 끝까지 고개를 돌리지 않았다."
    },
    {
     "id": "fall_archer_008",
-    "text": "반지가 조금 더 무거워졌다."
+    "text": "[quietly] [heavy] 반지가 조금 더 무거워졌다."
    },
    {
     "id": "meet_guard_000",
-    "text": "녹슨 방패가 늘어선 방. 태오는 문 앞에 혼자 앉아 있었다."
+    "text": "[quietly] [slowly] 녹슨 방패가 늘어선 방. 태오는 문 앞에 혼자 앉아 있었다."
    },
    {
     "id": "fall_guard_000",
-    "text": "방패가 먼저 쓰러지고, 그다음에 태오가 쓰러졌다."
+    "text": "[heavy] [slowly] 방패가 먼저 쓰러지고, 그다음에 태오가 쓰러졌다."
    },
    {
     "id": "fall_guard_007",
-    "text": "이상하게도, 조금도 기쁘지 않았다."
+    "text": "[quietly] [sad] [slowly] 이상하게도, 조금도 기쁘지 않았다."
    },
    {
     "id": "meet_mage_000",
-    "text": "바닥 가득 그려진 마법진. 그 한가운데에 리안이 서 있었다."
+    "text": "[ominous] [slowly] 바닥 가득 그려진 마법진. 그 한가운데에 리안이 서 있었다."
    },
    {
     "id": "fall_mage_000",
-    "text": "마법진의 빛이 하나씩 꺼졌다."
+    "text": "[quietly] [slowly] 마법진의 빛이 하나씩 꺼졌다."
    },
    {
     "id": "fall_mage_008",
-    "text": "출구의 찬 공기가 느껴졌다. 이제 한 명 남았다."
+    "text": "[tense] [quietly] 출구의 찬 공기가 느껴졌다. 이제 한 명 남았다."
    },
    {
     "id": "meet_leader_000",
-    "text": "계단 위로 새벽빛이 새어 들었다. 그 앞에, 가온이 서 있었다."
+    "text": "[solemn] [slowly] 계단 위로 새벽빛이 새어 들었다. 그 앞에, 가온이 서 있었다."
    },
    {
     "id": "fall_leader_000",
-    "text": "가온의 검이 부러졌다. 그날 가슴을 꿰뚫었던, 바로 그 검이었다."
+    "text": "[solemn] [quietly] 가온의 검이 부러졌다. 그날 가슴을 꿰뚫었던, 바로 그 검이었다."
    },
    {
     "id": "fall_leader_010",
-    "text": "출구에서 바람이 불어왔다. 반지는, 그 어느 때보다 무거웠다."
+    "text": "[quietly] [uneasy] [slowly] 출구에서 바람이 불어왔다. 반지는, 그 어느 때보다 무거웠다."
    },
    {
     "id": "ending_000",
-    "text": "계단 끝에서 찬 바람이 불었다."
+    "text": "[softly] [slowly] 계단 끝에서 찬 바람이 불었다."
    },
    {
     "id": "ending_001",
-    "text": "바깥이었다."
+    "text": "[quietly] [amazed] 바깥이었다."
    },
    {
     "id": "ending_002",
-    "text": "해가 뜨고 있었다. 몇 번을 죽는 동안 한 번도 보지 못한 해였다."
+    "text": "[warmly] [moved] 해가 뜨고 있었다. 몇 번을 죽는 동안 한 번도 보지 못한 해였다."
    },
    {
     "id": "ending_003",
-    "text": "복수는 끝났다. 생각보다 훨씬 조용했다."
+    "text": "[quietly] [empty] [slowly] 복수는 끝났다. 생각보다 훨씬 조용했다."
    },
    {
     "id": "ending_008",
-    "text": "처음으로, 대답이 돌아왔다."
+    "text": "[warmly] [softly] 처음으로, 대답이 돌아왔다."
    },
    {
     "id": "ending_011",
-    "text": "카운터 위에 이름표 세 개가 놓였다. 아무도, 한참을 말하지 않았다."
+    "text": "[softly] [sad] [slowly] 카운터 위에 이름표 세 개가 놓였다. 아무도, 한참을 말하지 않았다."
    },
    {
     "id": "ending_013",
-    "text": "그날 밤."
+    "text": "[quietly] [ominous] 그날 밤."
    },
    {
     "id": "ending_014",
-    "text": "반지는 여전히 빠지지 않았다."
+    "text": "[low voice] [uneasy] 반지는 여전히 빠지지 않았다."
    }
   ]
  },
@@ -688,7 +688,7 @@
    },
    {
     "id": "intro_096",
-    "text": "묻고 싶다고? ...우습구나. 좋다. 복수를 도와주마, 약한 자여. 나를 받아들여라."
+    "text": "[deep voice] [amused] [slowly] 묻고 싶다고? ...우습구나. [pause] [solemn] 좋다. 복수를 도와주마, 약한 자여. 나를 받아들여라."
    },
    {
     "id": "intro_097",
@@ -700,39 +700,39 @@
    },
    {
     "id": "first_death_001",
-    "text": "일어나라... 약한 자여... 일어나라..."
+    "text": "[deep voice] [whispers] [slowly] 일어나라... 약한 자여... 일어나라..."
    },
    {
     "id": "first_death_003",
-    "text": "말하지 않았더냐. 너는 죽음의 굴레에서 벗어났다."
+    "text": "[deep voice] [slowly] [amused] 말하지 않았더냐. 너는 죽음의 굴레에서 벗어났다."
    },
    {
     "id": "fall_thief_007",
-    "text": "하나."
+    "text": "[deep voice] [satisfied] [slowly] 하나."
    },
    {
     "id": "fall_archer_007",
-    "text": "둘."
+    "text": "[deep voice] [satisfied] [slowly] 둘."
    },
    {
     "id": "fall_guard_006",
-    "text": "셋."
+    "text": "[deep voice] [satisfied] [slowly] 셋."
    },
    {
     "id": "meet_mage_011",
-    "text": "듣지 마라."
+    "text": "[deep voice] [cold] [whispers] 듣지 마라."
    },
    {
     "id": "fall_mage_007",
-    "text": "넷. ...저 자의 말은 잊어라."
+    "text": "[deep voice] [satisfied] 넷. [long pause] [cold] [sharp] ...저 자의 말은 잊어라."
    },
    {
     "id": "fall_leader_009",
-    "text": "다섯. 약속은 지켜졌다."
+    "text": "[deep voice] [solemn] [pleased] 다섯. 약속은 지켜졌다."
    },
    {
     "id": "ending_015",
-    "text": "아직... 끝나지 않았다..."
+    "text": "[deep voice] [whispers] [slowly] 아직... 끝나지 않았다..."
    }
   ]
  },
@@ -759,11 +759,11 @@
    },
    {
     "id": "ending_005",
-    "text": "어서 오세... 어? 어어?!"
+    "text": "[cheerful] 어서 오세... [gasps] 어? [shocked] 어어?!"
    },
    {
     "id": "ending_007",
-    "text": "...어서 와요. 정말, 어서 와요."
+    "text": "[crying] [warmly] ...어서 와요. 정말, 어서 와요."
    }
   ]
  },
@@ -798,51 +798,51 @@
    },
    {
     "id": "meet_leader_001",
-    "text": "늦었군. 뒤처지지 말라고 했을 텐데."
+    "text": "[calm] [mocking] 늦었군. 뒤처지지 말라고 했을 텐데."
    },
    {
     "id": "meet_leader_004",
-    "text": "...그 반지. 정말로, 네가 가졌군."
+    "text": "[quietly] [envious] ...그 반지. 정말로, 네가 가졌군."
    },
    {
     "id": "meet_leader_005",
-    "text": "나도 버려졌었다. 어릴 때, 그 석상 앞에. 똑같은 목소리를 들었지."
+    "text": "[low voice] [distant] 나도 버려졌었다. 어릴 때, 그 석상 앞에. 똑같은 목소리를 들었지."
    },
    {
     "id": "meet_leader_007",
-    "text": "살려 달라고 빌었더니, 목소리가 웃더군. 너는 아직, 약하지 않다고."
+    "text": "[bitter] [quietly] 살려 달라고 빌었더니, 목소리가 웃더군. 너는 아직, 약하지 않다고."
    },
    {
     "id": "meet_leader_008",
-    "text": "십 년을 찾았다. 강해지고, 올라가고, 사람을 버려 가면서. 그런데 왜 너지? 왜 하필, 너 같은 약골이냐!"
+    "text": "[low voice] [cold] 십 년을 찾았다. 강해지고, 올라가고, 사람을 버려 가면서. [angry] 그런데 왜 너지? [shouting] 왜 하필, 너 같은 약골이냐!"
    },
    {
     "id": "meet_leader_010",
-    "text": "알기 때문이다. 버리는 쪽이 되면, 다시는 버려지지 않아."
+    "text": "[cold] [calm] 알기 때문이다. 버리는 쪽이 되면, 다시는 버려지지 않아."
    },
    {
     "id": "meet_leader_012",
-    "text": "그럼 한 번 더 죽어라. 반지는, 그 손가락째로 가져가 주마."
+    "text": "[cold] [contemptuous] 그럼 한 번 더 죽어라. 반지는, 그 손가락째로 가져가 주마."
    },
    {
     "id": "fall_leader_001",
-    "text": "대체... 몇 번을, 다시 일어난 거냐."
+    "text": "[weak voice] [breathless] [afraid] 대체... 몇 번을, 다시 일어난 거냐."
    },
    {
     "id": "fall_leader_003",
-    "text": "하... 난 한 번도 다시 일어나 본 적이 없었다. 넘어지지 않으려고, 남을 밀었을 뿐이지."
+    "text": "[weak voice] [bitter laugh] 하... 난 한 번도 다시 일어나 본 적이 없었다. 넘어지지 않으려고, 남을 밀었을 뿐이지."
    },
    {
     "id": "fall_leader_006",
-    "text": "가라. 그 목소리는... 믿지 마라."
+    "text": "[weak voice] [serious] 가라. 그 목소리는... 믿지 마라."
    },
    {
     "id": "fall_leader_008",
-    "text": "...그래. 그게 맞다."
+    "text": "[very weak voice] [relieved] ...그래. 그게 맞다."
    },
    {
     "id": "again_leader_000",
-    "text": "또냐? 질리지도 않나 보군."
+    "text": "[annoyed] [cold] 또냐? 질리지도 않나 보군."
    }
   ]
  },
@@ -865,47 +865,47 @@
    },
    {
     "id": "meet_thief_001",
-    "text": "어디 보자... 은화 셋에, 녹슨 단추. 에이, 빈손보다야 낫지."
+    "text": "[mumbling] [casual] 어디 보자... 은화 셋에, 녹슨 단추. 에이, 빈손보다야 낫지."
    },
    {
     "id": "meet_thief_003",
-    "text": "히익! 누, 누구... 어?"
+    "text": "[startled] [gasps] 히익! 누, 누구... [confused] 어?"
    },
    {
     "id": "meet_thief_004",
-    "text": "거짓말. 내 눈으로 봤다고. 너, 죽었잖아."
+    "text": "[whispers] [shocked] 거짓말. 내 눈으로 봤다고. 너, 죽었잖아."
    },
    {
     "id": "meet_thief_006",
-    "text": "하, 하하... 원망은 대장한테 해. 난 망만 봤어. 망만 봤다고!"
+    "text": "[nervous laugh] 하, 하하... [nervous] 원망은 대장한테 해. 난 망만 봤어. [panicked] 망만 봤다고!"
    },
    {
     "id": "meet_thief_010",
-    "text": "네가 네 번째야. 다들 첫날엔 웃더라. 동료가 생겼다고. 너처럼."
+    "text": "[quietly] [guilty] 네가 네 번째야. 다들 첫날엔 웃더라. 동료가 생겼다고. 너처럼."
    },
    {
     "id": "meet_thief_012",
-    "text": "...기억하면, 잠을 못 자."
+    "text": "[whispers] [haunted] ...기억하면, 잠을 못 자."
    },
    {
     "id": "meet_thief_014",
-    "text": "오지 마... 오지 말라고! 난 살 거야. 이번에도, 나만은!"
+    "text": "[panicked] 오지 마... 오지 말라고! [desperate] 난 살 거야. 이번에도, 나만은!"
    },
    {
     "id": "fall_thief_001",
-    "text": "쿨럭... 나도, 처음엔 짐꾼이었어. 대장이 묻더라. 네가 남을래, 딴 놈을 데려올래."
+    "text": "[coughs] [weak voice] 나도, 처음엔 짐꾼이었어. 대장이 묻더라. 네가 남을래, 딴 놈을 데려올래."
    },
    {
     "id": "fall_thief_003",
-    "text": "무서웠어... 넌, 안 무서웠냐?"
+    "text": "[weak voice] [crying] 무서웠어... 넌, 안 무서웠냐?"
    },
    {
     "id": "fall_thief_005",
-    "text": "주머니에... 그 녀석들 이름표가 있어. 버리질 못하겠더라. ...가져가."
+    "text": "[very weak voice] [regretful] 주머니에... 그 녀석들 이름표가 있어. 버리질 못하겠더라. ...가져가."
    },
    {
     "id": "again_thief_000",
-    "text": "또, 또 왔어? 아까 분명히...!"
+    "text": "[panicked] [shocked] 또, 또 왔어? 아까 분명히...!"
    }
   ]
  },
@@ -924,47 +924,47 @@
    },
    {
     "id": "meet_archer_001",
-    "text": "거기까지. 다음은 심장이야."
+    "text": "[cold] [calm] 거기까지. 다음은 심장이야."
    },
    {
     "id": "meet_archer_003",
-    "text": "...그 목소리."
+    "text": "[whispers] [shocked] ...그 목소리."
    },
    {
     "id": "meet_archer_004",
-    "text": "매일 밤 들었어. 대장을 부르던, 네 목소리."
+    "text": "[quietly] [haunted] 매일 밤 들었어. 대장을 부르던, 네 목소리."
    },
    {
     "id": "meet_archer_006",
-    "text": "돌아보면 뛰어갈 것 같았어. 뛰어가면, 다음은 내 차례니까."
+    "text": "[quietly] [guilty] 돌아보면 뛰어갈 것 같았어. 뛰어가면, 다음은 내 차례니까."
    },
    {
     "id": "meet_archer_010",
-    "text": "하려고 했어. 네가, 그렇게 좋아하지만 않았어도."
+    "text": "[sad] [holding back tears] 하려고 했어. 네가, 그렇게 좋아하지만 않았어도."
    },
    {
     "id": "meet_archer_011",
-    "text": "...미안. 그래도 못 보내. 널 보내면, 내가 뭘 했는지 다들 알게 돼."
+    "text": "[guilty] [resolute] ...미안. 그래도 못 보내. 널 보내면, 내가 뭘 했는지 다들 알게 돼."
    },
    {
     "id": "fall_archer_001",
-    "text": "마지막 화살... 일부러 비껴 쐈는데. 티 났어?"
+    "text": "[weak voice] [soft laugh] 마지막 화살... 일부러 비껴 쐈는데. 티 났어?"
    },
    {
     "id": "fall_archer_003",
-    "text": "그날도 그랬어야 했어. 너 말고, 대장한테."
+    "text": "[weak voice] [regretful] 그날도 그랬어야 했어. 너 말고, 대장한테."
    },
    {
     "id": "fall_archer_004",
-    "text": "제일 깊은 층, 보고 싶다고 했지. ...어땠어?"
+    "text": "[weak voice] [gentle] 제일 깊은 층, 보고 싶다고 했지. ...어땠어?"
    },
    {
     "id": "fall_archer_006",
-    "text": "그러게..."
+    "text": "[very weak voice] [crying] [softly] 그러게..."
    },
    {
     "id": "again_archer_000",
-    "text": "이번엔 심장을 맞혔는데... 어떻게 걸어와."
+    "text": "[whispers] [shocked] 이번엔 심장을 맞혔는데... 어떻게 걸어와."
    }
   ]
  },
@@ -983,47 +983,47 @@
    },
    {
     "id": "meet_guard_001",
-    "text": "왔냐. 올 줄 알았다."
+    "text": "[low voice] [tired] 왔냐. 올 줄 알았다."
    },
    {
     "id": "meet_guard_003",
-    "text": "아래에서 소문이 올라오더라. 죽여도 죽여도 일어나는 놈이 있다고. ...너였으면 했다."
+    "text": "[low voice] [heavy] 아래에서 소문이 올라오더라. 죽여도 죽여도 일어나는 놈이 있다고. [softly] ...너였으면 했다."
    },
    {
     "id": "meet_guard_005",
-    "text": "...기억한다."
+    "text": "[low voice] [sad] ...기억한다."
    },
    {
     "id": "meet_guard_007",
-    "text": "알고 있었다."
+    "text": "[low voice] [guilty] 알고 있었다."
    },
    {
     "id": "meet_guard_008",
-    "text": "첫 번째 짐꾼은, 내 동생이었다."
+    "text": "[low voice] [slowly] [grieving] 첫 번째 짐꾼은, 내 동생이었다."
    },
    {
     "id": "meet_guard_010",
-    "text": "대장은 도망쳤다고 했지. 난 믿는 척했다. 안 그러면, 내가 지키지 못한 게 되니까."
+    "text": "[low voice] [grieving] 대장은 도망쳤다고 했지. 난 믿는 척했다. [trembling voice] 안 그러면, 내가 지키지 못한 게 되니까."
    },
    {
     "id": "meet_guard_012",
-    "text": "그래. 그러니 봐주지 마라. 나도, 이 문은 못 비켜 준다."
+    "text": "[low voice] [resigned] [heavy] 그래. 그러니 봐주지 마라. 나도, 이 문은 못 비켜 준다."
    },
    {
     "id": "fall_guard_001",
-    "text": "가볍구나. 방패를 내려놓으니."
+    "text": "[weak voice] [relieved] 가볍구나. 방패를 내려놓으니."
    },
    {
     "id": "fall_guard_003",
-    "text": "...그걸 여태 갖고 있었나. 그 겁쟁이가."
+    "text": "[weak voice] [moved] ...그걸 여태 갖고 있었나. 그 겁쟁이가."
    },
    {
     "id": "fall_guard_005",
-    "text": "내 방패는... 너희를 지켰어야 했는데."
+    "text": "[very weak voice] [regretful] 내 방패는... 너희를 지켰어야 했는데."
    },
    {
     "id": "again_guard_000",
-    "text": "...일어났구나. 다행이라고 하면, 웃기겠지."
+    "text": "[low voice] [relieved] [sad] ...일어났구나. 다행이라고 하면, 웃기겠지."
    }
   ]
  },
@@ -1042,51 +1042,51 @@
    },
    {
     "id": "meet_mage_001",
-    "text": "시끄러운 발소리. 셋이나 쓰러뜨리고 왔으면, 좀 조용히 걷지 그래."
+    "text": "[annoyed] [cold] 시끄러운 발소리. 셋이나 쓰러뜨리고 왔으면, 좀 조용히 걷지 그래."
    },
    {
     "id": "meet_mage_003",
-    "text": "도망? 널 기다렸어. 정확히는, 네 손가락에 있는 그걸."
+    "text": "[amused] [cold] 도망? 널 기다렸어. 정확히는, 네 손가락에 있는 그걸."
    },
    {
     "id": "meet_mage_005",
-    "text": "우리가 왜 이 던전만 파고들었을 것 같아. 은 등급이, 하필 약한 짐꾼을 데리고."
+    "text": "[sarcastic] [calm] 우리가 왜 이 던전만 파고들었을 것 같아. 은 등급이, 하필 약한 짐꾼을 데리고."
    },
    {
     "id": "meet_mage_006",
-    "text": "석상은 버려진 자에게만 반지를 내준대. 그래서 대장은 버렸지. 하나씩, 될 때까지."
+    "text": "[calm] [cold] 석상은 버려진 자에게만 반지를 내준대. 그래서 대장은 버렸지. [slowly] 하나씩, 될 때까지."
    },
    {
     "id": "meet_mage_008",
-    "text": "앞의 셋은 그냥 죽었어. 그런데 넌, 정말로 받아 왔네."
+    "text": "[detached] [curious] 앞의 셋은 그냥 죽었어. 그런데 넌, 정말로 받아 왔네."
    },
    {
     "id": "meet_mage_010",
-    "text": "그럼 하나만 묻자. 셋을 쓰러뜨리는 동안, 반지가 점점 무거워지지 않았어?"
+    "text": "[serious] [quietly] 그럼 하나만 묻자. 셋을 쓰러뜨리는 동안, 반지가 점점 무거워지지 않았어?"
    },
    {
     "id": "meet_mage_012",
-    "text": "역시, 말도 하는구나. 그렇다면 더더욱 여기서 태워야겠어. 너까지, 통째로."
+    "text": "[sharp] 역시, 말도 하는구나. [cold] [decisive] 그렇다면 더더욱 여기서 태워야겠어. 너까지, 통째로."
    },
    {
     "id": "fall_mage_001",
-    "text": "콜록... 들어. 이제 비꼬는 거 아니야."
+    "text": "[coughs] [weak voice] [urgent] 들어. 이제 비꼬는 거 아니야."
    },
    {
     "id": "fall_mage_002",
-    "text": "그 반지는 널 살리는 게 아니야. 키우는 거지. 원망을 먹여서, 다섯이 찰 때까지."
+    "text": "[weak voice] [serious] 그 반지는 널 살리는 게 아니야. 키우는 거지. 원망을 먹여서, 다섯이 찰 때까지."
    },
    {
     "id": "fall_mage_004",
-    "text": "기록은 거기서 찢겨 있었어. ...찢은 건, 대장이고."
+    "text": "[weak voice] [breathless] 기록은 거기서 찢겨 있었어. ...찢은 건, 대장이고."
    },
    {
     "id": "fall_mage_006",
-    "text": "글쎄. 그날 술자리에서, 조용했던 게... 너 하나라서."
+    "text": "[very weak voice] [softly] [wistful] 글쎄. 그날 술자리에서, 조용했던 게... 너 하나라서."
    },
    {
     "id": "again_mage_000",
-    "text": "또 살아났네. 몇 번째인지, 기록해 둘 걸 그랬어."
+    "text": "[sarcastic] [cold] 또 살아났네. 몇 번째인지, 기록해 둘 걸 그랬어."
    }
   ]
  },
@@ -1109,11 +1109,11 @@
    },
    {
     "id": "ending_009",
-    "text": "이봐, 꼬맹이. 그 짐꾼들... 어디 갔는지, 물어봤냐."
+    "text": "[gruff] [quietly] 이봐, 꼬맹이. 그 짐꾼들... 어디 갔는지, 물어봤냐."
    },
    {
     "id": "ending_012",
-    "text": "...앉아라. 오늘은 내가 산다."
+    "text": "[gruff] [warmly] [moved] ...앉아라. 오늘은 내가 산다."
    }
   ]
  },

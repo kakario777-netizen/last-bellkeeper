@@ -42,7 +42,7 @@ const TRINK := {
 const SKILL := {
 	"fire": {n="화염구", i="i_fire", mp=4, cd=0, d="앞으로 5칸, 처음 맞는 적에게 큰 피해"},
 	"frost": {n="서리 고리", i="i_frost", mp=5, cd=0, d="주변 2칸 피해, 적이 2턴 얼어붙음"},
-	"smash": {n="강타", i="i_smash", mp=0, cd=7, d="붙은 적에게 3배 피해, 1턴 기절"},
+	"smash": {n="강타", i="i_smash", mp=0, cd=7, d="붙은 적에게 큰 피해, 1턴 기절. 적을 때려야 다시 찬다"},
 }
 # w 나오는 정도, v 쓸 때 하는 말
 const SCROLL := {

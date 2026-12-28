@@ -201,8 +201,8 @@ func sound(e: Dictionary, a: Dictionary) -> void: # 연출마다 어울리는 �
 func ambience() -> void: # 지금 화면에 맞는 바닥 소리와 음악
 	var b := {}; var g := ""
 	if cutx.on() and cutx.full():
-		var c: String = cutx.bg; b = {"rain": {"a_rain": 1.0}, "campnight": {"a_fire": 1.0, "a_wind": .4}, "cliff": {"a_wind": 1.0}, "tomb": {"a_drops": .9}, "deep": {"a_deep": .8}, "gate": {"a_wind": .8}, "void": {"a_deep": 1.0}, "tavern": {"a_fire": .5}}.get(c, {})
-		g = {"town": "town", "guild": "town", "market": "town", "smith": "town", "train": "town", "shallow": "town", "forest": "town", "inn": "lonely", "rain": "lonely", "shrine": "lonely", "tavern": "tavern", "campnight": "tavern", "gate": "betray", "deep": "betray", "cliff": "betray", "tomb": "ring", "void": "ring", "dawn": "ending"}.get(c, snd.song)
+		var c: String = cutx.bg; b = {"rain": {"a_rain": 1.0}, "campnight": {"a_fire": 1.0, "a_wind": .4}, "cliff": {"a_wind": 1.0}, "tomb": {"a_drops": .9}, "deep": {"a_deep": .8}, "gate": {"a_wind": .8}, "void": {"a_deep": 1.0}, "tavern": {"a_fire": .5}, "store": {"a_drops": .6, "a_wind": .4}, "bridge": {"a_wind": 1.0}, "shields": {"a_fire": .3, "a_deep": .5}, "ritual": {"a_deep": .8}, "exit": {"a_wind": .9}, "smith": {"a_fire": .8}}.get(c, {})
+		g = {"town": "town", "guild": "town", "market": "town", "smith": "town", "train": "town", "shallow": "town", "forest": "town", "inn": "lonely", "rain": "lonely", "shrine": "lonely", "tavern": "tavern", "campnight": "tavern", "gate": "betray", "deep": "betray", "cliff": "betray", "tomb": "ring", "void": "ring", "dawn": "ending", "store": "betray", "bridge": "betray", "shields": "betray", "ritual": "betray", "exit": "betray"}.get(c, snd.song)
 	elif scr == "play":
 		var dp: int = s.floor_no(); b = {"a_wind": .8, "a_drops": .7} if dp <= 4 else {"a_deep": .8, "a_drops": .5}
 		for i in s.objs: if s.objs[i].k == "event" and s.objs[i].s == "fire": var q: Vector2i = s.pos(i) - s.pv(); var d := q.length(); if d < 7: b.a_fire = 1 - d / 7.5

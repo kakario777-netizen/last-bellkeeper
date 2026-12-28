@@ -16,6 +16,7 @@ var objs := {}
 var mons := []
 var p := {}
 var turn := 0
+var swung := false # 이번 턴에 때렸는가
 var kills := 0
 var bosses := 0
 var nid := 1
@@ -233,7 +234,7 @@ func move(d: int) -> bool:
 	var c: Vector2i = pv() + DIRS[d]
 	var m := mon_at(c)
 	if not m.is_empty():
-		ev.append({t="atk", who=0, dir=d})
+		ev.append({t="atk", who=0, dir=d}); swung = true
 		p.buff.erase("hide")
 		if m.k in ["bat", "thief"] and m.fz <= 0 and rng.randf() < .2: ev.append({t="miss", who=m.id, x=m.x, y=m.y})
 		else:
@@ -308,7 +309,7 @@ func skill(k: String) -> bool:
 			m.fz = 1
 			_hurt(m, atk() * (1.7 + rk * .3) - m.def, true); p.cd = s.cd + 1
 	p.mp -= s.mp
-	_end(); return true
+	swung = true; _end(); return true
 func potion() -> bool:
 	if busy() or p.pot <= 0: return false
 	if p.hp >= p.mhp: say("이미 멀쩡하다.", "w"); return false
@@ -556,8 +557,8 @@ func choose(i: int) -> void:
 			if i == 0: depth += 1; enter_floor(); ev.append({t="floor"}); say("지하 %d층으로 %s." % [floor_no(), "올라왔다" if mode == "story" else "내려왔다"], "y")
 			else: _next()
 		"scene":
-			if pend.s.begins_with("meet_") or pend.s == "again":
-				for m in mons: if m.foe and not m.hi: m.hi = true; m.st = "hunt"; m.met = true; if not m.k in met: met.append(m.k); ev.append({t="slain"})
+			if pend.s.begins_with("meet_") or pend.s.begins_with("again"):
+				for m in mons: if m.foe and not m.hi: m.hi = true; m.st = "hunt"; m.met = true; if met.count(m.k) < 2: met.append(m.k); ev.append({t="slain"})
 			pend = {}; _next()
 		"event":
 			if i < 0 or i >= D.EVENT[pend.s].o.size() or not can(i): return
@@ -626,7 +627,8 @@ func _next() -> void:
 # ------------------------------------------------ 턴 끝: 몬스터 차례
 func _end() -> void:
 	turn += 1
-	if p.cd > 0: p.cd -= 1
+	if p.cd > 0 and (swung or not mons.any(func(m): return m.st == "hunt" and m.fz <= 0 and sees(Vector2i(m.x, m.y)))): p.cd -= 1 # 쫓기는 동안에는 때린 턴에만 다시 찬다
+	swung = false
 	if turn % D.NIGHT == 0: say("밤이 깊어진다. 괴물들이 강해졌다.", "r"); ev.append({t="night"})
 	if stop_t > 0: stop_t -= 1
 	look()
@@ -643,7 +645,7 @@ func _end() -> void:
 			if p.buff[k] <= 0: p.buff.erase(k)
 		if turn % 80 == 0: _hunter()
 		if pend.is_empty() and not dead:
-			for m in mons: if m.foe and not m.hi and sees(Vector2i(m.x, m.y)) and absi(m.x - p.x) + absi(m.y - p.y) <= 6: pend = {k="scene", s="again" if m.k in met else "meet_" + m.k}
+			for m in mons: if m.foe and not m.hi and sees(Vector2i(m.x, m.y)) and absi(m.x - p.x) + absi(m.y - p.y) <= 6: pend = {k="scene", s="meet_" + m.k if not m.k in met else ("again" if met.count(m.k) > 1 else "again_" + m.k)}
 	_next()
 func _hunter() -> void: # 가만히 버티지 못하게 어둠 속에서 하나씩 더 나타난다
 	if mons.size() >= 10: return
@@ -728,6 +730,25 @@ func _foe(m: Dictionary, d: int, saw: bool) -> bool: # 옛 동료의 싸움 방�
 			if d <= 2 and m.n % (3 if m.hp * 2 < m.mhp else 5) == 0:
 				_mark(m, Vector2i(m.x, m.y), [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1)], m.atk * 1.9); say("가온이 검을 높이 들었다. 물러서야 한다!", "r"); return true
 	return false
+func _bite(m: Dictionary, b: Dictionary, d: int, rng_ok: bool) -> void: # 괴물의 한 방
+	m.chase = 0
+	var dir: int = DIRS.find(Vector2i(signi(p.x - m.x), signi(p.y - m.y)))
+	m.fl = p.x > m.x if p.x != m.x else m.fl
+	ev.append({t="atk", who=m.id, dir=dir})
+	if rng_ok: ev.append({t="shot", k="arrow" if b.tr == "range" else "dark", fx=m.x, fy=m.y, x=p.x, y=p.y})
+	var v: float = m.atk + rng.randi_range(-1, 1) - (0 if b.tr == "pierce" else dfn())
+	var big: bool = m.boss and turn % 4 == 0
+	if big: v *= 1.5
+	if p.buff.has("def"): v *= .7
+	_harm(int(round(maxf(v, m.atk * .25))), mname(m))
+	if m.k == "thief" and p.coin > 0 and not dead: var st := mini(p.coin, 2 + depth / 2); p.coin -= st; say("하루가 동전 %d개를 훔쳤다!" % st, "r")
+	if b.tr == "blink" and p.mp > 0: p.mp = maxi(0, p.mp - 2); say("도깨비불이 마나를 핥아 갔다.", "r")
+	if b.tr in ["heal", "phase"] and rng.randf() < .2: buff("weak", 6)
+	if p.tr == "thorn" and d == 1 and not dead:
+		_hurt(m, 2 + p.lv / 3, false)
+		if m.hp <= 0: return
+	if b.tr == "drain": m.hp = mini(m.mhp, m.hp + 2)
+	if b.tr == "poison" and rng.randf() < .3: buff("poison", 4)
 func _mons_turn() -> void:
 	_burst()
 	if dead: return
@@ -762,23 +783,7 @@ func _mons_turn() -> void:
 		if d == 1 or rng_ok:
 			# 마주친 턴에는 서로 노려보기만 하고, 다음 턴부터 한 대씩
 			if not m.met: m.met = true; continue
-			var dir: int = DIRS.find(Vector2i(signi(p.x - m.x), signi(p.y - m.y)))
-			m.fl = p.x > m.x if p.x != m.x else m.fl
-			ev.append({t="atk", who=m.id, dir=dir})
-			if rng_ok: ev.append({t="shot", k="arrow" if b.tr == "range" else "dark", fx=m.x, fy=m.y, x=p.x, y=p.y})
-			var v: float = m.atk + rng.randi_range(-1, 1) - (0 if b.tr == "pierce" else dfn())
-			var big: bool = m.boss and turn % 4 == 0
-			if big: v *= 1.5
-			if p.buff.has("def"): v *= .7
-			_harm(int(round(maxf(v, m.atk * .25))), mname(m))
-			if m.k == "thief" and p.coin > 0 and not dead: var st := mini(p.coin, 2 + depth / 2); p.coin -= st; say("하루가 동전 %d개를 훔쳤다!" % st, "r")
-			if b.tr == "blink" and p.mp > 0: p.mp = maxi(0, p.mp - 2); say("도깨비불이 마나를 핥아 갔다.", "r")
-			if b.tr in ["heal", "phase"] and rng.randf() < .2: buff("weak", 6)
-			if p.tr == "thorn" and d == 1 and not dead:
-				_hurt(m, 2 + p.lv / 3, false)
-				if m.hp <= 0: continue
-			if b.tr == "drain": m.hp = mini(m.mhp, m.hp + 2)
-			if b.tr == "poison" and rng.randf() < .3: buff("poison", 4)
+			_bite(m, b, d, rng_ok)
 			continue
 		if ph: # 벽을 그대로 지나 똑바로 다가온다
 			for k in ([3, 2, 0, 1] if absi(p.x - m.x) >= absi(p.y - m.y) else [0, 1, 3, 2]):
@@ -802,7 +807,10 @@ func _mons_turn() -> void:
 			if DIRS[best].x != 0: m.fl = DIRS[best].x > 0
 			ev.append({t="move", who=m.id, fx=m.x, fy=m.y, x=q2.x, y=q2.y})
 			m.x = q2.x; m.y = q2.y
-			if nm[ix(m.x, m.y)] == 1: m.met = true
+			if nm[ix(m.x, m.y)] == 1:
+				m.met = true; m.chase = m.get("chase", 0) + 1 if m.get("by", false) else 0
+				if m.chase >= 2: _bite(m, b, 1, false); break # 등을 보이고 계속 물러나면 따라붙어 때린다(한 번 피하는 건 괜찮다)
+	for m in mons: m.by = absi(m.x - p.x) + absi(m.y - p.y) == 1
 
 func _wake(m: Dictionary) -> void:
 	m.st = "hunt"; m.lost = 0; ev.append({t="alert", who=m.id}); ev.append({t="say", s=mname(m) + _iga(mname(m)) + " 눈치챘다!", c="r"})
