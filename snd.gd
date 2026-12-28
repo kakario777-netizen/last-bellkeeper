@@ -45,9 +45,9 @@ func music(n: String) -> void:
 	if not lay.has(n):
 		var s = load(path(n)); s.loop = not n in ["dead"]
 		var p := AudioStreamPlayer.new(); add_child(p); p.stream = s; p.volume_db = -60; p.play(); lay[n] = [p, 0.0, 0.0]
-	lay[n][1] = .5
+	lay[n][1] = .28 # 음악은 발소리·물방울 뒤에 깔리는 정도로만
 func _process(dt: float) -> void:
 	clock += dt
 	for n in lay.keys():
-		var l: Array = lay[n]; l[2] = move_toward(l[2], l[1], dt * (.6 if l[1] > l[2] else .45)); l[0].volume_db = linear_to_db(maxf(.0008, l[2]))
+		var l: Array = lay[n]; l[2] = move_toward(l[2], l[1], dt * ((.6 if l[1] > l[2] else .45) if n.begins_with("a_") else .12)); l[0].volume_db = linear_to_db(maxf(.0008, l[2]))
 		if l[1] == 0.0 and l[2] <= 0.0: l[0].queue_free(); lay.erase(n)
