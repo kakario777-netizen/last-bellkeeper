@@ -66,7 +66,7 @@ func st(dep: int, foes: Array) -> void:
 func news() -> void: # 새 몬스터·함정·물건
 	var V := func(x, y): return Vector2i(x, y)
 	st(5, [["wisp", V.call(-2, -1)], ["frog", V.call(0, -2)], ["acorn", V.call(2, -1)], ["snail", V.call(2, 1)]]); m.s.p.tr = "candle"; m.s.p.scr = ["bomb", "smoke", "bread", "map"]; await snap("50_mobs1")
-	st(7, [["shaman", V.call(-2, -1)], ["ghost", V.call(0, -2)], ["knight", V.call(1, 0)], ["mimic", V.call(2, 2)]]); m.s.p.tr = "thorn"; m.s.p.scr = ["bolt", "bomb"]; await snap("51_mobs2")
+	st(7, [["shaman", V.call(-2, -1)], ["ghost", V.call(0, -2)], ["knight", V.call(1, 0)], ["mimic", V.call(2, 2)]]); m.s.p.tr = "thorn"; m.s.p.scr = ["bolt", "bomb"]; m.s.p.wep = 6; await snap("51_mobs2")
 	st(4, [["acorn", V.call(1, 0)], ["rat", V.call(2, 0)]]); m.s.wait(); m.play_events(); await snap("52_fuse")
 	st(4, [["slime", V.call(-2, 0)]]); var i := 0
 	for t in ["dart", "rock", "curse", "warp", "web", "alarm", "pit", "fire", "gas"]: var q: Vector2i = m.s.pv() + Vector2i(-3 + i % 5, -2 + i / 5); i += 1; m.s.objs[m.s.ix(q.x, q.y)] = {k="trap", s=t, seen=true}
@@ -74,7 +74,7 @@ func news() -> void: # 새 몬스터·함정·물건
 	await snap("53_traps")
 	st(4, [["rat", V.call(1, 1)], ["shroom", V.call(-3, 0)]]); m.s._spread("fire", 2, 4); m.s.p.x += 3; m.s.look(); m.sync(); await snap("54_fire")
 	st(4, [["rat", V.call(1, 1)]]); m.s._spread("gas", 2, 6); m.s.p.buff = {"poison": 3, "bind": 3}; await snap("55_gas")
-	m.s.p.buff = {}; m.s.haz = {}; m.s.p.tr = "fang"; m.s.p.wep = 3; m.s.p.scr = ["bomb", "smoke", "bread", "map"]; m.pop = "info"; await snap("56_info"); m.info_tab = 1; m.s.p.buff = {"hide": 6}; await snap("57_info2"); m.info_tab = 0; m.pop = ""
+	m.s.p.buff = {}; m.s.haz = {}; m.s.p.tr = "fang"; m.s.p.wep = 3; m.s.p.arm = 2; m.s.p.scr = ["bomb", "smoke", "bread", "map"]; m.pop = "info"; await snap("56_info"); m.info_tab = 1; m.s.p.buff = {"hide": 6}; await snap("57_info2"); m.info_tab = 0; m.pop = ""
 	m.s.pend = {k="trinket", s="boots"}; await snap("58_trinket")
 	for e in ["cat", "mirror", "anvil", "grave"]: m.s.pend = {k="event", s=e, c=0}; await snap("59_" + e)
 	m.scr = "help"; m.hpage = 1; await snap("60_help2")

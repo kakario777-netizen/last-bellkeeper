@@ -431,7 +431,7 @@ func bar(r: Rect2, k: float, c: Color, g := 0.0) -> void: # 위는 밝고 아래
 	rc(x + 1, y + 1, w, h - 2, c)
 	if h >= 6: rc(x + 1, y + 1, w, 1, c.lightened(.35)); rc(x + 1, y + h - 1 - maxf(1, floorf(h / 4)), w, maxf(1, floorf(h / 4)), c.darkened(.28))
 	if w > 2 and k < 1: rc(x + w, y + 1, 1, h - 2, c.lightened(.45))
-func center() -> Vector2: return (VS / 2).floor()
+func center() -> Vector2: return Vector2(floorf((UL + 122 + UV.x - UR - 200) / 2 * US), floorf(VS.y / 2)) # 이동판과 단추 사이 한가운데: 단추가 길을 가리지 않게
 
 func _draw() -> void:
 	cv = self
@@ -458,7 +458,7 @@ func d_world() -> void:
 	var off := cen - Vector2(8, 8) - (h * T16).round()
 	if shake > 0: off += Vector2(roundf(sin(clock * 70) * 2), roundf(cos(clock * 57) * 1.5))
 	cv.draw_rect(Rect2(Vector2.ZERO, VS), TOP)
-	var nx := int(VS.x / 32) + 2; var ny := int(VS.y / 32) + 2
+	var nx := int(VS.x / 32) + 5; var ny := int(VS.y / 32) + 2
 	woff = off; lamps = []
 	var hx := roundi(h.x); var hy := roundi(h.y)
 	for y in range(maxi(0, hy - ny), mini(s.W, hy + ny)):
@@ -682,10 +682,10 @@ func d_hud() -> void:
 		var q := Vector2i(m.x, m.y); var di: float = absi(q.x - s.p.x) + absi(q.y - s.p.y) + float(m.hp) / m.mhp * .5 # 같은 거리면 다친 쪽
 		if di < fd and di < 6 and m.st != "sleep" and s.sees(q) and act.has(m.id): fd = di; foe = m
 	if not foe.is_empty():
-		var a: Dictionary = act[foe.id]; var r := Rect2(cx - 62, 43, 124, 27); nine("plate", r)
+		var a: Dictionary = act[foe.id]; var r := Rect2(x, 84, 124, 27); nine("plate", r) # 길을 가리지 않게 왼쪽에
 		var cc: Dictionary = PX.CHARS["m_" + foe.k]; cv.draw_texture_rect_region(tx["c_m_" + foe.k], Rect2(r.position + Vector2(4, 3), Vector2(20, 20)), Rect2(cc.cx - 10, mini(cc.top - 1, cc.foot - 20), 20, 20))
-		txt(r.position.x + 28, 48, D.MON[foe.k].n if not foe.boss else "우두머리 " + D.MON[foe.k].n, INK if not (foe.boss or foe.foe) else Color("f08a7a"), 0, 9); txt(r.end.x - 6, 48, "%d" % maxi(0, a.hp), Color("f0a08e"), 2, 9)
-		bar(Rect2(r.position.x + 27, 59, 91, 6), float(a.hp) / a.mhp, RED)
+		txt(r.position.x + 28, r.position.y + 5, D.MON[foe.k].n if not foe.boss else "우두머리 " + D.MON[foe.k].n, INK if not (foe.boss or foe.foe) else Color("f08a7a"), 0, 9); txt(r.end.x - 6, r.position.y + 5, "%d" % maxi(0, a.hp), Color("f0a08e"), 2, 9)
+		bar(Rect2(r.position.x + 27, r.position.y + 16, 91, 6), float(a.hp) / a.mhp, RED)
 	# 오른쪽 위: 작은 지도, 가방, 메뉴
 	var mr := Rect2(UV.x - UR - 6 - 94, 6, 94, 64); nine("slot", mr); hits.append([mr, "pop", "map"]); mini_map(mr.grow(-5))
 	for k in 2:

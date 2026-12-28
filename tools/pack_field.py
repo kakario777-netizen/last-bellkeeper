@@ -199,7 +199,7 @@ FL=[['...........r............','..........rr............','...r......rrr.....r.
 ['..............r.........','..r...........rr........','..rr.....r...rrr....r...','.rror....rr..roor...rr..','.rooor..rror.rooorr.ror.','rrooor..rooorrooyor.roor','rooyoorrrooorooyyorrrooor'[:24],'rooyyoorooyoorooyyoorooor'[:24],'rooyyyooooyyoooyyyoooyoor'[:24],'roooyyyooyyyyooyywyooyyor'[:24],'rooyywyyoyywyyyywwyyoyyor'[:24],'rooyywwyyyywwyyywwwyyyyor'[:24],'.rooyywyyywwwyyyywwyyyor','.rooyyyyyyywwyyyyyyyyoor','..rrooooyyyyyyyooooorr..','....rrrrrrrrrrrrrrrr....']]
 for j,r in enumerate(FL):
     im=Image.new('RGBA',(24,24)); stamp(im,r,dict(r=(208,58,32,255),o=(246,132,40,255),y=(255,206,86,255),w=(255,246,200,255)),0,7); put(f'o_flame{j}',im,False)
-WPN=dict(w_1=1,w_2=1,w_3=1,w_4=1,w_5=1,w_6=1,w_7=1,a_1=1,a_2=1,a_3=1,a_4=1)
+WPN=dict(w_1=1,w_2=2,w_3=1,w_4=1,w_5=1,w_6=3,w_7=1,a_1=1,a_2=1,a_3=1,a_4=1)
 for n,k in WPN.items(): put('o_'+n,rd(f'{O}f_{n}_{k}/img.png'))
 # 옆으로 지나는 문: 위에서 본 얇은 나무문
 def side(op):

@@ -195,8 +195,8 @@ func prog() -> int: return (depth - 1) * 95
 func _mon(k: String, at: Vector2i, awake := false) -> Dictionary:
 	var i := prog()
 	var b: Dictionary = D.MON[k]
-	var f := 1.0 + i * .0042 + night() * .10
-	var m := {id=nid, k=k, x=at.x, y=at.y, hp=int(b.hp * f), foe=false, n=0, guard=false, atk=b.atk * (1.0 + i * .0028 + night() * .075), def=b.def + int(i / 260.0), xp=int(b.xp * (1 + i * .003)), aw=awake, met=false, fz=0, fl=false, boss=false, st="hunt" if awake else ("sleep" if rng.randf() < .6 else "roam"), to=-1, lost=0}
+	var f := 1.0 + i * .0050 + night() * .10
+	var m := {id=nid, k=k, x=at.x, y=at.y, hp=int(b.hp * f), foe=false, n=0, guard=false, atk=b.atk * (1.0 + i * .0036 + night() * .075), def=b.def + int(i / 260.0), xp=int(b.xp * (1 + i * .003)), aw=awake, met=false, fz=0, fl=false, boss=false, st="hunt" if awake else ("sleep" if rng.randf() < .6 else "roam"), to=-1, lost=0}
 	m.mhp = m.hp
 	nid += 1; mons.append(m); return m
 func mname(m: Dictionary) -> String: return ("우두머리 " if m.boss else "") + D.MON[m.k].n
@@ -522,8 +522,8 @@ func _stock() -> Array:
 	o.append(["s_" + s, D.SCROLL[s].n, D.SCROLL[s].i, int(15 * f)])
 	if p.tr == "" and rng.randf() < .5:
 		var t: String = D.TRINK.keys()[rng.randi() % D.TRINK.size()]; o.append(["t_" + t, D.TRINK[t].n + " (장신구)", D.TRINK[t].i, int(26 * f)])
-	elif p.wep < D.WEP.size() - 1: o.append(["wep", "%s (공격 +%d)" % D.WEP[p.wep + 1].slice(0, 2), "i_atk", int((16 + p.wep * 9) * f)])
-	elif p.arm < D.ARM.size() - 1: o.append(["arm", "%s (방어 +%d)" % D.ARM[p.arm + 1], "i_def", int((18 + p.arm * 14) * f)])
+	elif p.wep < D.WEP.size() - 1: o.append(["wep", "%s (공격 +%d)" % D.WEP[p.wep + 1].slice(0, 2), "w_%d" % (p.wep + 1), int((16 + p.wep * 9) * f)])
+	elif p.arm < D.ARM.size() - 1: o.append(["arm", "%s (방어 +%d)" % D.ARM[p.arm + 1], "a_%d" % (p.arm + 1), int((18 + p.arm * 14) * f)])
 	return o
 
 # ------------------------------------------------ 고르기 창
@@ -555,8 +555,8 @@ func choose(i: int) -> void:
 				for m in mons: if m.foe and not m.hi: m.hi = true; m.st = "hunt"; m.met = true; if not m.k in met: met.append(m.k); ev.append({t="slain"})
 			pend = {}; _next()
 		"event":
+			if i < 0 or i >= D.EVENT[pend.s].o.size() or not can(i): return
 			var o: Array = D.EVENT[pend.s].o[i][1]
-			if i >= 0 and not can(i): return
 			objs.erase(pend.c); pend = {}
 			var tot := 0
 			for r in o: tot += r[0]
@@ -726,7 +726,7 @@ func _foe(m: Dictionary, d: int, saw: bool) -> bool: # 옛 동료의 싸움 방�
 func _mons_turn() -> void:
 	_burst()
 	if dead: return
-	var nm := _near_map(22)
+	var nm := _near_map(90 if mons.any(func(m): return m.lost < -1 and m.st == "hunt") else 22) # 방울이 울리면 먼 데서도 온다
 	for m in mons.duplicate():
 		if dead: return
 		if not m in mons: continue
