@@ -13,7 +13,8 @@ func start(n: String, cb: Callable) -> void:
 	id = n; l = S.SCENE[n]; i = -1; after = cb; bg = ""; a = {}; o = []; li = []; fx = ""; next()
 func on() -> bool: return id != ""
 func full() -> bool: return bg != ""
-func dur() -> float: return maxf(l[i][1].length() / CPS + HOLD, vl + .7) + (float(l[i][2].get("w", 0)) if l[i].size() > 2 else 0.0)
+func cps() -> float: return CPS if vl <= 0 else clampf(l[i][1].length() / (vl * .85), 7.0, 22.0) # 목소리가 있으면 말하는 빠르기로 찍힌다
+func dur() -> float: return (l[i][1].length() / CPS + HOLD if vl <= 0 else maxf(vl + .5, l[i][1].length() / cps() + .5)) + (float(l[i][2].get("w", 0)) if l[i].size() > 2 else 0.0)
 var vl := 0.0 # 지금 줄의 목소리 길이. voice/<장면>_<세 자리 번호>.mp3(.ogg)가 있으면 저절로 읽는다
 func say() -> void:
 	vl = m.snd.speak("" if i >= l.size() else "%s_%03d" % [id, i])
@@ -26,7 +27,7 @@ func next() -> void:
 	if c.has("bg"): bg = c.bg; bt = 0; a = {}; o = []; li = []
 	if c.has("o"): o = c.o
 	if c.has("li"): li = c.li
-	if c.has("fx"): fx = c.fx; ft = 0; m.snd.play({"shake": "thud", "red": "slash", "violet": "ring", "fall": "whoosh"}.get(fx, ""))
+	if c.has("fx"): fx = c.fx; ft = 0; m.snd.play({"shake": "thud", "red": "slash", "violet": "ring", "fall": "whoosh"}.get(fx, ""), -6.0 if vl > 0 else 0.0)
 	for n in c.get("a", {}):
 		var v: Array = c.a[n]; var f: String = v[3] if v.size() > 3 else ""
 		if not a.has(n): a[n] = {x=float(v[0]), y=float(v[1]), mv=false}
@@ -44,7 +45,7 @@ func step(dt: float) -> void:
 	if t > dur(): next()
 func tap() -> void:
 	if t < .25: return
-	if t * CPS < l[i][1].length(): t = l[i][1].length() / CPS
+	if t * cps() < l[i][1].length(): t = l[i][1].length() / cps()
 	else: next()
 func spr(n: String) -> String: return m.hero_look() if n == "hero" else (n if n.begins_with("m_") else "m_" + n)
 
@@ -52,13 +53,13 @@ func draw() -> void:
 	var cv: CanvasItem = m.cv; var U: Vector2 = m.UV; var H := 78.0
 	m.hits.append([Rect2(Vector2.ZERO, U), "talk", null])
 	if full(): _stage(cv, Rect2(0, 0, U.x, U.y - H))
-	var w: String = l[i][0]; var s: String = l[i][1].substr(0, int(t * CPS)); var cx := floorf(U.x / 2)
+	var w: String = l[i][0]; var s: String = l[i][1].substr(0, int(t * cps())); var cx := floorf(U.x / 2)
 	if not full(): # 던전 위의 대화
 		var low := false # 상대가 아래쪽에 있으면 창을 위로
 		for q in m.s.mons: if q.foe and q.y > m.s.p.y: low = true
 		var r := Rect2(cx - 240, 34.0 if low else U.y - 86, 480, 78); m.rc(0, 0, U.x, U.y, Color(0, 0, 0, .35)); m.nine("win", r); _say(r.grow(-10), w, s)
 	else: _say(Rect2(cx - 236, U.y - H + 4, 472, H - 10), w, s)
-	if t * CPS > l[i][1].length() and fmod(m.clock, .8) < .5: m.gly("tri", Vector2(cx + 226, U.y - 20), Color("b89a5a"))
+	if t * cps() > l[i][1].length() and fmod(m.clock, .8) < .5: m.gly("tri", Vector2(cx + 226, U.y - 20), Color("b89a5a"))
 	var sr := Rect2(U.x - m.UR - 84, 6, 78, 24); m.btn(sr, "skip"); m.mid(sr, "건너뛰기", m.INK, 9); m.hits.append([sr.grow(6), "skip", null])
 func _say(r: Rect2, w: String, s: String) -> void:
 	var x := r.position.x; var y := r.position.y; var cx := r.get_center().x

@@ -27,7 +27,7 @@ func voice(kind: String, die := false, boss := false) -> void:
 	var g: String = ("d_" if die else "v_") + VOICE.get(kind, kind)
 	if boss: play("d_boss" if die else "v_boss")
 	if N.has(g): play(g, 0.0, .8 if boss else 1.0)
-var mouth: AudioStreamPlayer
+var mouth: AudioStreamPlayer; var duck := 1.0 # 말하는 동안 배경 소리와 음악을 살짝 낮춘다
 func speak(n: String) -> float: # 대사 읽기. 돌려주는 값은 길이(초)
 	if mouth: mouth.stop()
 	if n == "" or not on.sfx: return 0.0
@@ -57,7 +57,7 @@ func music(n: String) -> void:
 		var p := AudioStreamPlayer.new(); add_child(p); p.stream = s; p.volume_db = -60; p.play(); lay[n] = [p, 0.0, 0.0]
 	lay[n][1] = .28 # 음악은 발소리·물방울 뒤에 깔리는 정도로만
 func _process(dt: float) -> void:
-	clock += dt
+	clock += dt; duck = move_toward(duck, .55 if mouth and mouth.playing else 1.0, dt * (3.0 if mouth and mouth.playing else .8))
 	for n in lay.keys():
-		var l: Array = lay[n]; l[2] = move_toward(l[2], l[1], dt * ((.6 if l[1] > l[2] else .45) if n.begins_with("a_") else .12)); l[0].volume_db = linear_to_db(maxf(.0008, l[2]))
+		var l: Array = lay[n]; l[2] = move_toward(l[2], l[1], dt * ((.6 if l[1] > l[2] else .45) if n.begins_with("a_") else .12)); l[0].volume_db = linear_to_db(maxf(.0008, l[2] * duck))
 		if l[1] == 0.0 and l[2] <= 0.0: l[0].queue_free(); lay.erase(n)
