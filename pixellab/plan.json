@@ -11372,6 +11372,94 @@
   },
   {
    "batch": "Z_배경다시",
+   "name": "bg2_guild_90_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of an adventurer guild hall at dawn: long low wooden reception counter on the right with papers and a candle, shelf full of ledgers and scrolls behind it, quest board with pinned paper notes, small window, wooden door on the left, hanging warm lanterns, dark wooden beams, plank floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/guild.png"
+    },
+    "init_image_strength": 90,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_guild_90_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of an adventurer guild hall at dawn: long low wooden reception counter on the right with papers and a candle, shelf full of ledgers and scrolls behind it, quest board with pinned paper notes, small window, wooden door on the left, hanging warm lanterns, dark wooden beams, plank floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/guild.png"
+    },
+    "init_image_strength": 90,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_guild_160_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of an adventurer guild hall at dawn: long low wooden reception counter on the right with papers and a candle, shelf full of ledgers and scrolls behind it, quest board with pinned paper notes, small window, wooden door on the left, hanging warm lanterns, dark wooden beams, plank floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/guild.png"
+    },
+    "init_image_strength": 160,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_guild_160_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of an adventurer guild hall at dawn: long low wooden reception counter on the right with papers and a candle, shelf full of ledgers and scrolls behind it, quest board with pinned paper notes, small window, wooden door on the left, hanging warm lanterns, dark wooden beams, plank floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/guild.png"
+    },
+    "init_image_strength": 160,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "Z_배경다시",
    "name": "bg2_guild_250_1",
    "kind": "img",
    "path": "/create-image-pixflux",
@@ -11460,6 +11548,94 @@
   },
   {
    "batch": "Z_배경다시",
+   "name": "bg2_inn_90_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. tiny shabby attic bedroom at night: sloped wooden ceiling, single narrow bed with a blue patched blanket on the left, small window with moonlight falling on the plank floor, small desk with one lit candle and a book on the right, wooden stool, an old coat hanging on the wall, black darkness outside the room",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/inn.png"
+    },
+    "init_image_strength": 90,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_inn_90_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. tiny shabby attic bedroom at night: sloped wooden ceiling, single narrow bed with a blue patched blanket on the left, small window with moonlight falling on the plank floor, small desk with one lit candle and a book on the right, wooden stool, an old coat hanging on the wall, black darkness outside the room",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/inn.png"
+    },
+    "init_image_strength": 90,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_inn_160_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. tiny shabby attic bedroom at night: sloped wooden ceiling, single narrow bed with a blue patched blanket on the left, small window with moonlight falling on the plank floor, small desk with one lit candle and a book on the right, wooden stool, an old coat hanging on the wall, black darkness outside the room",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/inn.png"
+    },
+    "init_image_strength": 160,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_inn_160_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. tiny shabby attic bedroom at night: sloped wooden ceiling, single narrow bed with a blue patched blanket on the left, small window with moonlight falling on the plank floor, small desk with one lit candle and a book on the right, wooden stool, an old coat hanging on the wall, black darkness outside the room",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/inn.png"
+    },
+    "init_image_strength": 160,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "Z_배경다시",
    "name": "bg2_inn_250_1",
    "kind": "img",
    "path": "/create-image-pixflux",
@@ -11540,6 +11716,94 @@
      "file": "pixellab/guide/inn.png"
     },
     "init_image_strength": 420,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_deep_90_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. deep underground dungeon hall, dark violet-grey brick wall, thick cracked stone pillars, one tall black arched passage in the middle, broken stones along the wall, worn stone slab floor with cracks, cold faint violet mist, very dark and ominous",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/deep.png"
+    },
+    "init_image_strength": 90,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_deep_90_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. deep underground dungeon hall, dark violet-grey brick wall, thick cracked stone pillars, one tall black arched passage in the middle, broken stones along the wall, worn stone slab floor with cracks, cold faint violet mist, very dark and ominous",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/deep.png"
+    },
+    "init_image_strength": 90,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_deep_160_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. deep underground dungeon hall, dark violet-grey brick wall, thick cracked stone pillars, one tall black arched passage in the middle, broken stones along the wall, worn stone slab floor with cracks, cold faint violet mist, very dark and ominous",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/deep.png"
+    },
+    "init_image_strength": 160,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "Z_배경다시",
+   "name": "bg2_deep_160_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view room seen slightly from above, wide empty clear floor across the whole bottom third, small-scale furniture sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. deep underground dungeon hall, dark violet-grey brick wall, thick cracked stone pillars, one tall black arched passage in the middle, broken stones along the wall, worn stone slab floor with cracks, cold faint violet mist, very dark and ominous",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/deep.png"
+    },
+    "init_image_strength": 160,
     "outline": "single color black outline",
     "shading": "medium shading",
     "detail": "medium detail",

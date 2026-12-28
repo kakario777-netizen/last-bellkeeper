@@ -259,7 +259,7 @@ BG2=("pixel art game background, Japanese fantasy manga RPG, front view room see
 for n,d in dict(guild="inside of an adventurer guild hall at dawn: long low wooden reception counter on the right with papers and a candle, shelf full of ledgers and scrolls behind it, quest board with pinned paper notes, small window, wooden door on the left, hanging warm lanterns, dark wooden beams, plank floor",
  inn="tiny shabby attic bedroom at night: sloped wooden ceiling, single narrow bed with a blue patched blanket on the left, small window with moonlight falling on the plank floor, small desk with one lit candle and a book on the right, wooden stool, an old coat hanging on the wall, black darkness outside the room",
  deep="deep underground dungeon hall, dark violet-grey brick wall, thick cracked stone pillars, one tall black arched passage in the middle, broken stones along the wall, worn stone slab floor with cracks, cold faint violet mist, very dark and ominous").items():
-    for st in (250,420):
+    for st in (90,160,250,420):
         for sd in (1,2): add("Z_배경다시",f"bg2_{n}_{st}_{sd}","img","/create-image-pixflux",dict(description=BG2+d,image_size=dict(width=320,height=144),init_image=dict(file=f"pixellab/guide/{n}.png"),init_image_strength=st,outline="single color black outline",shading="medium shading",detail="medium detail",seed=sd*73),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
