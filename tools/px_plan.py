@@ -210,6 +210,24 @@ for n,x in BK.items():
     for sd in (3,11): add("R_뒤공격",f"c_{n}_atk_north_{sd}","clip","/animate-pixminimax",dict(first_frame=dict(file=f"pixellab/start/{n}_north.png"),last_frame=dict(file=f"pixellab/start/{n}_north.png"),
         description="Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character "+x+"."+STAY,frame_count=8,no_background=True,direction="north",view="low top-down",subject_description=CL[n][0]+", seen from behind, back view, face not visible",initial_pose="standing with the back to the viewer",seed=sd),1)
 for sd in (1,2,3): add("S_주먹",f"f_i_fist_{sd}","img","/create-image-pixen",dict(description="tiny game action icon, pixel art object, solid 1px black outline, few flat bright colors, very simple bold shape filling the canvas, no face, no background, no text: one clenched human fist punching toward the viewer, light skin, short teal sleeve cuff at the wrist",image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*37),1)
+# --- 두 번째 몬스터 8종과 물건(12-28 밤)
+MOB=("cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, "
+ "colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. ")
+M2=[("wisp","small round pale blue ghost flame spirit floating in the air, teardrop flame shape with a curled tip, two dark eyes, no arms, no legs"),
+("frog","chubby round olive green frog sitting on four short legs, big bulging eyes on top of the head, wide closed mouth, pale yellow belly"),
+("snail","small snail with a big heavy grey rock spiral shell, soft pale tan body, two short eye stalks"),
+("acorn","round walking acorn bomb creature, brown acorn body, dark brown cap with a short burning fuse on top, two tiny feet, angry eyebrows, no arms"),
+("ghost","small bedsheet ghost, white sheet with a wavy bottom hem floating in the air, two dark round eyes, a small stitched patch, no legs"),
+("mimic","small wooden treasure chest monster with brass bands, lid slightly open showing small white square teeth and a pink tongue, two round eyes in the dark gap, two tiny feet"),
+("shaman","tiny shaman wearing a big round wooden mask with two eye holes and three colored feathers, small dark red robe, holding a short crooked stick"),
+("knight","small stubby walking suit of dull steel armor with a round bucket helmet with one dark horizontal slit, tiny red plume, holding a short wide sword, nobody inside")]
+for n,d in M2:
+    for sd in (1,2,3): v3("T_새몬스터",f"p_{n}_{sd}",d,32); T[-1]["body"]["description"]=MOB+d+". Standing still facing the viewer. Exactly one creature, centered."; T[-1]["body"]["seed"]=sd*151
+IC2=dict(i_map="unrolled old parchment map with a red cross mark",i_bomb="round black bomb with a short lit fuse",i_smoke="small grey cloth pouch with a puff of grey smoke",i_bread="one round golden brown bread loaf",i_web="white spider web",
+t_clover="four-leaf green clover",t_fang="one white curved fang on a red string necklace",t_boots="pair of small light brown leather boots",t_socks="pair of thick soft blue wool socks",t_thorn="dark green vest covered with small thorns",t_lens="round magnifying glass with a brass handle",t_candle="short thick white candle with a bright flame in a brass holder",
+cat="small orange tabby cat sitting, facing the viewer",mirror="tall standing oval mirror with a cracked glass and a dark wooden frame",anvil="black iron blacksmith anvil on a tree stump with a small hammer on top",grave="small mossy grey round-top gravestone with a tiny flower in front")
+for n,d in IC2.items():
+    for sd in (1,2): add("U_새물건",f"f_{n}_{sd}","img","/create-image-pixen",dict(description="tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face unless it is an animal, no background, no text: "+d,image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*43),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict
