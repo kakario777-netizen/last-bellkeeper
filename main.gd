@@ -856,9 +856,9 @@ func logo(x: float, y: float) -> void:
 						for b in range(-1, 4): cv.draw_string(fnt[12], Vector2(xx + a * o, q.y + b * o), ch, 0, -1, sz, Color("1d0c0d"))
 				else: cv.draw_string(fnt[12], Vector2(xx, q.y + (o if pass_ == 1 else 0)), ch, 0, -1, sz, lo if pass_ == 1 else hi)
 				xx += sz + gap
-	put.call(Vector2(x, y - 14), "마지막", 24, 3.0, Color("d9c9a8"), Color("7d6a50"), 1)
-	put.call(Vector2(x, y + 36), "종지기", 48, 5.0, Color("f0c060"), Color("9a6028"), 2)
-	gly("bell", Vector2(x + 108, y - 24), Color("f0c060"), 2)
+	put.call(Vector2(x, y - 14), "던전에서", 24, 3.0, Color("d9c9a8"), Color("7d6a50"), 1)
+	put.call(Vector2(x, y + 28), "살아남는", 36, 4.0, Color("f0c060"), Color("9a6028"), 2); put.call(Vector2(x + 174, y + 28), "법", 36, 4.0, Color("f0c060"), Color("9a6028"), 2)
+	ic("ring", Vector2(x + 132, y - 24), 2)
 func cn() -> String: return "남은 경험" if mode == "story" else "크레딧" # 모드마다 다르게 부르는 이름
 func d_title() -> void:
 	backdrop(); logo(UL + 34, 60)
