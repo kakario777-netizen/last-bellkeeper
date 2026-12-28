@@ -11,11 +11,13 @@ const COL := {"w": INK, "y": GOLD, "r": RED, "g": GRN}
 var f9: FontFile; var f11: FontFile
 var tx := {}
 var s = null
-var meta := {cred=0, pas={}, start="", best=0, far=0, runs=0}
+var meta := {cred=0, pas={}, start="", best=0, deep=0, runs=0}
 var scr := "title"
 var hits := []         # [Rect2, 이름, 값]
 var press := {}        # 손가락 -> 이름
 var held := -1
+var known := {}       # 지금 보이는 괴물
+var trav := -1       # 손가락으로 찍은 목적지
 var want := []         # 연출 중에 누른 것: 끝나면 바로 실행
 var lock_t := 0.0      # 창이 뜨자마자 잘못 눌리는 것 막기
 var act := {}
@@ -34,7 +36,8 @@ func _ready() -> void:
 	f9 = load("res://fonts/Galmuri9.ttf"); f11 = load("res://fonts/Galmuri11.ttf")
 	for f in [f9, f11]:
 		f.antialiasing = TextServer.FONT_ANTIALIASING_NONE; f.hinting = TextServer.HINTING_NONE; f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-	for n in ["hero", "mons", "boss", "tiles", "objs", "light", "light_s"]: tx[n] = load("res://art/%s.png" % n)
+	tx["dungeon"] = load("res://art/px/dungeon.png")
+	for n in ["objs"]: tx[n] = load("res://art/%s.png" % n)
 	for n in PX.CHARS: tx["c_" + n] = load("res://art/px/%s.png" % n)
 	for n in PX.IMG: tx["p_" + n] = load("res://art/px/%s.png" % n)
 	var fi := FileAccess.open("user://meta.dat", FileAccess.READ)
@@ -58,26 +61,30 @@ func _notification(w: int) -> void:
 func start_run() -> void:
 	s = Sim.new(); s.new_run(randi() % 1000000000, meta)
 	meta.start = ""; meta.runs += 1; save_meta(); _enter()
-	add_log("등불 하나 들고, 맨몸으로 길에 섰다.", INK)
+	add_log("눈을 떠 보니 던전이다. 살아서 나가자.", INK)
 func load_run() -> void:
 	var f := FileAccess.open("user://run.dat", FileAccess.READ)
-	s = Sim.new(); s.restore(f.get_var()); _enter()
+	s = Sim.new()
+	if s.restore(f.get_var()): _enter()
+	else: kill_run()
 func _enter() -> void:
 	scr = "play"; pop = ""; held = -1; want = []; tl = []; tend = 0; fxs = []; flo = []; logs = []; sync()
 	save_run()
 func finish() -> void:
 	var c: int = s.credit() + (20 if s.won else 0)
-	last = {won=s.won, why=s.killer, turn=s.turn, far=s.far, lv=s.p.lv, kills=s.kills, cred=c, rec=s.turn > meta.best}
-	meta.cred += c; meta.best = maxi(meta.best, s.turn); meta.far = maxi(meta.far, s.far); save_meta(); kill_run()
+	last = {won=s.won, why=s.killer, turn=s.turn, deep=s.depth, lv=s.p.lv, kills=s.kills, cred=c, rec=s.turn > meta.best}
+	meta.cred += c; meta.best = maxi(meta.best, s.turn); meta.deep = maxi(meta.deep, s.depth); save_meta(); kill_run()
 	scr = "dead"; pop = ""; pop_t = clock; held = -1
 
 # ------------------------------------------------ 연출 순서
 func sync() -> void:
 	act.clear()
+	known = {}
+	for m in s.mons: if s.sees(Vector2i(m.x, m.y)): known[m.id] = true
 	act[0] = {k="hero", p=Vector2(s.p.x, s.p.y), dir=s.p.dir, an="idle", at=0.0, sh=0.0, fz=0}
 	for m in s.mons: act[m.id] = mact(m)
 	view_hp = s.p.hp
-func mact(m: Dictionary) -> Dictionary: return {k=m.k, p=Vector2(m.x, m.y), hp=m.hp, mhp=m.mhp, fl=m.fl, fz=m.fz, z=m.z, an="idle", at=0.0, sh=0.0, aw=m.aw, dir=0}
+func mact(m: Dictionary) -> Dictionary: return {k=m.k, p=Vector2(m.x, m.y), hp=m.hp, mhp=m.mhp, fl=m.fl, fz=m.fz, boss=m.boss, st=m.st, an="idle", at=0.0, sh=0.0, aw=m.aw, dir=0}
 func play_events() -> void:
 	tl = []; tt = 0.0
 	var base := 0.0; var par := 0.0
@@ -86,7 +93,7 @@ func play_events() -> void:
 		if e.t == "move": tl.append([base, e]); par = maxf(par, base + .15)
 		else:
 			base = maxf(base, par); tl.append([base, e]); base += DUR.get(e.t, 0.0)
-		if e.t in ["alert", "spawn", "warp"]: held = -1
+		if e.t in ["alert", "spawn", "warp"] or (e.t == "hit" and e.who == 0): held = -1; trav = -1
 	tend = maxf(base, par)
 	s.ev.clear()
 	for m in s.mons: if not act.has(m.id): var a := mact(m); a.hide = true; act[m.id] = a
@@ -96,6 +103,7 @@ func fire(e: Dictionary) -> void:
 		"say": add_log(e.s, COL[e.c])
 		"move":
 			if a.is_empty(): return
+			a.dir = maxi(0, s.DIRS.find(Vector2i(e.x - e.fx, e.y - e.fy)))
 			a.fr = Vector2(e.fx, e.fy); a.to = Vector2(e.x, e.y); a.an = "move"; a.at = clock
 			if a.k == "hero": a.dir = s.DIRS.find(Vector2i(a.to - a.fr))
 			elif e.x != e.fx: a.fl = e.x > e.fx
@@ -152,7 +160,8 @@ func _process(dt: float) -> void:
 						"dir": go(q[1])
 						_: tap(q[0], q[1])
 				elif held >= 0: go(held)
-			else: held = -1; want = []
+				elif trav >= 0: walk_to()
+			else: held = -1; want = []; trav = -1
 		else: pop_t = clock
 		for a in act.values():
 			if a.an == "move":
@@ -174,6 +183,24 @@ func go(d: int) -> void:
 	var o: Dictionary = s.objs.get(s.ix(c.x + s.DIRS[d].x, c.y + s.DIRS[d].y), {})
 	if o.get("k", "") == "trap" and o.seen and not o.get("done", false): held = -1
 	if o.get("k", "") in ["event", "shrine"]: held = -1
+func walk_to() -> void: # 가 본 길로만 찾아가고, 새 괴물이 보이면 멈춘다
+	var st: int = s.ix(s.p.x, s.p.y)
+	if trav == st: trav = -1; return
+	var from := {trav: -1}; var q := [trav]; var h := 0
+	while h < q.size() and not from.has(st):
+		var a: int = q[h]; h += 1
+		for d: int in [s.W, -s.W, -1, 1]:
+			if s.seen[a + d] and s.Du.walk(s.grid[a + d]) and not from.has(a + d):
+				var o: Dictionary = s.objs.get(a + d, {})
+				if o.get("k", "") == "trap" and o.seen and a + d != st: continue
+				from[a + d] = a; q.append(a + d)
+	if not from.has(st) or from[st] < 0: trav = -1; return
+	var k: int = s.DIRS.find(s.pos(from[st]) - s.pv())
+	if not s.mon_at(s.pv() + s.DIRS[k]).is_empty(): trav = -1; return
+	var t := trav; var old := known.duplicate()
+	go(k)
+	for m in s.mons: if s.sees(Vector2i(m.x, m.y)) and not old.has(m.id): t = -1
+	trav = t if trav >= 0 else -1
 func did(ok: bool) -> void:
 	play_events()
 	if ok and s.turn % 5 == 0: save_run()
@@ -185,9 +212,13 @@ func _input(e: InputEvent) -> void:
 			for i in range(hits.size() - 1, -1, -1):
 				if hits[i][0].has_point(e.position): press[e.index] = hits[i][1]; tap(hits[i][1], hits[i][2]); return
 			if scr == "play" and pop == "" and s.pend.is_empty():
-				var v: Vector2 = e.position - center()
-				if e.position.y < VS.y - 100 and v.length() > 10:
-					held = (3 if v.x > 0 else 2) if absf(v.x) > absf(v.y) else (0 if v.y > 0 else 1); want = ["dir", held]; press[e.index] = "dir"
+				if e.position.y > top_in + 44 and e.position.y < VS.y - 98:
+					var c: Vector2i = Vector2i(((e.position - center() + Vector2(8, 8)) / T16).floor()) + s.pv(); var v: Vector2i = c - s.pv()
+					trav = -1
+					if c.x < 1 or c.y < 1 or c.x > s.W - 2 or c.y > s.W - 2: return
+					if v == Vector2i.ZERO: want = ["dir", 4]
+					elif absi(v.x) + absi(v.y) == 1: want = ["dir", s.DIRS.find(v)]
+					elif s.seen[s.ix(c.x, c.y)] and s.Du.walk(s.grid[s.ix(c.x, c.y)]): trav = s.ix(c.x, c.y)
 		else:
 			if press.get(e.index, "") == "dir": held = -1
 			press.erase(e.index)
@@ -198,7 +229,7 @@ func _input(e: InputEvent) -> void:
 			if e.pressed: want = ["dir", k]
 func tap(n: String, v) -> void:
 	match n:
-		"dir": held = v; want = ["dir", v]
+		"dir": held = v; trav = -1; want = ["dir", v]
 		"new": start_run()
 		"cont": load_run()
 		"altar": scr = "altar"
@@ -211,7 +242,12 @@ func tap(n: String, v) -> void:
 		"giveup": s.dead = true; s.killer = "스스로 등불을 껐다"; finish()
 		"pick":
 			if anim() or clock - lock_t < .3: return
-			s.choose(v); play_events(); save_run()
+			s.choose(v)
+			if s.ev.any(func(e): return e.t == "floor"):
+				for e in s.ev: if e.t == "say": add_log(e.s, COL[e.c])
+				s.ev.clear(); sync(); flash = -.7; fxs = []; flo = []; trav = -1
+			else: play_events()
+			save_run()
 		"pas":
 			var c: Array = D.PASSIVE[v].c; var l := int(meta.pas.get(v, 0))
 			if l < c.size() and meta.cred >= c[l]: meta.cred -= c[l]; meta.pas[v] = l + 1; save_meta()
@@ -245,7 +281,8 @@ func btn(r: Rect2, n: String, v = null, on := true) -> void:
 func tbtn(r: Rect2, t: String, n: String, v = null, on := true) -> void:
 	btn(r, n, v, on); txt(r.get_center().x, r.position.y + (r.size.y - 11) / 2 , t, INK if on else DIM, 1)
 func obj(n: String, p: Vector2, mod := Color.WHITE) -> void:
-	if pimg("o_" + n, p + Vector2(8, 8), .5, mod, false): return
+	if pimg("o_" + n, p + Vector2(8, 8), PS, mod, false): return
+	if not A.OBJ.has(n): return
 	var i: int = A.OBJ[n]; draw_texture_rect_region(tx.objs, Rect2(p.round(), Vector2(16, 16)), Rect2(i % 10 * 16, i / 10 * 16, 16, 16), mod)
 func pimg(n: String, p: Vector2, sc := PS, mod := Color.WHITE, foot := true) -> bool: # 새 그림이 있으면 그린다. foot: p 가 발밑 가운데
 	if not PX.IMG.has(n): return false
@@ -274,35 +311,31 @@ func d_world() -> void:
 	var h: Vector2 = act[0].p
 	var off := cen - Vector2(8, 8) - (h * T16).round()
 	if shake > 0: off += Vector2(roundf(sin(clock * 70) * 2), roundf(cos(clock * 57) * 1.5))
+	draw_rect(Rect2(Vector2.ZERO, VS), TOP)
 	var nx := int(VS.x / 32) + 2; var ny := int(VS.y / 32) + 2
 	var hx := roundi(h.x); var hy := roundi(h.y)
-	for y in range(maxi(1, hy - ny), mini(254, hy + ny)):
-		for x in range(maxi(1, hx - nx), mini(254, hx + nx)):
-			var i: int = s.ix(x, y); var z: int = s.zone[i]
-			if z > 4: continue
-			var rnd := (x * 73856093 ^ y * 19349663) >> 3 & 255
-			var col := 0; var fl: bool = s.grid[i] == 1
-			if fl: col = rnd % 4 if z != 4 or rnd % 7 == 0 else rnd % 2 * 2
-			else: col = (7 + rnd % 2) if s.grid[i + 256] == 1 else (4 + (rnd % 2 if rnd % 9 else 2))
+	for y in range(maxi(0, hy - ny), mini(s.W, hy + ny)):
+		for x in range(maxi(0, hx - nx), mini(s.W, hx + nx)):
+			if s.seen[s.ix(x, y)]: d_cell(x, y, off + Vector2(x, y) * T16)
+	for y in range(maxi(0, hy - ny), mini(s.W, hy + ny)):
+		for x in range(maxi(0, hx - nx), mini(s.W, hx + nx)):
+			var i: int = s.ix(x, y)
+			if not s.seen[i]: continue
 			var p := off + Vector2(x, y) * T16
-			if not d_tile(fl, x, y, z, rnd, i, p): draw_texture_rect_region(tx.tiles, Rect2(p, Vector2(16, 16)), Rect2(col * 16, z * 16, 16, 16))
-			if fl and s.grid[i - 256] != 1: draw_rect(Rect2(p, Vector2(16, 3)), Color(0, 0, 0, .35))
-			if s.grid[i] == 2: obj("crack", p)
-	for y in range(maxi(1, hy - ny), mini(254, hy + ny)):
-		for x in range(maxi(1, hx - nx), mini(254, hx + nx)): d_prop(x, y, off)
-	for y in range(hy - ny, hy + ny):
-		for x in range(hx - nx, hx + nx):
-			var o: Dictionary = s.objs.get(s.ix(x, y), {})
-			if not o.is_empty(): d_obj(o, off + Vector2(x, y) * T16)
-	var L := act.values().filter(func(a): return not a.get("hide", false) and not a.get("gone", false))
+			if s.du.block.has(i): wobj(s.du.block[i], p)
+			var o: Dictionary = s.objs.get(i, {})
+			if not o.is_empty(): d_obj(o, p)
+	for y in range(maxi(0, hy - ny), mini(s.W, hy + ny)): # 지금 안 보이는 곳은 어둡게
+		for x in range(maxi(0, hx - nx), mini(s.W, hx + nx)):
+			if s.seen[s.ix(x, y)] and not s.vis.has(s.ix(x, y)): draw_rect(Rect2(off + Vector2(x, y) * T16, Vector2(16, 16)), Color(.055, .047, .082, .6))
+	var L := act.values().filter(func(a): return not a.get("hide", false) and not a.get("gone", false) and (a.k == "hero" or s.sees(Vector2i(a.p.round()))))
 	L.sort_custom(func(a, b): return a.p.y < b.p.y)
 	for a in L: d_act(a, off)
 	for f in fxs: d_fx(f, off)
-	var lt: Texture2D = tx.light_s if s.p.buff.has("dark") else tx.light
-	draw_texture(lt, cen - Vector2(320, 400))
 	for a in L:
-		if a.k == "hero" or a.p.distance_to(h) > 6 or a.hp >= a.mhp: continue
-		var bp: Vector2 = off + a.p * T16 + Vector2(0, -8 if a.k != "boss" else -16)
+		if a.k != "hero" and a.st == "sleep" and fmod(clock + a.p.x * .3, 1.6) < 1.1: txt(off.x + a.p.x * T16 + 14, off.y + a.p.y * T16 - 11 - roundf(fmod(clock + a.p.x * .3, 1.6) * 4), "z", DIM)
+		if a.k == "hero" or a.hp >= a.mhp: continue
+		var bp: Vector2 = off + a.p * T16 + Vector2(0, -9)
 		bar(Rect2(bp.round(), Vector2(16, 4)), float(a.hp) / a.mhp, RED)
 	for f in flo:
 		var k: float = (clock - f.t) / .8
@@ -312,26 +345,42 @@ func d_world() -> void:
 	if view_hp < s.p.mhp * .3:
 		var a := .25 + .15 * sin(clock * 5)
 		for i in 4: draw_rect(Rect2(Vector2(i * 2, i * 2), VS - Vector2(i * 4, i * 4)), Color(.8, .05, .05, a * (1 - i * .25)), false, 2)
-const BG := ["2b362f", "1f3022", "1d1a24", "25323f", "211417"]
-func d_tile(fl: bool, x: int, y: int, z: int, rnd: int, i: int, p: Vector2) -> bool:
-	if not PX.IMG.has("floor%d" % z): return false
-	if fl: draw_texture_rect_region(tx["p_floor%d" % z], Rect2(p, Vector2(16, 16)), Rect2(x % 4 * 24, y % 4 * 24, 24, 24)); return true
-	draw_rect(Rect2(p, Vector2(16, 16)), Color(BG[z]).lightened(.03 * (rnd % 3)))
-	if z == 2 and s.grid[i + 256] == 1 and PX.IMG.has("wall2"): draw_texture_rect_region(tx.p_wall2, Rect2(p, Vector2(16, 16)), Rect2(x % 4 * 24, 4, 24, 24))
-	return true
-func d_prop(x: int, y: int, off: Vector2) -> void: # 길 옆 나무·비석: 칸보다 커서 윗줄부터 겹쳐 그린다
-	var i: int = s.ix(x, y); var z: int = s.zone[i]
-	if z > 4 or s.grid[i] != 0 or not PX.IMG.has("floor%d" % z): return
-	var rnd := (x * 73856093 ^ y * 19349663) >> 3 & 255
-	if z == 2 and (s.grid[i + 256] == 1 or rnd % 5): return
-	for t in 3: # 길을 가리지 않는 것만 고른다
-		var n := "prop%d%s" % [z, ["a", "b", "c"][(rnd + t) % 3]]
-		if not PX.IMG.has(n): continue
-		var w: float = PX.IMG[n][0] * PS; var h: float = PX.IMG[n][1] * PS
-		if h > 18 and s.grid[i - 256] != 0: continue
-		if h > 34 and y > 1 and s.grid[i - 512] != 0: continue
-		if w > 19 and (s.grid[i - 1] != 0 or s.grid[i + 1] != 0): continue
-		pimg(n, off + Vector2(x, y) * T16 + Vector2(8, 15)); return
+const TOP := Color("0e0c15")
+func d_cell(x: int, y: int, p: Vector2) -> void:
+	var i: int = s.ix(x, y); var g: PackedByteArray = s.grid; var W: int = s.W; var t: int = g[i]
+	var rnd: int = absi((x * 73856093) ^ (y * 19349663) ^ (s.depth * 83492791)) >> 4 & 1023
+	if t == 0 or t == 3:
+		if y < W - 1 and not g[i + W] in [0, 3]: # 아래가 트인 벽은 앞면이 보인다
+			var k := rnd % 2
+			if t == 3: k = 3
+			elif rnd % 100 < 7: k = 4 + rnd % 2
+			elif rnd % 100 < 16 and g[i + W] == 1: k = 6
+			elif rnd % 100 < 19: k = 12
+			elif rnd % 100 < 22: k = 14
+			tile(k, 1, p)
+		else:
+			draw_rect(Rect2(p, Vector2(16, 16)), TOP)
+			for e in [[-1, Rect2(0, 0, 2, 16)], [1, Rect2(14, 0, 2, 16)], [-W, Rect2(0, 0, 16, 2)], [W, Rect2(0, 13, 16, 3)]]:
+				var j: int = i + e[0]
+				if j < 0 or j >= W * W or not s.seen[j]: continue
+				var front: bool = e[0] == W and g[j] in [0, 3] and j + W < W * W and not g[j + W] in [0, 3]
+				if not g[j] in [0, 3] or front: draw_rect(Rect2(p + e[1].position, e[1].size), Color("6f6786"))
+			if t == 3: obj("crack", p)
+		return
+	var fk := rnd % 2
+	if t == 5: fk = 15
+	elif t == 6: fk = 12
+	elif rnd % 100 < 4: fk = 2 + rnd % 2
+	elif rnd % 100 < 8: fk = 4 + rnd % 2
+	elif rnd % 100 < 12: fk = 6 + rnd % 2
+	elif rnd % 100 < 13: fk = 10
+	tile(fk, 0, p)
+	if t == 2:
+		var shut: bool = s.opaque(Vector2i(x, y))
+		if g[i - 1] in [0, 3] and g[i + 1] in [0, 3]: tile(8 if shut else 11, 1, p)
+		else: draw_texture_rect(tx["p_o_door_side" if shut else "p_o_door_side_open"], Rect2(p, Vector2(16, 16)), false)
+	elif g[i - W] in [0, 3]: draw_rect(Rect2(p, Vector2(16, 2)), Color(0, 0, 0, .28)) # 벽 그림자
+func tile(k: int, row: int, p: Vector2) -> void: draw_texture_rect_region(tx.dungeon, Rect2(p, Vector2(16, 16)), Rect2(k * 24, row * 24, 24, 24))
 func d_obj(o: Dictionary, p: Vector2) -> void:
 	match o.k:
 		"trap":
@@ -340,7 +389,6 @@ func d_obj(o: Dictionary, p: Vector2) -> void:
 				wobj("spike1" if s.spike_up(o) else "spike0", p)
 				if s.spike_up(o, s.turn + 1) and fmod(clock, .5) < .3: draw_rect(Rect2(p + Vector2(1, 1), Vector2(14, 14)), Color(RED, .8), false, 1)
 			else: wobj("trap_on" if o.get("done", false) else "trap", p)
-			if not o.get("done", false) and o.s != "spike" : wobj("trap", p, Color(3, 1, 1))
 		"chest": wobj("chest_open" if o.get("open", false) else "chest", p)
 		"shrine": wobj("shrine_off" if o.get("done", false) else "shrine", p)
 		"event": wobj(o.s if o.s != "fire" else "fire%d" % (int(clock * 5) % 2), p)
@@ -350,7 +398,7 @@ func d_act(a: Dictionary, off: Vector2) -> void:
 	var p: Vector2 = off + a.p * T16
 	var el: float = clock - a.at
 	if a.an == "move": p.y -= roundf(sin(minf(1, el / .15) * PI) * 2)
-	if a.an == "atk" and a.k != "hero":
+	if a.an == "atk":
 		var k := sin(clampf(el / .3, 0, 1) * PI); p += Vector2(s.DIRS[a.dir]) * roundf(k * 7)
 	var mod := Color.WHITE
 	if a.fz > 0: mod = Color(.6, .85, 1.5)
@@ -360,31 +408,14 @@ func d_act(a: Dictionary, off: Vector2) -> void:
 		if st < .09: mod = Color(5, 5, 5)
 	p = p.round()
 	draw_rect(Rect2(p + Vector2(3, 14), Vector2(10, 2)), Color(0, 0, 0, .4))
-	if d_px(a, p, el, mod): return
-	if a.k == "hero":
-		var d: int = mini(a.dir, 2); var f := int(clock * 3.2) % 4; f = 1 if f == 3 else f
-		if a.an == "move": f = 3 + int(el / .075) % 2
-		elif a.an == "atk": f = 5 + mini(3, int(el / .08))
-		elif a.an == "cast": f = 9 + mini(2, int(el / .1))
-		var row: int = s.p.arm * 6 + s.p.wep
-		var sr := Rect2((d * 12 + f) * 32, row * 32, 32, 32)
-		if a.dir == 2: sr.size.x = -32
-		draw_texture_rect_region(tx.hero, Rect2(p - Vector2(8, 9), Vector2(32, 32)), sr, mod)
-	else:
-		var f2 := int(clock * 3 + a.p.x) % 4; f2 = 1 if f2 == 3 else f2
-		if a.fz > 0: f2 = 0
-		if a.an == "atk": f2 = 3 + mini(2, int(el / .08))
-		var boss: bool = a.k == "boss"; var sz := 32 if boss else 24
-		var r := (int(a.z) % 5) if boss else A.MON.find(a.k)
-		var sr2 := Rect2(f2 * sz, r * sz, sz, sz)
-		if a.fl: sr2.size.x = -sz
-		draw_texture_rect_region(tx.boss if boss else tx.mons, Rect2(p - Vector2((sz - 16) / 2, sz - 18), Vector2(sz, sz)), sr2, mod)
+	if a.get("boss", false) and mod == Color.WHITE: mod = Color(1.25, .8, .8)
+	d_px(a, p, el, mod)
 func hero_look() -> String: # 갑옷·무기에 맞는 모습, 아직 없으면 가까운 것
 	var ar := 1 if s.p.arm > 0 else 0; var we := 1 if s.p.wep > 0 else 0
 	for n in ["hero_a%dw%d" % [ar, we], "hero_a0w%d" % we, "hero_a0w0"]: if PX.CHARS.has(n): return n
 	return ""
 func d_px(a: Dictionary, p: Vector2, el: float, mod: Color) -> bool:
-	var n: String = hero_look() if a.k == "hero" else "m_" + str(a.k) + (str(int(a.z) % 5) if a.k == "boss" else "")
+	var n: String = hero_look() if a.k == "hero" else "m_" + str(a.k)
 	if not PX.CHARS.has(n): return false
 	var c: Dictionary = PX.CHARS[n]; var an: String = {"move": "walk", "idle": "idle", "atk": "atk", "cast": "cast"}[a.an]
 	if not c.a.has(an): an = "idle"
@@ -395,7 +426,7 @@ func d_px(a: Dictionary, p: Vector2, el: float, mod: Color) -> bool:
 		"atk": f = mini(k - 1, int(el / .08))
 		"cast": f = mini(k - 1, int(el / .1))
 	var d: int = a.dir
-	if a.k != "hero" and a.an != "atk": d = 0   # 몬스터는 서 있을 때 앞을 본다
+	if a.k != "hero" and a.an == "idle": d = 0   # 몬스터는 서 있을 때 앞을 본다
 	var sr := Rect2((c.a[an][0] + f) * c.w, mini(d, 2) * c.h, c.w, c.h)
 	if d == 3: sr.size.x = -sr.size.x
 	var cx: float = c.cx if d != 3 else c.w - c.cx
@@ -447,8 +478,7 @@ func d_hud() -> void:
 	for k in p.buff:
 		box(Rect2(x, top_in + 46, 20, 29), Color("1c2620") if D.BUFF[k].good else Color("2c161c"), Color("4c7a4c") if D.BUFF[k].good else Color("8a3a40"))
 		obj(D.BUFF[k].i, Vector2(x + 2, top_in + 47)); txt(x + 10, top_in + 62, str(p.buff[k]), INK, 1); x += 21
-	var zn: String = D.ZONES[(s.main.get(s.ix(p.x, p.y), s.far) / D.ZLEN) % 5]
-	txt(w - 5, top_in + 47, zn, Color(INK, .75), 2)
+	txt(w - 5, top_in + 47, "지하 %d층" % s.depth, Color(INK, .85), 2)
 	# 기록 글
 	var ly := VS.y - 98
 	for i in logs.size():
@@ -484,7 +514,7 @@ func d_hud() -> void:
 		btn(r, "scr", i, has)
 		if has: obj(D.SCROLL[p.scr[i]].i, r.position + Vector2(5, 4))
 		else: obj("scroll", r.position + Vector2(5, 4), Color(.25, .25, .3))
-	tbtn(Rect2(ox, by + 4 + S * 2 + 6, S * 1.5, 26), "상태", "pop", "info"); tbtn(Rect2(ox + S * 1.5 + 1, by + 4 + S * 2 + 6, S * 1.5, 26), "메뉴", "pop", "menu")
+	for k in 3: tbtn(Rect2(ox + k * (S + .5), by + 4 + S * 2 + 6, S, 26), ["지도", "상태", "메뉴"][k], "pop", ["map", "info", "menu"][k])
 
 # ------------------------------------------------ 창
 func win(h: float, title: String) -> Rect2:
@@ -504,6 +534,10 @@ func d_pop() -> void:
 					txt(b.position.x + 25, b.position.y + (9 if tw(u.d) <= 126 else 5), u.n + ("" if D.LEVELUP.has(k) else (" (새 기술)" if lv == 0 else " %d단계" % (lv + 1))), GOLD)
 					var ls := cut(u.d, 126)
 					for j in ls.size(): txt(b.position.x + 25, b.position.y + (22 if ls.size() == 1 else 17) + j * 11, ls[j], INK)
+			"stairs":
+				var r := win(112, "내려가는 계단"); var room: int = s.mons.filter(func(m): return m.st == "hunt").size()
+				txt(VS.x / 2, r.position.y + 26, "내려가면 올라올 수 없다." if room == 0 else "쫓아오는 괴물을 따돌릴 수 있다!", INK if room == 0 else RED, 1)
+				tbtn(Rect2(r.position + Vector2(6, 46), Vector2(156, 28)), "지하 %d층으로 내려간다" % (s.depth + 1), "pick", 0); tbtn(Rect2(r.position + Vector2(6, 78), Vector2(156, 28)), "아직 둘러본다", "pick", 1)
 			"event":
 				var e: Dictionary = D.EVENT[q.s]; var ls := cut(e.t, 150)
 				var r := win(50 + ls.size() * 13 + e.o.size() * 29, e.n)
@@ -519,6 +553,22 @@ func d_pop() -> void:
 					var b := Rect2(r.position + Vector2(6, 62 + i * 29), Vector2(156, 26)); btn(b, "pick", i, not sold and s.p.coin >= it[3])
 					obj(it[2], b.position + Vector2(4, 4)); txt(b.position.x + 23, b.position.y + 8, it[1], DIM if sold else INK); txt(b.end.x - 6, b.position.y + 8, "판매됨" if sold else str(it[3]), DIM if sold else GOLD, 2)
 				tbtn(Rect2(r.position + Vector2(6, r.size.y - 31), Vector2(156, 25)), "떠난다", "pick", -1)
+	elif pop == "map":
+		var r := win(204, "지하 %d층 지도" % s.depth); var o := r.position + Vector2(12, 24)
+		draw_rect(Rect2(o - Vector2(1, 1), Vector2(146, 146)), Color("08070c"))
+		for i in s.W * s.W:
+			if not s.seen[i]: continue
+			var t: int = s.grid[i]; var c := Color("7a84a0")
+			if t == 0 or t == 3: c = Color("3b3550")
+			elif t == 2: c = Color("c08048")
+			elif t == 5: c = BLU
+			elif t == 6: c = GOLD
+			var q: Dictionary = s.objs.get(i, {})
+			if q.get("k", "") in ["chest", "event", "shop", "shrine", "potion", "scroll"] and not q.get("open", false) and not q.get("done", false): c = GRN
+			draw_rect(Rect2(o + Vector2(i % s.W, i / s.W) * 3, Vector2(3, 3)), c)
+		for m in s.mons: if s.sees(Vector2i(m.x, m.y)): draw_rect(Rect2(o + Vector2(m.x, m.y) * 3, Vector2(3, 3)), RED)
+		if fmod(clock, .6) < .4: draw_rect(Rect2(o + Vector2(s.p.x, s.p.y) * 3 - Vector2(1, 1), Vector2(5, 5)), INK)
+		tbtn(Rect2(r.position + Vector2(6, 174), Vector2(156, 25)), "닫기", "pop", "")
 	elif pop == "menu":
 		var r := win(140, "잠시 멈춤")
 		txt(VS.x / 2, r.position.y + 23, "지금 끝나면 크레딧 %d" % s.credit(), DIM, 1)
@@ -526,7 +576,7 @@ func d_pop() -> void:
 		tbtn(Rect2(r.position + Vector2(6, 72), Vector2(156, 28)), "저장하고 첫 화면으로", "title")
 		tbtn(Rect2(r.position + Vector2(6, 104), Vector2(156, 28)), "이번 판 포기하기", "giveup")
 	elif pop == "info":
-		var rows := [["공격", "%d" % roundi(s.atk())], ["방어", str(s.dfn())], ["무기", D.WEP[s.p.wep][0]], ["갑옷", D.ARM[s.p.arm][0]], ["걸어온 길", "%d걸음" % s.far], ["쓰러뜨린 적", str(s.kills)]]
+		var rows := [["공격", "%d" % roundi(s.atk())], ["방어", str(s.dfn())], ["무기", D.WEP[s.p.wep][0]], ["갑옷", D.ARM[s.p.arm][0]], ["지금 있는 곳", "지하 %d층" % s.depth], ["쓰러뜨린 적", str(s.kills)]]
 		var n := 0
 		for k in s.p.skill: n += 1
 		var r := win(26 + rows.size() * 14 + n * 38 + s.p.scr.size() * 26 + 34, "내 상태")
@@ -545,28 +595,25 @@ func d_pop() -> void:
 func backdrop() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VS), Color("0a0912"))
 	for i in 60: px(Vector2((i * 97) % int(VS.x), (i * 61) % int(VS.y * .55)), 1, Color(1, 1, 1, .2 + .25 * sin(clock * 1.5 + i)))
-	var m := Vector2(floorf(VS.x * .76), top_in + 62)
-	for y in range(-15, 16):
-		var w := floorf(sqrt(232 - y * y)); draw_rect(Rect2(m.x - w, m.y + y, w * 2, 1), Color("d9cfae")); 
-	for c in [Vector2(-6, -4), Vector2(4, 5), Vector2(-3, 7), Vector2(6, -6)]: draw_rect(Rect2(m + c, Vector2(4, 3)), Color("b9ad8c"))
 	var gy := floorf(VS.y * .5)
-	draw_rect(Rect2(0, gy + 16, VS.x, VS.y), Color("08070d"))
+	draw_rect(Rect2(0, gy + 32, VS.x, VS.y), Color("08070d"))
 	for x in int(VS.x / 16) + 1:
-		draw_texture_rect_region(tx.tiles, Rect2(x * 16, gy - 16, 16, 16), Rect2((4 + x * 5 % 3) * 16, 0, 16, 16))
-		draw_texture_rect_region(tx.tiles, Rect2(x * 16, gy, 16, 16), Rect2(x % 4 * 16, 0, 16, 16))
-	obj("gate", Vector2(floorf(VS.x * .78), gy - 1)); obj("fire%d" % (int(clock * 5) % 2), Vector2(floorf(VS.x * .26), gy))
-	var f := int(clock * 3.2) % 4; f = 1 if f == 3 else f
-	draw_texture_rect_region(tx.hero, Rect2(floorf(VS.x / 2) - 16, gy - 10, 32, 32), Rect2((24 + f) * 32, 0, 32, 32))
+		tile(6 if x % 4 == 1 else x * 7 % 2, 1, Vector2(x * 16, gy - 16)); tile(x * 5 % 2, 0, Vector2(x * 16, gy)); tile(x * 3 % 2, 0, Vector2(x * 16, gy + 16))
+	wobj("chest", Vector2(floorf(VS.x * .8), gy + 8)); wobj("fire%d" % (int(clock * 5) % 2), Vector2(floorf(VS.x * .28), gy + 8))
+	if s == null: s = Sim.new(); s.p = {arm=0, wep=0}
+	for q in [["hero", .5, 0], ["bat", .12, -12], ["slime", .66, 4]]:
+		var a := {k=q[0], p=Vector2.ZERO, dir=0, an="idle", at=0.0, sh=0.0, fz=0}
+		d_px(a, Vector2(floorf(VS.x * q[1]) - 8, gy + 8 + q[2]), 0, Color.WHITE)
 func d_title() -> void:
 	backdrop()
 	var c := floorf(VS.x / 2)
 	txt(c, top_in + 92, "마지막 종지기", GOLD, 1, true, 2)
-	txt(c, top_in + 122, "죽을 때까지, 한 걸음만 더", DIM, 1)
-	var y := floorf(VS.y * .5) + 30; var L := []
+	txt(c, top_in + 122, "오늘도 한 층만 더 버티자", DIM, 1)
+	var y := floorf(VS.y * .5) + 42; var L := []
 	if has_run(): L.append(["이어하기", "cont"])
 	L.append(["새로 시작", "new"]); L.append(["부활 제단  (크레딧 %d)" % meta.cred, "altar"]); L.append(["하는 법", "help"])
 	for a in L: tbtn(Rect2(c - 70, y, 140, 30), a[0], a[1]); y += 34
-	if meta.runs: txt(c, VS.y - 16, "최고 기록 %d턴 · %d걸음" % [meta.best, meta.far], DIM, 1)
+	if meta.runs: txt(c, VS.y - 16, "최고 기록 %d턴 · 지하 %d층" % [meta.best, meta.deep], DIM, 1)
 func d_dead() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VS), Color("100a10"))
 	for i in 40: px(Vector2((i * 97) % int(VS.x), fposmod((i * 61) - clock * (4 + i % 5), VS.y)), 1 + i % 2, Color(.75, .3, .25, .15 + .1 * (i % 3)))
@@ -574,7 +621,7 @@ func d_dead() -> void:
 	txt(c, y, "마지막 종이 울렸다" if last.won else "쓰러졌다", GOLD if last.won else RED, 1, true, 2 if not last.won else 1); y += 34
 	if not last.won: txt(c, y, "원인: " + last.why, DIM, 1)
 	y += 20; box(Rect2(c - 74, y, 148, 82))
-	for a in [["버틴 시간", "%d턴" % last.turn], ["걸어온 길", "%d걸음" % last.far], ["레벨", str(last.lv)], ["쓰러뜨린 적", str(last.kills)]]:
+	for a in [["버틴 시간", "%d턴" % last.turn], ["내려간 깊이", "지하 %d층" % last.deep], ["레벨", str(last.lv)], ["쓰러뜨린 적", str(last.kills)]]:
 		y += 7; txt(c - 64, y, a[0], DIM); txt(c + 64, y, a[1], INK, 2); y += 11
 	y += 22
 	if last.rec: txt(c, y - 6, "새 기록!", GRN, 1)
@@ -602,7 +649,7 @@ func d_help() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VS), Color("0c0a13"))
 	var x := floorf(VS.x / 2) - 84; var y := top_in + 10
 	txt(x + 84, y, "하는 법", GOLD, 1, true); y += 22
-	for a in [["i_foot", "내가 한 번 움직이면 적도 한 번 움직여요. 꾹 누르면 계속 걸어요."], ["i_atk", "적 쪽으로 움직이면 공격해요. 마주친 다음 턴부터 한 대씩 주고받아요."], ["spike1", "가시는 3턴마다 솟아요. 붉은 테두리가 뜨면 밟지 마세요."], ["crack", "금 간 벽은 부술 수 있어요. 비밀 상점이 숨어 있어요."], ["coin", "동전은 이번 판에서만 쓸 수 있어요."], ["i_dark", "100턴마다 밤이 깊어지고 괴물이 강해져요."], ["i_soul", "오래 버틸수록 죽을 때 부활 크레딧을 받아요."]]:
+	for a in [["i_foot", "내가 한 번 움직이면 적도 한 번 움직여요. 가 본 곳을 누르면 알아서 걸어가요."], ["i_atk", "적 쪽으로 움직이면 공격해요. 마주친 다음 턴부터 한 대씩 주고받아요."], ["spike1", "가시는 3턴마다 솟아요. 붉은 테두리가 뜨면 밟지 마세요."], ["shop", "금 간 벽은 부술 수 있어요. 비밀 상점이 숨어 있어요."], ["coin", "동전은 이번 판에서만 쓸 수 있어요."], ["i_dark", "잠든 괴물(z)은 피해 가거나 먼저 때리세요. 문을 지나 도망치면 놓치기도 해요."], ["i_soul", "오래 버틸수록 죽을 때 부활 크레딧을 받아요."]]:
 		var ls := cut(a[1], 146); obj(a[0], Vector2(x, y + 2))
 		for j in ls.size(): txt(x + 22, y + j * 12, ls[j])
 		y += maxi(24, ls.size() * 12 + 8)
