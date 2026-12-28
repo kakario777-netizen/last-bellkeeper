@@ -10255,6 +10255,246 @@
    }
   },
   {
+   "batch": "X_동작3",
+   "name": "c_shaman_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shaman_south.png"
+    },
+    "description": "walking in place with small steps, robe swaying, the bells swing. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a tiny creature in a violet hooded robe with a white round mask, holding a staff with golden bells",
+    "initial_pose": "standing still holding the staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_shaman_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shaman_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. walking in place with small steps, robe swaying, the bells swing. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a tiny creature in a violet hooded robe with a white round mask, holding a staff with golden bells, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding the staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_shaman_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shaman_west.png"
+    },
+    "description": "walking in place with small steps, robe swaying, the bells swing. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a tiny creature in a violet hooded robe with a white round mask, holding a staff with golden bells",
+    "initial_pose": "standing still holding the staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_shaman_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shaman_south.png"
+    },
+    "description": "lifts the staff high and shakes the bells, then points it forward, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a tiny creature in a violet hooded robe with a white round mask, holding a staff with golden bells",
+    "initial_pose": "standing still holding the staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_shaman_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shaman_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. lifts the staff high and shakes the bells, then points it forward, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a tiny creature in a violet hooded robe with a white round mask, holding a staff with golden bells, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding the staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_shaman_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/shaman_west.png"
+    },
+    "description": "lifts the staff high and shakes the bells, then points it forward, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a tiny creature in a violet hooded robe with a white round mask, holding a staff with golden bells",
+    "initial_pose": "standing still holding the staff",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_knight_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/knight_south.png"
+    },
+    "description": "walking in place with heavy clanking steps. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small stubby hollow suit of steel armor with a bucket helmet and a red plume",
+    "initial_pose": "standing still holding a short sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_knight_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/knight_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. walking in place with heavy clanking steps. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small stubby hollow suit of steel armor with a bucket helmet and a red plume, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding a short sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_knight_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/knight_west.png"
+    },
+    "description": "walking in place with heavy clanking steps. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small stubby hollow suit of steel armor with a bucket helmet and a red plume",
+    "initial_pose": "standing still holding a short sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_knight_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/knight_south.png"
+    },
+    "description": "raises the short sword, then slashes it down forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small stubby hollow suit of steel armor with a bucket helmet and a red plume",
+    "initial_pose": "standing still holding a short sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_knight_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/knight_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. raises the short sword, then slashes it down forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small stubby hollow suit of steel armor with a bucket helmet and a red plume, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding a short sword",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "X_동작3",
+   "name": "c_knight_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/knight_west.png"
+    },
+    "description": "raises the short sword, then slashes it down forward, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small stubby hollow suit of steel armor with a bucket helmet and a red plume",
+    "initial_pose": "standing still holding a short sword",
+    "seed": 7
+   }
+  },
+  {
    "batch": "W_다시",
    "name": "p_shaman_4",
    "kind": "char",

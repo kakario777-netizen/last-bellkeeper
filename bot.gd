@@ -68,7 +68,10 @@ static func step(s) -> void:
 	var o: Dictionary = s.objs.get(s.ix(c.x, c.y), {})
 	if (o.get("k", "") == "trap" and o.s == "spike" and s.spike_up(o, s.turn + 1)) or s.danger(s.ix(c.x, c.y)): s.wait(); return
 	s.move(k)
-static func goal(s) -> int: # 보이는 물건 → 안 가 본 곳 → 계단
+static func goal(s) -> int: # 보이는 물건 → 안 가 본 곳 → 계단. 함정을 피해 갈 길이 없으면 밟고 간다
+	var g := _goal(s, true)
+	return g if g >= 0 else _goal(s, false)
+static func _goal(s, safe: bool) -> int:
 	var w: int = s.W; var st: int = s.ix(s.p.x, s.p.y)
 	var from := {st: -1}; var q := [st]; var h := 0; var tgt := -1; var fr := -1; var ex := -1
 	while h < q.size():
@@ -81,8 +84,8 @@ static func goal(s) -> int: # 보이는 물건 → 안 가 본 곳 → 계단
 		for d: int in [w, -w, -1, 1]:
 			var t: int = s.grid[a + d]
 			var oo: Dictionary = s.objs.get(a + d, {})
-			if oo.get("k", "") == "ice": continue
-			if oo.get("k", "") == "trap" and oo.seen and oo.s != "spike" and not oo.get("done", false): continue
+			if safe and oo.get("k", "") == "ice": continue
+			if safe and oo.get("k", "") == "trap" and oo.seen and oo.s != "spike" and not oo.get("done", false): continue
 			if (s.Du.walk(t) or t == 3) and not from.has(a + d): from[a + d] = a; q.append(a + d)
 	var g := tgt if tgt >= 0 else (fr if fr >= 0 else ex)
 	if g < 0: return -1
