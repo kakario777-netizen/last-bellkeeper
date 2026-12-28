@@ -298,6 +298,7 @@ exit="last hall of a dungeon with the exit: wide stone staircase going up into b
 for n,d in BGD.items():
     for st in (170,250):
         for sd in (1,2): add("AB_이야기배경",f"bg2_{n}_{st}_{sd}","img","/create-image-pixflux",dict(description=BG2.replace("front view room","front view scene").replace("small-scale furniture","small-scale things")+d,image_size=dict(width=320,height=144),init_image=dict(file=f"pixellab/guide/{n}.png"),init_image_strength=st,outline="single color black outline",shading="medium shading",detail="medium detail",seed=sd*73),1)
+act("AC_기기","crawl","herolie","west",HB,"lying flat on his stomach on the ground, head to the left","crawls forward to the left very slowly on his stomach: stretches one arm out in front, pulls his body forward, then the other arm, legs dragging behind, head low. Always flat on the ground, never stands up. Seamless loop. He stays at the center.")
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict

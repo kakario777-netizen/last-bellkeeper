@@ -14129,6 +14129,66 @@
     "detail": "medium detail",
     "seed": 146
    }
+  },
+  {
+   "batch": "AC_기기",
+   "name": "c_crawl_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herolie_west.png"
+    },
+    "description": "crawls forward to the left very slowly on his stomach: stretches one arm out in front, pulls his body forward, then the other arm, legs dragging behind, head low. Always flat on the ground, never stands up. Seamless loop. He stays at the center. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "lying flat on his stomach on the ground, head to the left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AC_기기",
+   "name": "c_crawl_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herolie_west.png"
+    },
+    "description": "crawls forward to the left very slowly on his stomach: stretches one arm out in front, pulls his body forward, then the other arm, legs dragging behind, head low. Always flat on the ground, never stands up. Seamless loop. He stays at the center. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "lying flat on his stomach on the ground, head to the left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AC_기기",
+   "name": "c_crawl_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herolie_west.png"
+    },
+    "description": "crawls forward to the left very slowly on his stomach: stretches one arm out in front, pulls his body forward, then the other arm, legs dragging behind, head low. Always flat on the ground, never stands up. Seamless loop. He stays at the center. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "lying flat on his stomach on the ground, head to the left",
+    "seed": 29
+   }
   }
  ]
 }
