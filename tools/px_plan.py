@@ -133,6 +133,18 @@ FO=[("chest","small closed wooden treasure chest with gold bands",24),("chest_op
 ("shop","friendly mysterious little merchant in a violet hooded cloak with glowing yellow eyes and a huge backpack",32),("spike","square iron plate with nine sharp steel spikes sticking up",24)]
 for n,d,z in FO:
     for sd in (1,2,3): add("I_물건",f"f_{n}_{sd}","img","/create-image-pixen",dict(description=OB+d,image_size=dict(width=z,height=z),outline="single color black outline",detail="low detail",view="low top-down",no_background=True,seed=sd*37),1)
+FR=("cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, perfectly symmetrical flat straight-on front view, no perspective, not isometric, no side faces visible, one single object centered, no background, no shadow, no text: ")
+F2=[("chest2","closed wooden treasure chest with rounded lid, gold bands and a gold lock in the middle"),("chest2_open","open wooden treasure chest, lid raised behind, dark empty inside, gold bands"),("crate2","square wooden crate with a diagonal plank"),
+("altar","small stone altar with a red cloth and two lit candles"),("corpse","small leather travel bag dropped on the ground with a rolled blanket"),("well","round stone well with a small wooden roof and a bucket"),("crow","cute round black crow sitting on a short wooden post"),
+("coffin","upright wooden coffin with a small gold cross"),("mush","one big plump purple mushroom with pale dots"),("gamble","tiny wooden table with two white dice and a small skull"),("cage","small iron birdcage-shaped prison cage with a little fairy light inside"),
+("trap","square stone pressure plate with a red rune"),("spikes","row of three short sharp steel spikes standing up"),("door_side","")]
+for n,d in F2:
+    if d:
+        for sd in (1,2,3): add("J_물건2",f"f_{n}_{sd}","img","/create-image-pixen",dict(description=(OB if n in("corpse","crow","mush","trap") else FR)+d,image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",view="low top-down" if n in("corpse","trap") else "side",no_background=True,seed=sd*53),1)
+IC2=[("i_fire","orange fireball"),("i_frost","pale blue snowflake"),("i_smash","iron hammer"),("i_bolt","yellow lightning bolt"),("i_heal","red heart"),("i_time","hourglass with yellow sand"),("i_blink","violet spiral swirl"),
+("i_atk","short iron sword, diagonal"),("i_def","small blue round shield"),("i_poison","green poison droplet"),("i_weak","broken grey sword"),("i_dark","dark crescent moon"),("i_soul","pale blue little ghost flame"),("i_foot","brown leather boot")]
+for n,d in IC2:
+    for sd in (1,2): add("J_물건2",f"f_{n}_{sd}","img","/create-image-pixen",dict(description="tiny game icon, cute pixel art, solid 1px black outline, few flat bright colors, very simple bold shape filling the canvas, no background, no text: "+d,image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*71),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict
