@@ -1,0 +1,19 @@
+{
+ "time": "2026-12-28 04:25 UTC",
+ "tasks": [],
+ "balance_raw": {
+  "credits": {
+   "type": "usd",
+   "usd": -0.0085421723789639
+  },
+  "subscription": {
+   "type": "generations",
+   "status": "active",
+   "plan": "Tier 3: Pixel Architect 2x",
+   "generations": 19175.0,
+   "total": 20000.0
+  }
+ },
+ "before": 19175.0,
+ "result": "확인만 했습니다. 생성 없음."
+}
