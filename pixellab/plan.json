@@ -2631,6 +2631,108 @@
     "use_color_palette_from_reference": true
    },
    "char": "try_v32"
+  },
+  {
+   "batch": "F_작은몬스터",
+   "name": "mf_slime3_24",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 8,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a slime: one single dome-shaped blob of mint-green jelly sitting on the floor, wide flat bottom, smooth outline, like a drop of water. It has only a face: two big dot eyes and a tiny flat mouth. Glossy highlight. No arms, no legs, no feet. Exactly one creature, centered, facing the viewer.",
+    "name": "slime3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "template_id": "cat"
+   }
+  },
+  {
+   "batch": "F_작은몬스터",
+   "name": "mf_slime3_32",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 8,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a slime: one single dome-shaped blob of mint-green jelly sitting on the floor, wide flat bottom, smooth outline, like a drop of water. It has only a face: two big dot eyes and a tiny flat mouth. Glossy highlight. No arms, no legs, no feet. Exactly one creature, centered, facing the viewer.",
+    "name": "slime3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat"
+   }
+  },
+  {
+   "batch": "F_작은몬스터",
+   "name": "mf_rat3_24",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 8,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round grey-brown mouse standing low on all four short legs, body horizontal, big pink ears, thin pink tail, grumpy eyes. Exactly one creature, centered, facing the viewer.",
+    "name": "rat3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "template_id": "cat"
+   }
+  },
+  {
+   "batch": "F_작은몬스터",
+   "name": "mf_rat3_32",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 8,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round grey-brown mouse standing low on all four short legs, body horizontal, big pink ears, thin pink tail, grumpy eyes. Exactly one creature, centered, facing the viewer.",
+    "name": "rat3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat"
+   }
+  },
+  {
+   "batch": "F_작은몬스터",
+   "name": "mf_bat3_24",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 8,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round violet bat hovering in the air, wide leathery wings fully spread to both sides, pointed ears, big yellow eyes, one tiny fang. Exactly one creature, centered, facing the viewer.",
+    "name": "bat3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "template_id": "mannequin"
+   }
+  },
+  {
+   "batch": "F_작은몬스터",
+   "name": "mf_bat3_32",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 8,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round violet bat hovering in the air, wide leathery wings fully spread to both sides, pointed ears, big yellow eyes, one tiny fang. Exactly one creature, centered, facing the viewer.",
+    "name": "bat3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin"
+   }
   }
  ]
 }

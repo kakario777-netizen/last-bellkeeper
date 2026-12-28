@@ -105,6 +105,12 @@ HERO3=("young man, an ordinary novice adventurer who is barely surviving in a du
 for k in (11,22,33,44):
     v3("E_주인공표정",f"hero_n{k}",HERO3,32); T[-1]["body"]["seed"]=k
 add("E_주인공표정","hero_edit","state","/create-character-state",dict(edit_description="Change only the mouth: closed, one tiny flat dark line, serious and nervous, no smile, no open mouth. Keep everything else exactly the same.",state_name="serious",no_background=True,use_color_palette_from_reference=True),25,char="try_v32")
+BEAST=("cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. ")
+for n,d,tp in [("slime3","a slime: one single dome-shaped blob of mint-green jelly sitting on the floor, wide flat bottom, smooth outline, like a drop of water. It has only a face: two big dot eyes and a tiny flat mouth. Glossy highlight. No arms, no legs, no feet.","cat"),
+ ("rat3","a small round grey-brown mouse standing low on all four short legs, body horizontal, big pink ears, thin pink tail, grumpy eyes.","cat"),
+ ("bat3","a small round violet bat hovering in the air, wide leathery wings fully spread to both sides, pointed ears, big yellow eyes, one tiny fang.","mannequin")]:
+    for sz in (24,32):
+        add("F_작은몬스터",f"mf_{n}_{sz}","char","/create-character-pro-flash",dict(description=BEAST+d+" Exactly one creature, centered, facing the viewer.",name=n,view="low top-down",image_size=dict(width=sz,height=sz),template_id=tp),8)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict
