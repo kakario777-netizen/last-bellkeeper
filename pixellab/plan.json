@@ -11897,6 +11897,2238 @@
     "detail": "medium detail",
     "seed": 146
    }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_stab_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_west.png"
+    },
+    "description": "draws the long sword and holds it level at the hip with the blade pointing left, pulls it back, then steps forward and thrusts the blade straight forward to the left like a spear, arm fully stretched, sword perfectly horizontal, and holds the thrust. A straight stab, not a slash. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_stab_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_west.png"
+    },
+    "description": "draws the long sword and holds it level at the hip with the blade pointing left, pulls it back, then steps forward and thrusts the blade straight forward to the left like a spear, arm fully stretched, sword perfectly horizontal, and holds the thrust. A straight stab, not a slash. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_stab_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_west.png"
+    },
+    "description": "draws the long sword and holds it level at the hip with the blade pointing left, pulls it back, then steps forward and thrusts the blade straight forward to the left like a spear, arm fully stretched, sword perfectly horizontal, and holds the thrust. A straight stab, not a slash. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_hurt_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "is hit in the chest: the whole body jolts backward to the right, head thrown back, then he bends forward clutching his chest with both hands, his knees give way and he drops down onto both knees, head hanging low, and stays kneeling. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_hurt_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "is hit in the chest: the whole body jolts backward to the right, head thrown back, then he bends forward clutching his chest with both hands, his knees give way and he drops down onto both knees, head hanging low, and stays kneeling. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_hurt_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "is hit in the chest: the whole body jolts backward to the right, head thrown back, then he bends forward clutching his chest with both hands, his knees give way and he drops down onto both knees, head hanging low, and stays kneeling. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing, side view facing left",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_down_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "loses all strength: knees buckle, he sinks to his knees, then slowly topples forward and falls flat on his stomach on the ground, and lies there completely flat and still with his head to the left and his legs to the right. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing weakly, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_down_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "loses all strength: knees buckle, he sinks to his knees, then slowly topples forward and falls flat on his stomach on the ground, and lies there completely flat and still with his head to the left and his legs to the right. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing weakly, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_down_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "loses all strength: knees buckle, he sinks to his knees, then slowly topples forward and falls flat on his stomach on the ground, and lies there completely flat and still with his head to the left and his legs to the right. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing weakly, side view facing left",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_limp_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "limping forward in place very weakly, hunched over with one hand pressed on his chest wound, head hanging down, dragging one leg behind, body dipping low on every step. Seamless loop. He stays at the center. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing, side view facing left, hunched",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_limp_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "limping forward in place very weakly, hunched over with one hand pressed on his chest wound, head hanging down, dragging one leg behind, body dipping low on every step. Seamless loop. He stays at the center. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing, side view facing left, hunched",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_limp_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "limping forward in place very weakly, hunched over with one hand pressed on his chest wound, head hanging down, dragging one leg behind, body dipping low on every step. Seamless loop. He stays at the center. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing, side view facing left, hunched",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kneel_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "slowly sinks down onto one knee, reaches one trembling hand forward and up to take something, then pulls the closed hand to his chest and stays kneeling with his head bowed. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing weakly, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kneel_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "slowly sinks down onto one knee, reaches one trembling hand forward and up to take something, then pulls the closed hand to his chest and stays kneeling with his head bowed. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing weakly, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kneel_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "slowly sinks down onto one knee, reaches one trembling hand forward and up to take something, then pulls the closed hand to his chest and stays kneeling with his head bowed. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing weakly, side view facing left",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_drop_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_south.png"
+    },
+    "description": "is falling through the air: both arms fly up above his head and wave, legs kick and dangle, hair and scarf blow straight upward, mouth open in shock. He keeps falling, flailing arms and legs, never touches any ground. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing, facing the viewer",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_drop_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_south.png"
+    },
+    "description": "is falling through the air: both arms fly up above his head and wave, legs kick and dangle, hair and scarf blow straight upward, mouth open in shock. He keeps falling, flailing arms and legs, never touches any ground. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing, facing the viewer",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_drop_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_south.png"
+    },
+    "description": "is falling through the air: both arms fly up above his head and wave, legs kick and dangle, hair and scarf blow straight upward, mouth open in shock. He keeps falling, flailing arms and legs, never touches any ground. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing, facing the viewer",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_thief_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, the dagger falls from his hand, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_thief_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, the dagger falls from his hand, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_archer_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, the bow hangs down from her hand, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_archer_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, the bow hangs down from her hand, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_guard_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, he leans on the edge of his round shield, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_guard_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, he leans on the edge of his round shield, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_mage_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, he leans on his staff, then lets it sink, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_mage_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, he leans on his staff, then lets it sink, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_leader_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, he stabs the sword into the ground and leans on it, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "AA_이야기동작",
+   "name": "c_kn_leader_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_west.png"
+    },
+    "description": "is defeated and exhausted: staggers, he stabs the sword into the ground and leans on it, the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword",
+    "initial_pose": "standing still, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_town_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. medieval village street at sunset: row of half-timbered houses with warm lit windows and tiled roofs, one round tree, hanging lantern, cobblestone street",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/town.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_town_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. medieval village street at sunset: row of half-timbered houses with warm lit windows and tiled roofs, one round tree, hanging lantern, cobblestone street",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/town.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_town_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. medieval village street at sunset: row of half-timbered houses with warm lit windows and tiled roofs, one round tree, hanging lantern, cobblestone street",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/town.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_town_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. medieval village street at sunset: row of half-timbered houses with warm lit windows and tiled roofs, one round tree, hanging lantern, cobblestone street",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/town.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_market_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. village market street in the afternoon: three wooden stalls with striped cloth awnings in red, blue and yellow, piles of fruit and small potion bottles on the counters, old brick wall behind, cobblestone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/market.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_market_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. village market street in the afternoon: three wooden stalls with striped cloth awnings in red, blue and yellow, piles of fruit and small potion bottles on the counters, old brick wall behind, cobblestone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/market.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_market_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. village market street in the afternoon: three wooden stalls with striped cloth awnings in red, blue and yellow, piles of fruit and small potion bottles on the counters, old brick wall behind, cobblestone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/market.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_market_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. village market street in the afternoon: three wooden stalls with striped cloth awnings in red, blue and yellow, piles of fruit and small potion bottles on the counters, old brick wall behind, cobblestone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/market.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_smith_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of a blacksmith workshop: big stone forge with a glowing fire, swords hanging on a wooden rack, workbench, iron anvil on a stump, barrel and crates, dark brick wall, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/smith.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_smith_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of a blacksmith workshop: big stone forge with a glowing fire, swords hanging on a wooden rack, workbench, iron anvil on a stump, barrel and crates, dark brick wall, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/smith.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_smith_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of a blacksmith workshop: big stone forge with a glowing fire, swords hanging on a wooden rack, workbench, iron anvil on a stump, barrel and crates, dark brick wall, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/smith.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_smith_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of a blacksmith workshop: big stone forge with a glowing fire, swords hanging on a wooden rack, workbench, iron anvil on a stump, barrel and crates, dark brick wall, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/smith.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_train_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. fenced training yard at red sunset: wooden palisade fence, straw training dummies on wooden posts, wooden practice swords leaning on the fence, packed earth ground, purple hills",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/train.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_train_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. fenced training yard at red sunset: wooden palisade fence, straw training dummies on wooden posts, wooden practice swords leaning on the fence, packed earth ground, purple hills",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/train.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_train_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. fenced training yard at red sunset: wooden palisade fence, straw training dummies on wooden posts, wooden practice swords leaning on the fence, packed earth ground, purple hills",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/train.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_train_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. fenced training yard at red sunset: wooden palisade fence, straw training dummies on wooden posts, wooden practice swords leaning on the fence, packed earth ground, purple hills",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/train.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shallow_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. first floor of an old dungeon: mossy violet-grey brick wall, stone stairs going up in an arched doorway on the left, two wall torches with warm light, hanging vines, small rocks, stone slab floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shallow.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shallow_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. first floor of an old dungeon: mossy violet-grey brick wall, stone stairs going up in an arched doorway on the left, two wall torches with warm light, hanging vines, small rocks, stone slab floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shallow.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shallow_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. first floor of an old dungeon: mossy violet-grey brick wall, stone stairs going up in an arched doorway on the left, two wall torches with warm light, hanging vines, small rocks, stone slab floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shallow.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shallow_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. first floor of an old dungeon: mossy violet-grey brick wall, stone stairs going up in an arched doorway on the left, two wall torches with warm light, hanging vines, small rocks, stone slab floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shallow.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_rain_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. dark narrow village street at night in the rain: half-timbered houses with a few dim lit windows, one street lamp, wet cobblestones with puddles reflecting the light",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/rain.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_rain_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. dark narrow village street at night in the rain: half-timbered houses with a few dim lit windows, one street lamp, wet cobblestones with puddles reflecting the light",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/rain.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_rain_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. dark narrow village street at night in the rain: half-timbered houses with a few dim lit windows, one street lamp, wet cobblestones with puddles reflecting the light",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/rain.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_rain_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. dark narrow village street at night in the rain: half-timbered houses with a few dim lit windows, one street lamp, wet cobblestones with puddles reflecting the light",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/rain.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shrine_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. small Japanese style shrine on a forest hill at dusk: red torii gate, tiny wooden shrine with a grey roof behind it, two stone lanterns glowing, stone path in the middle, dark green pine trees, grass",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shrine.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shrine_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. small Japanese style shrine on a forest hill at dusk: red torii gate, tiny wooden shrine with a grey roof behind it, two stone lanterns glowing, stone path in the middle, dark green pine trees, grass",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shrine.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shrine_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. small Japanese style shrine on a forest hill at dusk: red torii gate, tiny wooden shrine with a grey roof behind it, two stone lanterns glowing, stone path in the middle, dark green pine trees, grass",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shrine.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shrine_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. small Japanese style shrine on a forest hill at dusk: red torii gate, tiny wooden shrine with a grey roof behind it, two stone lanterns glowing, stone path in the middle, dark green pine trees, grass",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shrine.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_tavern_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of a cozy medieval tavern at night: stone fireplace with a fire in the middle, shelf of colorful bottles above a wooden bar, stacked barrels, hanging lanterns, long tables with beer mugs, plank floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/tavern.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_tavern_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of a cozy medieval tavern at night: stone fireplace with a fire in the middle, shelf of colorful bottles above a wooden bar, stacked barrels, hanging lanterns, long tables with beer mugs, plank floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/tavern.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_tavern_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of a cozy medieval tavern at night: stone fireplace with a fire in the middle, shelf of colorful bottles above a wooden bar, stacked barrels, hanging lanterns, long tables with beer mugs, plank floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/tavern.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_tavern_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. inside of a cozy medieval tavern at night: stone fireplace with a fire in the middle, shelf of colorful bottles above a wooden bar, stacked barrels, hanging lanterns, long tables with beer mugs, plank floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/tavern.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_forest_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. path through a deep green forest in the morning: tall thick tree trunks, dense leaves above, pale green light haze between the trees, bushes, dirt path across the bottom",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/forest.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_forest_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. path through a deep green forest in the morning: tall thick tree trunks, dense leaves above, pale green light haze between the trees, bushes, dirt path across the bottom",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/forest.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_forest_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. path through a deep green forest in the morning: tall thick tree trunks, dense leaves above, pale green light haze between the trees, bushes, dirt path across the bottom",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/forest.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_forest_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. path through a deep green forest in the morning: tall thick tree trunks, dense leaves above, pale green light haze between the trees, bushes, dirt path across the bottom",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/forest.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_campnight_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. night camp in a forest clearing: starry dark blue sky with a full moon, dark pine tree line, two canvas tents left and right, log seats and a small crate, dark grass, empty space in the middle",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/campnight.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_campnight_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. night camp in a forest clearing: starry dark blue sky with a full moon, dark pine tree line, two canvas tents left and right, log seats and a small crate, dark grass, empty space in the middle",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/campnight.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_campnight_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. night camp in a forest clearing: starry dark blue sky with a full moon, dark pine tree line, two canvas tents left and right, log seats and a small crate, dark grass, empty space in the middle",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/campnight.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_campnight_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. night camp in a forest clearing: starry dark blue sky with a full moon, dark pine tree line, two canvas tents left and right, log seats and a small crate, dark grass, empty space in the middle",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/campnight.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_gate_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. entrance of a nameless deep dungeon in a rocky mountain at dusk: huge old carved stone arch with a pitch black opening, two wall torches, grey cliffs, dead trees, stone paving",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/gate.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_gate_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. entrance of a nameless deep dungeon in a rocky mountain at dusk: huge old carved stone arch with a pitch black opening, two wall torches, grey cliffs, dead trees, stone paving",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/gate.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_gate_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. entrance of a nameless deep dungeon in a rocky mountain at dusk: huge old carved stone arch with a pitch black opening, two wall torches, grey cliffs, dead trees, stone paving",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/gate.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_gate_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. entrance of a nameless deep dungeon in a rocky mountain at dusk: huge old carved stone arch with a pitch black opening, two wall torches, grey cliffs, dead trees, stone paving",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/gate.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_cliff_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. edge of a bottomless chasm deep inside a dark cave: rough dark blue rock wall on the left, broken stone ledge ending abruptly in the middle, pitch black emptiness on the right, small loose stones",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/cliff.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_cliff_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. edge of a bottomless chasm deep inside a dark cave: rough dark blue rock wall on the left, broken stone ledge ending abruptly in the middle, pitch black emptiness on the right, small loose stones",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/cliff.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_cliff_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. edge of a bottomless chasm deep inside a dark cave: rough dark blue rock wall on the left, broken stone ledge ending abruptly in the middle, pitch black emptiness on the right, small loose stones",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/cliff.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_cliff_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. edge of a bottomless chasm deep inside a dark cave: rough dark blue rock wall on the left, broken stone ledge ending abruptly in the middle, pitch black emptiness on the right, small loose stones",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/cliff.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_tomb_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. hidden ancient underground shrine chamber: huge black arched niche in the middle with a low stone altar step, thick stone pillars, two candles with violet flames, broken stones, cracked stone floor, faint violet light",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/tomb.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_tomb_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. hidden ancient underground shrine chamber: huge black arched niche in the middle with a low stone altar step, thick stone pillars, two candles with violet flames, broken stones, cracked stone floor, faint violet light",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/tomb.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_tomb_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. hidden ancient underground shrine chamber: huge black arched niche in the middle with a low stone altar step, thick stone pillars, two candles with violet flames, broken stones, cracked stone floor, faint violet light",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/tomb.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_tomb_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. hidden ancient underground shrine chamber: huge black arched niche in the middle with a low stone altar step, thick stone pillars, two candles with violet flames, broken stones, cracked stone floor, faint violet light",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/tomb.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_dawn_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. wide grassy hill outside at sunrise: big pale sun behind violet mountains, pink and orange sky, pine trees on both sides, green meadow with tiny white flowers, peaceful",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/dawn.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_dawn_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. wide grassy hill outside at sunrise: big pale sun behind violet mountains, pink and orange sky, pine trees on both sides, green meadow with tiny white flowers, peaceful",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/dawn.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_dawn_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. wide grassy hill outside at sunrise: big pale sun behind violet mountains, pink and orange sky, pine trees on both sides, green meadow with tiny white flowers, peaceful",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/dawn.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_dawn_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. wide grassy hill outside at sunrise: big pale sun behind violet mountains, pink and orange sky, pine trees on both sides, green meadow with tiny white flowers, peaceful",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/dawn.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_store_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. abandoned dungeon storage room: wooden shelves with dusty jars and boxes, stacked wooden crates and a barrel, small open treasure chest with a few scattered gold coins, one wall torch, dark brick wall, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/store.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_store_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. abandoned dungeon storage room: wooden shelves with dusty jars and boxes, stacked wooden crates and a barrel, small open treasure chest with a few scattered gold coins, one wall torch, dark brick wall, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/store.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_store_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. abandoned dungeon storage room: wooden shelves with dusty jars and boxes, stacked wooden crates and a barrel, small open treasure chest with a few scattered gold coins, one wall torch, dark brick wall, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/store.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_store_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. abandoned dungeon storage room: wooden shelves with dusty jars and boxes, stacked wooden crates and a barrel, small open treasure chest with a few scattered gold coins, one wall torch, dark brick wall, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/store.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_bridge_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. broken ancient stone bridge over a black underground abyss: low stone parapet with square posts, one gap where the bridge has collapsed on the right side, blue hanging lamps on chains, far dark rock spires, very dark",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/bridge.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_bridge_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. broken ancient stone bridge over a black underground abyss: low stone parapet with square posts, one gap where the bridge has collapsed on the right side, blue hanging lamps on chains, far dark rock spires, very dark",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/bridge.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_bridge_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. broken ancient stone bridge over a black underground abyss: low stone parapet with square posts, one gap where the bridge has collapsed on the right side, blue hanging lamps on chains, far dark rock spires, very dark",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/bridge.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_bridge_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. broken ancient stone bridge over a black underground abyss: low stone parapet with square posts, one gap where the bridge has collapsed on the right side, blue hanging lamps on chains, far dark rock spires, very dark",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/bridge.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shields_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. old guard room in a dungeon: many rusty round and kite shields hanging in a row on a dark brick wall, heavy arched wooden door with iron bands on the right, two torches, fallen shields on the stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shields.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shields_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. old guard room in a dungeon: many rusty round and kite shields hanging in a row on a dark brick wall, heavy arched wooden door with iron bands on the right, two torches, fallen shields on the stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shields.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shields_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. old guard room in a dungeon: many rusty round and kite shields hanging in a row on a dark brick wall, heavy arched wooden door with iron bands on the right, two torches, fallen shields on the stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shields.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_shields_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. old guard room in a dungeon: many rusty round and kite shields hanging in a row on a dark brick wall, heavy arched wooden door with iron bands on the right, two torches, fallen shields on the stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/shields.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_ritual_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. forbidden underground library: tall bookshelves full of old books, dark arched niche in the middle, big glowing violet magic circle drawn flat on the stone floor, small candles with violet flames around it",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/ritual.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_ritual_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. forbidden underground library: tall bookshelves full of old books, dark arched niche in the middle, big glowing violet magic circle drawn flat on the stone floor, small candles with violet flames around it",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/ritual.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_ritual_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. forbidden underground library: tall bookshelves full of old books, dark arched niche in the middle, big glowing violet magic circle drawn flat on the stone floor, small candles with violet flames around it",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/ritual.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_ritual_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. forbidden underground library: tall bookshelves full of old books, dark arched niche in the middle, big glowing violet magic circle drawn flat on the stone floor, small candles with violet flames around it",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/ritual.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_exit_170_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. last hall of a dungeon with the exit: wide stone staircase going up into bright warm dawn light in the middle right, thick stone pillars, dark violet brick walls on both sides, light falling on the stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/exit.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_exit_170_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. last hall of a dungeon with the exit: wide stone staircase going up into bright warm dawn light in the middle right, thick stone pillars, dark violet brick walls on both sides, light falling on the stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/exit.png"
+    },
+    "init_image_strength": 170,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_exit_250_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. last hall of a dungeon with the exit: wide stone staircase going up into bright warm dawn light in the middle right, thick stone pillars, dark violet brick walls on both sides, light falling on the stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/exit.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 73
+   }
+  },
+  {
+   "batch": "AB_이야기배경",
+   "name": "bg2_exit_250_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "pixel art game background, Japanese fantasy manga RPG, front view scene seen slightly from above, wide empty clear floor across the whole bottom third, small-scale things sized for tiny chibi characters, clean crisp pixels, 1px dark outlines, muted moody colors, soft light pools, dark corners, no people, no characters, no text, no letters. last hall of a dungeon with the exit: wide stone staircase going up into bright warm dawn light in the middle right, thick stone pillars, dark violet brick walls on both sides, light falling on the stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "init_image": {
+     "file": "pixellab/guide/exit.png"
+    },
+    "init_image_strength": 250,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 146
+   }
   }
  ]
 }

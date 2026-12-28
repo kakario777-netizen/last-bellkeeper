@@ -261,6 +261,43 @@ for n,d in dict(guild="inside of an adventurer guild hall at dawn: long low wood
  deep="deep underground dungeon hall, dark violet-grey brick wall, thick cracked stone pillars, one tall black arched passage in the middle, broken stones along the wall, worn stone slab floor with cracks, cold faint violet mist, very dark and ominous").items():
     for st in (90,160,250,420):
         for sd in (1,2): add("Z_배경다시",f"bg2_{n}_{st}_{sd}","img","/create-image-pixflux",dict(description=BG2+d,image_size=dict(width=320,height=144),init_image=dict(file=f"pixellab/guide/{n}.png"),init_image_strength=st,outline="single color black outline",shading="medium shading",detail="medium detail",seed=sd*73),1)
+# --- 이야기 연출 동작(12-29): 찌르기·찔림·기기·절뚝걸음·추락·쓰러짐, 그리고 나머지 배경
+HB=CL["hero"][0]+", wounded, a red stain on his chest"
+def act(b,n,src,d,subj,pose,text,seeds=(5,17,29),stay=" Same size, same colors, crisp pixel art, no effects, no shadow.",last=None):
+    for sd in seeds:
+        add(b,f"c_{n}_{sd}","clip","/animate-pixminimax",dict(first_frame=dict(file=f"pixellab/start/{src}_{d}.png"),description=text+stay,frame_count=8,no_background=True,direction=d,view="low top-down",subject_description=subj,initial_pose=pose,seed=sd),1)
+        if last: T[-1]["body"]["last_frame"]=dict(file=f"pixellab/start/{last}.png")
+B1="AA_이야기동작"
+act(B1,"stab","leader","west",CL["leader"][0],"standing still, side view facing left","draws the long sword and holds it level at the hip with the blade pointing left, pulls it back, then steps forward and thrusts the blade straight forward to the left like a spear, arm fully stretched, sword perfectly horizontal, and holds the thrust. A straight stab, not a slash.")
+act(B1,"hurt","herob","west",HB,"standing, side view facing left","is hit in the chest: the whole body jolts backward to the right, head thrown back, then he bends forward clutching his chest with both hands, his knees give way and he drops down onto both knees, head hanging low, and stays kneeling.")
+act(B1,"down","herob","west",HB,"standing weakly, side view facing left","loses all strength: knees buckle, he sinks to his knees, then slowly topples forward and falls flat on his stomach on the ground, and lies there completely flat and still with his head to the left and his legs to the right.")
+act(B1,"limp","herob","west",HB,"standing, side view facing left, hunched","limping forward in place very weakly, hunched over with one hand pressed on his chest wound, head hanging down, dragging one leg behind, body dipping low on every step. Seamless loop."+" He stays at the center.")
+act(B1,"kneel","herob","west",HB,"standing weakly, side view facing left","slowly sinks down onto one knee, reaches one trembling hand forward and up to take something, then pulls the closed hand to his chest and stays kneeling with his head bowed.")
+act(B1,"drop","herob","south",HB,"standing, facing the viewer","is falling through the air: both arms fly up above his head and wave, legs kick and dangle, hair and scarf blow straight upward, mouth open in shock. He keeps falling, flailing arms and legs, never touches any ground.")
+FOEK=dict(thief="the dagger falls from his hand",archer="the bow hangs down from her hand",guard="he leans on the edge of his round shield",mage="he leans on his staff, then lets it sink",leader="he stabs the sword into the ground and leans on it")
+for n,x in FOEK.items(): act(B1,f"kn_{n}",n,"west",CL[n][0],"standing still, side view facing left","is defeated and exhausted: staggers, "+x+", the knees give way and the character drops down onto both knees, head hanging low, shoulders slumped, and stays kneeling, breathing heavily.",(5,17))
+BGD=dict(town="medieval village street at sunset: row of half-timbered houses with warm lit windows and tiled roofs, one round tree, hanging lantern, cobblestone street",
+market="village market street in the afternoon: three wooden stalls with striped cloth awnings in red, blue and yellow, piles of fruit and small potion bottles on the counters, old brick wall behind, cobblestone floor",
+smith="inside of a blacksmith workshop: big stone forge with a glowing fire, swords hanging on a wooden rack, workbench, iron anvil on a stump, barrel and crates, dark brick wall, stone floor",
+train="fenced training yard at red sunset: wooden palisade fence, straw training dummies on wooden posts, wooden practice swords leaning on the fence, packed earth ground, purple hills",
+shallow="first floor of an old dungeon: mossy violet-grey brick wall, stone stairs going up in an arched doorway on the left, two wall torches with warm light, hanging vines, small rocks, stone slab floor",
+rain="dark narrow village street at night in the rain: half-timbered houses with a few dim lit windows, one street lamp, wet cobblestones with puddles reflecting the light",
+shrine="small Japanese style shrine on a forest hill at dusk: red torii gate, tiny wooden shrine with a grey roof behind it, two stone lanterns glowing, stone path in the middle, dark green pine trees, grass",
+tavern="inside of a cozy medieval tavern at night: stone fireplace with a fire in the middle, shelf of colorful bottles above a wooden bar, stacked barrels, hanging lanterns, long tables with beer mugs, plank floor",
+forest="path through a deep green forest in the morning: tall thick tree trunks, dense leaves above, pale green light haze between the trees, bushes, dirt path across the bottom",
+campnight="night camp in a forest clearing: starry dark blue sky with a full moon, dark pine tree line, two canvas tents left and right, log seats and a small crate, dark grass, empty space in the middle",
+gate="entrance of a nameless deep dungeon in a rocky mountain at dusk: huge old carved stone arch with a pitch black opening, two wall torches, grey cliffs, dead trees, stone paving",
+cliff="edge of a bottomless chasm deep inside a dark cave: rough dark blue rock wall on the left, broken stone ledge ending abruptly in the middle, pitch black emptiness on the right, small loose stones",
+tomb="hidden ancient underground shrine chamber: huge black arched niche in the middle with a low stone altar step, thick stone pillars, two candles with violet flames, broken stones, cracked stone floor, faint violet light",
+dawn="wide grassy hill outside at sunrise: big pale sun behind violet mountains, pink and orange sky, pine trees on both sides, green meadow with tiny white flowers, peaceful",
+store="abandoned dungeon storage room: wooden shelves with dusty jars and boxes, stacked wooden crates and a barrel, small open treasure chest with a few scattered gold coins, one wall torch, dark brick wall, stone floor",
+bridge="broken ancient stone bridge over a black underground abyss: low stone parapet with square posts, one gap where the bridge has collapsed on the right side, blue hanging lamps on chains, far dark rock spires, very dark",
+shields="old guard room in a dungeon: many rusty round and kite shields hanging in a row on a dark brick wall, heavy arched wooden door with iron bands on the right, two torches, fallen shields on the stone floor",
+ritual="forbidden underground library: tall bookshelves full of old books, dark arched niche in the middle, big glowing violet magic circle drawn flat on the stone floor, small candles with violet flames around it",
+exit="last hall of a dungeon with the exit: wide stone staircase going up into bright warm dawn light in the middle right, thick stone pillars, dark violet brick walls on both sides, light falling on the stone floor")
+for n,d in BGD.items():
+    for st in (170,250):
+        for sd in (1,2): add("AB_이야기배경",f"bg2_{n}_{st}_{sd}","img","/create-image-pixflux",dict(description=BG2.replace("front view room","front view scene").replace("small-scale furniture","small-scale things")+d,image_size=dict(width=320,height=144),init_image=dict(file=f"pixellab/guide/{n}.png"),init_image_strength=st,outline="single color black outline",shading="medium shading",detail="medium detail",seed=sd*73),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict
