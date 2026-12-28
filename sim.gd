@@ -195,8 +195,8 @@ func prog() -> int: return (depth - 1) * 95
 func _mon(k: String, at: Vector2i, awake := false) -> Dictionary:
 	var i := prog()
 	var b: Dictionary = D.MON[k]
-	var f := 1.0 + i * .0050 + night() * .10
-	var m := {id=nid, k=k, x=at.x, y=at.y, hp=int(b.hp * f), foe=false, n=0, guard=false, atk=b.atk * (1.0 + i * .0036 + night() * .075), def=b.def + int(i / 260.0), xp=int(b.xp * (1 + i * .003)), aw=awake, met=false, fz=0, fl=false, boss=false, st="hunt" if awake else ("sleep" if rng.randf() < .6 else "roam"), to=-1, lost=0}
+	var f := 1.0 + i * (.0050 if mode == "free" else .0045) + night() * .10
+	var m := {id=nid, k=k, x=at.x, y=at.y, hp=int(b.hp * f), foe=false, n=0, guard=false, atk=b.atk * (1.0 + i * (.0036 if mode == "free" else .0031) + night() * .075), def=b.def + int(i / 260.0), xp=int(b.xp * (1 + i * .003)), aw=awake, met=false, fz=0, fl=false, boss=false, st="hunt" if awake else ("sleep" if rng.randf() < .6 else "roam"), to=-1, lost=0}
 	m.mhp = m.hp
 	nid += 1; mons.append(m); return m
 func mname(m: Dictionary) -> String: return ("우두머리 " if m.boss else "") + D.MON[m.k].n
