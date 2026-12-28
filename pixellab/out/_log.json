@@ -1,6 +1,27 @@
 {
- "time": "2026-12-28 04:25 UTC",
- "tasks": [],
+ "time": "2026-12-28 05:12 UTC",
+ "tasks": [
+  [
+   "try_f24",
+   "완료",
+   8
+  ],
+  [
+   "try_f32",
+   "완료",
+   8
+  ],
+  [
+   "try_v32",
+   "완료",
+   8
+  ],
+  [
+   "try_s24",
+   "완료",
+   4
+  ]
+ ],
  "balance_raw": {
   "credits": {
    "type": "usd",
@@ -10,10 +31,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 19175.0,
+   "generations": 19160.0,
    "total": 20000.0
   }
  },
  "before": 19175.0,
- "result": "확인만 했습니다. 생성 없음."
+ "after": 19160.0,
+ "used": 15.0,
+ "result": "끝. 남은 횟수 19160.0, 사용 15.0"
 }
