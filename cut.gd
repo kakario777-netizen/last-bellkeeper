@@ -109,11 +109,16 @@ func _chr(cv: CanvasItem, n: String, q: Dictionary, p: Vector2, spin := 0.0) -> 
 	var k := spr(n); var c: Dictionary = m.PX.CHARS[k]; var d: int = q.d; var f: int = [0, 1, 2, 1][int(m.clock * 3 + q.x * .1) % 4]
 	if q.f == "D": return
 	if q.f == "C": # 카운터 안쪽: 윗몸만 보인다
-		var cs := Rect2(f * c.w, mini(d, 2) * c.h, c.w, 23); if d == 3: cs.size.x = -cs.size.x
+		var cs := Rect2(f * c.w, mini(d, 2) * c.h + c.top - 2, c.w, 23); if d == 3: cs.size.x = -cs.size.x
 		cv.draw_texture_rect_region(m.tx["c_" + k], Rect2(p + Vector2(-c.cx, -23), Vector2(c.w, 23)), cs); return
-	if q.mv: d = 3 if q.tx > q.x + 1 else (2 if q.tx < q.x - 1 else (1 if q.ty < q.y else 0)); f = 0; p.y -= absf(roundf(sin(m.clock * 13) * 2))
+	if q.mv: d = 3 if q.tx > q.x + 1 else (2 if q.tx < q.x - 1 else (1 if q.ty < q.y else 0)); f = 0
+	var wk: bool = q.mv and c.a.has("walk")
+	if q.mv and not wk: p.y -= absf(roundf(sin(m.clock * 13) * 2))
 	if q.f == "J" and not q.mv: var j := fmod(q.at, 1.1) if bg == "train" else minf(q.at, 1.1); p.x += (roundf(sin(minf(1, j / .3) * PI) * 9)) * (1 if d == 3 else -1)
-	p = p.round(); var src := Rect2((c.a.idle[0] + f) * c.w, mini(d, 2) * c.h, c.w, c.h); var off := Vector2(-c.cx, -c.foot)
+	var col: int = c.a.idle[0] + f
+	if wk: col = c.a.walk[0] + int(m.clock / .13) % 4
+	elif q.f == "J" and c.a.has("atk"): var jt := fmod(q.at, 1.1) if bg == "train" else minf(q.at, 1.1); if jt < .44: col = c.a.atk[0] + int(jt / .11)
+	p = p.round(); var src := Rect2(col * c.w, mini(d, 2) * c.h, c.w, c.h); var off := Vector2(-c.cx, -c.foot)
 	if d == 3: src.size.x = -src.size.x; off.x = c.cx - c.w
 	var tr: Transform2D = Transform2D(0, Vector2(2, 2), 0, Vector2.ZERO)
 	if q.f == "L" or spin != 0.0:

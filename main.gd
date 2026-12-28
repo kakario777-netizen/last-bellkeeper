@@ -526,7 +526,7 @@ func d_obj(o: Dictionary, p: Vector2) -> void:
 func d_act(a: Dictionary, off: Vector2) -> void:
 	var p: Vector2 = off + a.p * T16
 	var el: float = clock - a.at
-	if a.an == "move": p.y -= roundf(sin(minf(1, el / .15) * PI) * 2)
+	if a.an == "move" and not PX.CHARS[hero_look() if a.k == "hero" else "m_" + str(a.k)].a.has("walk"): p.y -= roundf(sin(minf(1, el / .15) * PI) * 2)
 	if a.an == "atk":
 		var k := sin(clampf(el / .3, 0, 1) * PI); p += Vector2(s.DIRS[a.dir]) * roundf(k * 7)
 	var mod := Color.WHITE

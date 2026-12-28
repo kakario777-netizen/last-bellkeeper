@@ -40,6 +40,76 @@ for k,n in dict(town=2,guild=1,tavern=2,inn=1,market=1,smith=2,train=1,shrine=2,
         for x in(230,241,249): d.line((x,61,x+4,61),fill=(112,72,66)); d.line((x-3,71,x+2,71),fill=(112,72,66))
     im.save(f'art/bg/{k}.png'); print(k,im.size)
 Image.open(O+'dawn_1/img.png').convert('RGB').save('art/bg/dawn.png')
+# 동작: 48x48 칸, 가로 = 숨쉬기 3 + 걷기 4 + 공격 4 (+ 주인공 마법 4), 세로 = 앞 뒤 옆. 8장 중 고른 번호
+E4=[1,3,5,7]
+PICK=dict(
+ hero=dict(walk=(E4,E4,E4),atk=([2,3,4,6],('3',[7,5,6,8]),[3,4,5,7]),cast=([1,3,4,6],[1,3,4,7],[1,3,4,6])),
+ slime=dict(walk=([1,2,4,5],[1,2,3,5],[1,2,3,5]),atk=(('walk',[5,2,3,5]),('walk',[5,2,3,5]),('walk',[5,2,3,4]))),
+ rat=dict(walk=(E4,E4,E4),atk=([3,4,5,7],[1,5,6,7],[3,5,6,7])),
+ bat=dict(walk=([2,3,4,5],)*3,atk=([2,3,4,6],[2,3,('walk',4),('walk',5)],[2,3,4,5])),
+ skel=dict(walk=(E4,E4,E4),atk=([2,3,4,6],)*3), shroom=dict(walk=(E4,E4,E4),atk=([2,3,4,6],[('walk',2),('walk',3),4,6],[2,3,4,6])),
+ thief=dict(walk=(E4,E4,E4),atk=([2,3,4,5],('11',[1,3,4,5]),[1,4,5,6])), archer=dict(walk=(E4,E4,E4),atk=([1,3,5,7],('3',[1,2,3,5]),[1,3,4,5])),
+ guard=dict(walk=(E4,E4,E4),atk=([1,3,4,5],('3',[1,2,3,7]),[2,4,5,6])), mage=dict(walk=(E4,E4,[1,2,8,2]),atk=([2,3,4,6],('11',[1,3,5,7]),[2,3,4,5])),
+ leader=dict(walk=(E4,E4,[1,2,3,8]),atk=([2,3,4,5],('3',[1,2,3,7]),[2,3,4,5])))
+def clean(im,n,d):
+    im=im.copy(); px=im.load(); on=set()
+    for y in range(48):
+        for x in range(48):
+            r,g,b,a=px[x,y]; px[x,y]=(r,g,b,255) if a>=128 else (0,0,0,0)
+            if a>=128: on.add((x,y))
+    left=set(on)
+    while left: # 떨어진 부스러기 지우기
+        st=[left.pop()]; c=[st[0]]
+        while st:
+            x,y=st.pop()
+            for q in((x+i,y+j) for i in(-1,0,1) for j in(-1,0,1)):
+                if q in left: left.remove(q); st.append(q); c.append(q)
+        if len(c)<=4:
+            for x,y in c: px[x,y]=(0,0,0,0)
+    if n=='slime' and d=='north': # 뒷모습에 생긴 눈을 몸 색으로 덮는다
+        dk={(x,y) for x in range(48) for y in range(48) if px[x,y][3] and sum(px[x,y][:3])<330}
+        while dk:
+            st=[dk.pop()]; c=[st[0]]
+            while st:
+                x,y=st.pop()
+                for q in((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+                    if q in dk: dk.remove(q); st.append(q); c.append(q)
+            if len(c)<14:
+                for x,y in c: px[x,y]=(122,209,158,255)
+    if n=='rat' and d=='north': # 귀 뒤는 털 색
+        b=im.getbbox(); mid=b[1]+(b[3]-b[1])*.5
+        for y in range(b[1],int(mid)):
+            for x in range(48):
+                r,g,bb,a=px[x,y]
+                if a and r>g*1.35 and r>150: px[x,y]=(145,124,113,255) if r>220 else (118,99,92,255)
+    if n=='bat' and d=='north':
+        for y in range(48):
+            for x in range(48):
+                r,g,bb,a=px[x,y]
+                if a and r>200 and g<150: px[x,y]=(112,72,176,255)
+    return im
+def frames(n,a,d,sel):
+    var=''
+    if isinstance(sel,tuple): 
+        if sel[0]=='walk': a='walk'
+        else: var='_'+sel[0]
+        sel=sel[1]
+    o=[]
+    for k in sel:
+        aa,kk=(k if isinstance(k,tuple) else (a,k)); o.append(clean(rd(f'{O}c_{n}_{aa}_{d}{var}/{kk}.png'),n,d))
+    return o
+for n,A in PICK.items():
+    out='hero_a0w0' if n=='hero' else 'm_'+n; c=chars[out]; old=Image.open(DST+out+'.png'); S=Image.new('RGBA',(48*(3+4*len(A)),144)); an=dict(idle=[0,3])
+    for r in range(3):
+        for k in range(3): S.paste(old.crop((k*32,r*32,k*32+32,r*32+32)),(k*48+8,r*48+10))
+    for i,(a,sel) in enumerate(A.items()):
+        an[a]=[3+4*i,4]
+        for r,d in enumerate(('south','north','west')):
+            for k,f in enumerate(frames(n,a,d,sel[r])): S.paste(f,((3+4*i+k)*48,r*48))
+    if n=='bat':
+        for r in range(3):
+            for k,j in enumerate((3,4,5)): S.paste(S.crop((j*48,r*48,j*48+48,r*48+48)),(k*48,r*48)) # 떠 있을 때도 날갯짓
+    S.save(DST+out+'.png'); chars[out]=dict(w=48,h=48,foot=c['foot']+10,cx=c['cx']+8,top=c['top']+10,a=an)
 def put(name,im,crop=True):
     if crop: im=im.crop(im.getbbox())
     im.save(DST+name+'.png'); img[name]=[im.width,im.height]
