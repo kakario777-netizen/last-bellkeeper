@@ -14387,6 +14387,1138 @@
     "no_background": false,
     "seed": 82
    }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_town2_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Small poor village at the edge of the continent at dusk. Four different crooked half-timbered houses side by side with narrow gaps, x 6-84, 96-160, 176-258, 272-338, each a different height, roof ridges between y 18 and y 34, eaves at y 52-58. Uneven clay-tile and slate roofs with missing tiles and moss, bent brick chimneys with thin smoke, dark timber beams 4 px thick over cream plaster with cracks, one door each, small leaded windows, 5 of them glowing warm amber #ffc56a, the others dark blue. Flower boxes, ivy climbing one corner, a rain barrel at x 166, a stack of firewood under the eaves at x 262, laundry line in one gap, a wrought-iron street lamp 40 px high at x 90 with a warm halo. Behind the gaps: far blue-violet hills and a church tower. Sky: deep blue at the top to dusty orange at the horizon, painted as ragged cloud bands. Ground: old rounded cobblestones 7 x 4 px in warm grey, worn, grass tufts in the joints, amber light pools below the lit windows.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_town2_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Small poor village at the edge of the continent at dusk. Four different crooked half-timbered houses side by side with narrow gaps, x 6-84, 96-160, 176-258, 272-338, each a different height, roof ridges between y 18 and y 34, eaves at y 52-58. Uneven clay-tile and slate roofs with missing tiles and moss, bent brick chimneys with thin smoke, dark timber beams 4 px thick over cream plaster with cracks, one door each, small leaded windows, 5 of them glowing warm amber #ffc56a, the others dark blue. Flower boxes, ivy climbing one corner, a rain barrel at x 166, a stack of firewood under the eaves at x 262, laundry line in one gap, a wrought-iron street lamp 40 px high at x 90 with a warm halo. Behind the gaps: far blue-violet hills and a church tower. Sky: deep blue at the top to dusty orange at the horizon, painted as ragged cloud bands. Ground: old rounded cobblestones 7 x 4 px in warm grey, worn, grass tufts in the joints, amber light pools below the lit windows.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_guild_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Hall of an adventurer guild early in the morning. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Dark oak plank wall with carved posts every 50-70 px, heavy ceiling beams at y 0-14 with 3 iron lanterns on chains. From left to right: arched oak door with iron bands at x 10-32; a tall wall bench and coat hooks with cloaks x 40-78; a big quest board x 88-140, y 44-78, crowded with overlapping yellowed parchment notes, wax seals and small sketches, no readable text; a leaded window x 152-172 with pale blue dawn light and floating dust; a long solid reception counter x 188-306 with a thick polished top edge exactly at y 88 and a carved panelled front from y 88 to y 108, on it a brass bell, an ink pot, a pile of papers and a candle at the far right end; behind the counter a tall shelf y 30-86 with ledgers, scroll tubes, potion bottles and a mounted silver shield; a banner with a hawk emblem x 316-336. Floor: wide worn oak planks with nails, scratches, a faded red carpet edge.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_guild_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Hall of an adventurer guild early in the morning. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Dark oak plank wall with carved posts every 50-70 px, heavy ceiling beams at y 0-14 with 3 iron lanterns on chains. From left to right: arched oak door with iron bands at x 10-32; a tall wall bench and coat hooks with cloaks x 40-78; a big quest board x 88-140, y 44-78, crowded with overlapping yellowed parchment notes, wax seals and small sketches, no readable text; a leaded window x 152-172 with pale blue dawn light and floating dust; a long solid reception counter x 188-306 with a thick polished top edge exactly at y 88 and a carved panelled front from y 88 to y 108, on it a brass bell, an ink pot, a pile of papers and a candle at the far right end; behind the counter a tall shelf y 30-86 with ledgers, scroll tubes, potion bottles and a mounted silver shield; a banner with a hawk emblem x 316-336. Floor: wide worn oak planks with nails, scratches, a faded red carpet edge.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_market_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Village market street at noon. Old uneven brick and plaster house fronts as back wall with a few shuttered windows and ivy. Three different wooden market stalls: x 14-104 a fruit stall with a sagging red-and-cream striped cloth awning, wicker baskets of apples, pears, cabbages and pumpkins; x 128-216 a potion stall with a blue patched awning, shelves with round glass bottles in red, blue and green, hanging dried herbs and a copper scale; x 240-330 a bread and cheese stall with a yellow awning, loaves, cheese wheels and hanging sausages. Counters are 14 px high and end at y 100. Between them stacked crates, sacks of grain, a barrel, hanging lanterns and a rope with small coloured pennants at y 20-30. Sky: small strip of pale blue with clouds. Ground: rounded cobblestones with straw, a puddle, soft awning shadows.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_market_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Village market street at noon. Old uneven brick and plaster house fronts as back wall with a few shuttered windows and ivy. Three different wooden market stalls: x 14-104 a fruit stall with a sagging red-and-cream striped cloth awning, wicker baskets of apples, pears, cabbages and pumpkins; x 128-216 a potion stall with a blue patched awning, shelves with round glass bottles in red, blue and green, hanging dried herbs and a copper scale; x 240-330 a bread and cheese stall with a yellow awning, loaves, cheese wheels and hanging sausages. Counters are 14 px high and end at y 100. Between them stacked crates, sacks of grain, a barrel, hanging lanterns and a rope with small coloured pennants at y 20-30. Sky: small strip of pale blue with clouds. Ground: rounded cobblestones with straw, a puddle, soft awning shadows.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_smith_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Inside a village blacksmith workshop, dark and hot. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Soot-black rough stone wall with timber posts. A big rough stone forge x 206-270 with a glowing coal fire, flames, sparks and a leather bellows on its right side; a chimney hood of hammered copper above it. Left: a rack x 14-90 with 5 different finished swords and axes hanging at different heights, below it a scarred workbench with tongs, hammers and a vise; a grindstone wheel x 104-124; a half open door x 136-154 with cool blue evening light; a big anvil on a tree stump x 176-196; right: barrels with sword blanks, horseshoes and chains on the wall, a pile of coal x 300-336. Strong orange light from the forge, deep violet shadows. Floor: dark flagstones covered with ash and scale.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_smith_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Inside a village blacksmith workshop, dark and hot. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Soot-black rough stone wall with timber posts. A big rough stone forge x 206-270 with a glowing coal fire, flames, sparks and a leather bellows on its right side; a chimney hood of hammered copper above it. Left: a rack x 14-90 with 5 different finished swords and axes hanging at different heights, below it a scarred workbench with tongs, hammers and a vise; a grindstone wheel x 104-124; a half open door x 136-154 with cool blue evening light; a big anvil on a tree stump x 176-196; right: barrels with sword blanks, horseshoes and chains on the wall, a pile of coal x 300-336. Strong orange light from the forge, deep violet shadows. Floor: dark flagstones covered with ash and scale.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_shallow_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: First level of an old forgotten dungeon just below the surface. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Wall of big irregular mossy grey-violet blocks, several cracked or missing, roots of trees breaking through from above and hanging down 20-40 px. At the far left x 8-52 a worn stone staircase leading up through a round arch to pale daylight with dust in the light beam. Two iron torches at x 110 and x 250 with warm halos, a rusty barred cell door x 170-200, broken pottery, a rotten barrel, an old skeleton hand is not allowed. Puddles, moss, small ferns, tiny mushrooms along the foot of the wall. Floor: wet cracked flagstones with moss in the joints.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_shallow_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: First level of an old forgotten dungeon just below the surface. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Wall of big irregular mossy grey-violet blocks, several cracked or missing, roots of trees breaking through from above and hanging down 20-40 px. At the far left x 8-52 a worn stone staircase leading up through a round arch to pale daylight with dust in the light beam. Two iron torches at x 110 and x 250 with warm halos, a rusty barred cell door x 170-200, broken pottery, a rotten barrel, an old skeleton hand is not allowed. Puddles, moss, small ferns, tiny mushrooms along the foot of the wall. Floor: wet cracked flagstones with moss in the joints.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_rain_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Back street of a medieval village on a rainy night. Crooked half-timbered houses and a stone workshop close together, dark blue-violet, steep roofs dripping with rain, gutters with running water, barrels under them, closed shutters, only three windows glowing dim amber, a covered doorway with a small lantern at x 86, a hanging wrought-iron lamp at x 232 with a misty halo, a two-wheel cart leaning at x 286-326, a narrow alley with stairs going up at x 160-184. Sky almost black with low clouds. Ground: wet shining cobblestones with long broken reflections of the amber lights and 4 puddles with ripple rings. Do not draw falling rain lines.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_rain_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Back street of a medieval village on a rainy night. Crooked half-timbered houses and a stone workshop close together, dark blue-violet, steep roofs dripping with rain, gutters with running water, barrels under them, closed shutters, only three windows glowing dim amber, a covered doorway with a small lantern at x 86, a hanging wrought-iron lamp at x 232 with a misty halo, a two-wheel cart leaning at x 286-326, a narrow alley with stairs going up at x 160-184. Sky almost black with low clouds. Ground: wet shining cobblestones with long broken reflections of the amber lights and 4 puddles with ripple rings. Do not draw falling rain lines.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_inn_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Tiny shabby attic room at night. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. The room fills the full canvas width. Sloping roof beams at the top left and right corners, rough plank walls with gaps, patched plaster. Left: a narrow wooden bed x 14-74 with a straw mattress, a patched blue blanket and a small pillow, a worn backpack hook beside it with an old brown coat; a small window x 150-174 with a cross frame, a full moon and stars, a pale moonbeam falling on the floor; a tiny iron stove x 200-222 with a pipe, cold; right: a small desk x 246-296 with one burning candle, an open book, a cup and a broken wooden toy sword, a three-legged stool; a shelf with 3 jars, a cobweb in the corner, a trunk x 306-334. Dim lonely mood, warm small candle light against cold blue moonlight. Floor: crooked creaking planks with a thin worn rug.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_inn_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Tiny shabby attic room at night. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. The room fills the full canvas width. Sloping roof beams at the top left and right corners, rough plank walls with gaps, patched plaster. Left: a narrow wooden bed x 14-74 with a straw mattress, a patched blue blanket and a small pillow, a worn backpack hook beside it with an old brown coat; a small window x 150-174 with a cross frame, a full moon and stars, a pale moonbeam falling on the floor; a tiny iron stove x 200-222 with a pipe, cold; right: a small desk x 246-296 with one burning candle, an open book, a cup and a broken wooden toy sword, a three-legged stool; a shelf with 3 jars, a cobweb in the corner, a trunk x 306-334. Dim lonely mood, warm small candle light against cold blue moonlight. Floor: crooked creaking planks with a thin worn rug.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_shrine_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Small old Japanese hill shrine at dusk. In the middle x 150-196 a little weathered wooden shrine building on stone steps with a curved dark tile roof, straw rope with white paper streamers and an offering box; in front of it, framing it, one big vermilion torii gate, pillars at x 118 and x 226, 6 px thick, chipped paint, top beam between y 20 and y 30. Two moss-covered stone lanterns glowing warm at x 96 and x 248. Left and right groups of tall old cedar trees with thick reddish trunks and layered dark needle branches with separate needle tufts, one maple tree with orange-red leaves at x 290-335 dropping leaves. Behind: misty blue mountains in 3 layers, a violet and peach evening sky with thin clouds and the first stars. Ground: a mossy flagstone path in the middle x 140-204 widening towards the viewer, dark grass with fallen leaves left and right.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_shrine_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Small old Japanese hill shrine at dusk. In the middle x 150-196 a little weathered wooden shrine building on stone steps with a curved dark tile roof, straw rope with white paper streamers and an offering box; in front of it, framing it, one big vermilion torii gate, pillars at x 118 and x 226, 6 px thick, chipped paint, top beam between y 20 and y 30. Two moss-covered stone lanterns glowing warm at x 96 and x 248. Left and right groups of tall old cedar trees with thick reddish trunks and layered dark needle branches with separate needle tufts, one maple tree with orange-red leaves at x 290-335 dropping leaves. Behind: misty blue mountains in 3 layers, a violet and peach evening sky with thin clouds and the first stars. Ground: a mossy flagstone path in the middle x 140-204 widening towards the viewer, dark grass with fallen leaves left and right.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_tavern_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Crowded-looking but empty cosy village tavern at night. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Smoke-dark timber and plaster wall, low heavy beams with hanging hams, garlic, herbs and 4 iron lanterns. Left: a bar x 12-96 with a scratched wooden top at y 84, beer taps, stacked mugs, behind it shelves with many different bottles and clay jugs; middle: a big fieldstone fireplace x 140-206 with a roaring fire, an iron pot, a mantel with candles and a deer antler trophy; right: three stacked wine barrels x 226-268, a corner bench with a round table and two half full beer mugs x 280-334, a small dark blue window with lead frame. Warm orange light, red-brown shadows. Floor: wide stained planks with a spilled beer puddle and scattered straw.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_tavern_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Crowded-looking but empty cosy village tavern at night. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Smoke-dark timber and plaster wall, low heavy beams with hanging hams, garlic, herbs and 4 iron lanterns. Left: a bar x 12-96 with a scratched wooden top at y 84, beer taps, stacked mugs, behind it shelves with many different bottles and clay jugs; middle: a big fieldstone fireplace x 140-206 with a roaring fire, an iron pot, a mantel with candles and a deer antler trophy; right: three stacked wine barrels x 226-268, a corner bench with a round table and two half full beer mugs x 280-334, a small dark blue window with lead frame. Warm orange light, red-brown shadows. Floor: wide stained planks with a spilled beer puddle and scattered straw.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_campnight_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Night camp on a clearing in a deep forest. Dark silhouettes of tall irregular pine and spruce trees with separate drooping branches in 3 layers, the farthest layer blue-violet in the mist, tops between y 10 and y 40. Deep blue night sky with a milky way band, small stars and a big pale moon at x 276. Left x 34-92 a patched canvas tent with ropes, pegs and an open flap, right x 262-318 a second darker tent; backpacks, a leaning shield, a cooking pot, a folded blanket and a cut log near the tents at y 90-100. Leave the centre x 110-240 free and empty for a campfire that is added later, do not draw any fire. Ground: dark blue-green trampled grass with small stones and tufts, a slightly lighter worn spot in the centre.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_campnight_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Night camp on a clearing in a deep forest. Dark silhouettes of tall irregular pine and spruce trees with separate drooping branches in 3 layers, the farthest layer blue-violet in the mist, tops between y 10 and y 40. Deep blue night sky with a milky way band, small stars and a big pale moon at x 276. Left x 34-92 a patched canvas tent with ropes, pegs and an open flap, right x 262-318 a second darker tent; backpacks, a leaning shield, a cooking pot, a folded blanket and a cut log near the tents at y 90-100. Leave the centre x 110-240 free and empty for a campfire that is added later, do not draw any fire. Ground: dark blue-green trampled grass with small stones and tufts, a slightly lighter worn spot in the centre.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_gate_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Entrance of a nameless deep dungeon in a bare mountain at dusk. In the middle x 126-218 a gigantic ancient stone gate: worn pillars with carved skulls and chains, a cracked arch, the opening x 146-198 y 40-100 is pitch black with cold violet mist creeping out over the threshold. Left and right jagged dark cliffs with sharp facets, ledges and cracks, dead twisted trees with bare forked branches at x 40 and x 300, a crow is not allowed, two iron braziers with weak orange flames at x 112 and x 232, broken weapons and an old torn banner stuck in the rubble. Sky: cold violet-grey storm clouds, thin red line at the horizon. Ground: broken paving slabs, dust, bones-like pale stones, cracks.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_gate_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Entrance of a nameless deep dungeon in a bare mountain at dusk. In the middle x 126-218 a gigantic ancient stone gate: worn pillars with carved skulls and chains, a cracked arch, the opening x 146-198 y 40-100 is pitch black with cold violet mist creeping out over the threshold. Left and right jagged dark cliffs with sharp facets, ledges and cracks, dead twisted trees with bare forked branches at x 40 and x 300, a crow is not allowed, two iron braziers with weak orange flames at x 112 and x 232, broken weapons and an old torn banner stuck in the rubble. Sky: cold violet-grey storm clouds, thin red line at the horizon. Ground: broken paving slabs, dust, bones-like pale stones, cracks.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_deep_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Deep hall far below the earth, tenth floor of a dungeon. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Enormous old blocks of blue-black stone, thick octagonal pillars at x 34, 104, 240, 312, cracked, wrapped in rusty chains, a pitch black high passage x 148-196 in the middle, claw marks on the walls, a fallen pillar piece, rubble and an old broken shield at the foot of the wall, faint cold violet light coming from crystals in the cracks at x 78 and x 276, thin mist at floor level. Very dark, oppressive. Floor: large uneven slabs with cracks and dark stains.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_deep_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Deep hall far below the earth, tenth floor of a dungeon. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Enormous old blocks of blue-black stone, thick octagonal pillars at x 34, 104, 240, 312, cracked, wrapped in rusty chains, a pitch black high passage x 148-196 in the middle, claw marks on the walls, a fallen pillar piece, rubble and an old broken shield at the foot of the wall, faint cold violet light coming from crystals in the cracks at x 78 and x 276, thin mist at floor level. Very dark, oppressive. Floor: large uneven slabs with cracks and dark stains.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_cliff_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Edge of a bottomless chasm inside a black cave. Left part x 0-196: rough natural rock wall of dark blue-violet stone with sharp facets, wet highlights, stalactites hanging from the top, a rocky ledge as floor, its surface from y 100 down to the bottom, which breaks off abruptly at x 196 with a ragged vertical broken edge and loose stones. Right part x 196-344: nothing but black empty depth from top to bottom, only very faint far rock pillars and thin blue mist in the darkness. Cold dim light on the ledge.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_cliff_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Edge of a bottomless chasm inside a black cave. Left part x 0-196: rough natural rock wall of dark blue-violet stone with sharp facets, wet highlights, stalactites hanging from the top, a rocky ledge as floor, its surface from y 100 down to the bottom, which breaks off abruptly at x 196 with a ragged vertical broken edge and loose stones. Right part x 196-344: nothing but black empty depth from top to bottom, only very faint far rock pillars and thin blue mist in the darkness. Cold dim light on the ledge.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_tomb_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Forgotten round shrine chamber deep under the ground, untouched for a thousand years. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Black-violet carved stone wall with faded reliefs of kneeling figures without faces, a tall dark pointed niche x 158-214 y 10-100 in the middle, in front of it a low empty stone pedestal x 164-208 y 90-102, broken columns at x 60, 112, 256, 306 of different heights, hanging roots and thin threads of dust falling from a hole in the ceiling at x 120 with a faint pale light beam, about 12 burned down candles with small violet flames in groups on the steps left and right of the niche. Silent, holy and threatening. Floor: a big worn circular stone pattern with concentric rings and cracks, some rubble.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_tomb_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Forgotten round shrine chamber deep under the ground, untouched for a thousand years. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Black-violet carved stone wall with faded reliefs of kneeling figures without faces, a tall dark pointed niche x 158-214 y 10-100 in the middle, in front of it a low empty stone pedestal x 164-208 y 90-102, broken columns at x 60, 112, 256, 306 of different heights, hanging roots and thin threads of dust falling from a hole in the ceiling at x 120 with a faint pale light beam, about 12 burned down candles with small violet flames in groups on the steps left and right of the niche. Silent, holy and threatening. Floor: a big worn circular stone pattern with concentric rings and cracks, some rubble.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_dawn_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Outside of the dungeon on a high meadow at sunrise. Wide view: a huge pale gold sun just above layered blue-violet mountains at x 214, long clouds lit pink and gold from below, soft light rays, morning mist in the valley with a tiny village and a river far away. Left foreground x 0-52 a mossy rock with the dark old dungeon gate stones, right x 296-344 a wind-bent pine tree with separate needle branches. Birds are not allowed. Ground: long fresh grass with dew, many small white, yellow and violet wild flowers, a narrow footpath leading away from the viewer in the middle. Peaceful, relieved mood.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_dawn_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Outside of the dungeon on a high meadow at sunrise. Wide view: a huge pale gold sun just above layered blue-violet mountains at x 214, long clouds lit pink and gold from below, soft light rays, morning mist in the valley with a tiny village and a river far away. Left foreground x 0-52 a mossy rock with the dark old dungeon gate stones, right x 296-344 a wind-bent pine tree with separate needle branches. Birds are not allowed. Ground: long fresh grass with dew, many small white, yellow and violet wild flowers, a narrow footpath leading away from the viewer in the middle. Peaceful, relieved mood.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_store_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Abandoned storage room of a dungeon. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Rough brown-grey stone wall with timber supports, one weak torch at x 176. Crooked shelves x 14-92 with dusty jars, coils of rope, candle stubs and small boxes, some boards broken; stacks of different crates and chests x 104-160, one crate smashed open with straw; sacks and barrels x 196-226; an open plundered treasure chest x 236-262 with a few coins; a heavy shelf x 276-334 with old lanterns, books and helmets, cobwebs, rat holes. Dust in the torch light. Floor: dirty flagstones with scattered coins, buttons, straw and drag marks.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_store_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Abandoned storage room of a dungeon. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Rough brown-grey stone wall with timber supports, one weak torch at x 176. Crooked shelves x 14-92 with dusty jars, coils of rope, candle stubs and small boxes, some boards broken; stacks of different crates and chests x 104-160, one crate smashed open with straw; sacks and barrels x 196-226; an open plundered treasure chest x 236-262 with a few coins; a heavy shelf x 276-334 with old lanterns, books and helmets, cobwebs, rat holes. Dust in the torch light. Floor: dirty flagstones with scattered coins, buttons, straw and drag marks.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_bridge_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Ancient broken stone bridge high over a black underground abyss. The bridge deck fills the bottom strip y 100-143 over the full width as big worn paving blocks, except for a ragged gap x 240-262 where it has collapsed and blackness is visible. Behind the deck a low broken balustrade y 78-100 with square posts and missing pieces, one post with a hooded stone statue. Background: huge dark cave with far stalactites and stalagmites in 3 blue-violet layers, a thin waterfall at x 60 falling into the depth, two big iron lamps with pale blue flames hanging on chains at x 74 and x 300, bats are not allowed. Cold blue light, thin mist.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_bridge_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Ancient broken stone bridge high over a black underground abyss. The bridge deck fills the bottom strip y 100-143 over the full width as big worn paving blocks, except for a ragged gap x 240-262 where it has collapsed and blackness is visible. Behind the deck a low broken balustrade y 78-100 with square posts and missing pieces, one post with a hooded stone statue. Background: huge dark cave with far stalactites and stalagmites in 3 blue-violet layers, a thin waterfall at x 60 falling into the depth, two big iron lamps with pale blue flames hanging on chains at x 74 and x 300, bats are not allowed. Cold blue light, thin mist.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_shields_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Old guard hall in a dungeon. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Dark stone wall with one row of 8 old shields hanging side by side y 34-70, every one different: round, kite, tower, dented, rusted, split, with faded painted emblems; under them a long low stone bench x 30-190; crossed spears and a torn red banner x 200-222; at the right x 238-290 a massive double door of black oak with iron bands and a round lock, slightly shining; two torches at x 226 and x 304; fallen shields and a helmet at the foot of the wall. Warm weak light, brown-red shadows. Floor: worn flagstones with old scratches of dragged shields.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_shields_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Old guard hall in a dungeon. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Dark stone wall with one row of 8 old shields hanging side by side y 34-70, every one different: round, kite, tower, dented, rusted, split, with faded painted emblems; under them a long low stone bench x 30-190; crossed spears and a torn red banner x 200-222; at the right x 238-290 a massive double door of black oak with iron bands and a round lock, slightly shining; two torches at x 226 and x 304; fallen shields and a helmet at the foot of the wall. Warm weak light, brown-red shadows. Floor: worn flagstones with old scratches of dragged shields.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_ritual_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Forbidden library of a mage deep in a dungeon. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Very high dark bookcases x 6-70, 78-140 and 268-338 filled with hundreds of different old books, scrolls, skull-like stones, glass flasks and a brass globe, a ladder at x 142; in the middle x 158-254 a tall pointed alcove with a round violet glowing window of thin geometric lines, chains with floating pages; stacks of books and many candles with violet flames at the foot of the shelves; a reading stand x 256. Floor: dark polished slabs with one big glowing violet magic circle drawn flat in perspective, ellipse centre x 206 y 124, width 120 px, height 30 px, with fine rings and lines, no readable signs.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_ritual_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Forbidden library of a mage deep in a dungeon. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Very high dark bookcases x 6-70, 78-140 and 268-338 filled with hundreds of different old books, scrolls, skull-like stones, glass flasks and a brass globe, a ladder at x 142; in the middle x 158-254 a tall pointed alcove with a round violet glowing window of thin geometric lines, chains with floating pages; stacks of books and many candles with violet flames at the foot of the shelves; a reading stand x 256. Floor: dark polished slabs with one big glowing violet magic circle drawn flat in perspective, ellipse centre x 206 y 124, width 120 px, height 30 px, with fine rings and lines, no readable signs.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_exit_1",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Last hall of a dungeon with the way out. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Dark violet-blue old stone wall with tall ribbed pillars at x 24, 84, 136 and 330, hanging torn banners and vines with fresh green leaves near the light. Right of the middle x 176-300 a wide worn stone staircase, 9 steps, going up to a high open arch; through the arch bright golden dawn light, soft sky and a few leaves; light rays with dust fall down the stairs and over the floor to the left. Broken helmet and an old sword leaning at the wall x 110. Strong contrast of warm gold light and cold dark hall. Floor: old slabs, a long light carpet of sunshine from the stairs.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 41
+   }
+  },
+  {
+   "batch": "BC_배경전부",
+   "name": "bg3_exit_2",
+   "kind": "img",
+   "path": "/generate-image-v2",
+   "est": 40,
+   "body": {
+    "description": "Hand-pixelled background plate for a cutscene of a dark fantasy RPG, in the quality of the best late 16-bit Japanese RPG towns and dungeons. Eye-level front view, seen very slightly from above. CANVAS: 344 x 144 px, strict 1 px grid, no blur, no smooth gradients, no anti-aliasing halos. ROWS: y 0-47 = upper part, only secondary scenery (it is often cropped away). y 48-103 = the main scenery, all important things are complete inside this band. The ground begins at y 100: walls, trees and furniture end there with their feet. The whole bottom 44 px strip, y 100-143 (30 percent of the picture height), is open empty walkable floor seen at a low angle, over the full width, with nothing standing on it. The picture fills the canvas edge to edge. SCALE: a grown person would be 27 px tall. Door 34 px high and 18 px wide, window 12 x 13 px, barrel 13 x 16 px, crate 15 x 15 px, table 12 px high, lantern 6 x 9 px, brick 10 x 5 px, floor slab 22 x 9 px. PIXEL STYLE: 1 px outlines in a very dark tint of each material, not pure black; every material has a 5-step colour ramp with hue shift (cool violet shadows, warm highlights); visible texture made of 1-3 px clusters: wood grain, chipped plaster, moss, worn stone edges. Shapes are irregular and hand-made, no two neighbours identical. Depth in 3 layers: dark detailed foreground edges, clear middle, paler far layer. Soft cast shadows on the ground 3-5 px deep below every object. FORBIDDEN: people, animals, faces, text, letters, signs with writing, frame, border, black bars, UI, flat empty rectangles, copy-pasted repeating shapes, objects standing on the open ground. SCENE: Last hall of a dungeon with the way out. Interior: a straight back wall fills y 0-100 from the left edge to the right edge of the canvas, no side walls in perspective, no black outside area. Dark violet-blue old stone wall with tall ribbed pillars at x 24, 84, 136 and 330, hanging torn banners and vines with fresh green leaves near the light. Right of the middle x 176-300 a wide worn stone staircase, 9 steps, going up to a high open arch; through the arch bright golden dawn light, soft sky and a few leaves; light rays with dust fall down the stairs and over the floor to the left. Broken helmet and an old sword leaning at the wall x 110. Strong contrast of warm gold light and cold dark hall. Floor: old slabs, a long light carpet of sunshine from the stairs.",
+    "image_size": {
+     "width": 344,
+     "height": 144
+    },
+    "no_background": false,
+    "seed": 82
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_punch_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "trains boxing with full effort, side view facing left: steps in with the front foot and throws a strong straight right punch to the left, arm completely stretched at chest height, body leaning into it, pulls it back, then a second strong left punch to the left, then returns to guard with both fists raised in front of the face. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing, side view facing left, fists raised",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_punch_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "trains boxing with full effort, side view facing left: steps in with the front foot and throws a strong straight right punch to the left, arm completely stretched at chest height, body leaning into it, pulls it back, then a second strong left punch to the left, then returns to guard with both fists raised in front of the face. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing, side view facing left, fists raised",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_punch_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "trains boxing with full effort, side view facing left: steps in with the front foot and throws a strong straight right punch to the left, arm completely stretched at chest height, body leaning into it, pulls it back, then a second strong left punch to the left, then returns to guard with both fists raised in front of the face. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing, side view facing left, fists raised",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_run_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "runs away in panic to the left at full speed, big long strides, both feet leave the ground, body leaning far forward, arms pumping, scarf flying behind, mouth open. Seamless running loop. He stays at the center. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "running, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_run_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "runs away in panic to the left at full speed, big long strides, both feet leave the ground, body leaning far forward, arms pumping, scarf flying behind, mouth open. Seamless running loop. He stays at the center. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "running, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_run_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "runs away in panic to the left at full speed, big long strides, both feet leave the ground, body leaning far forward, arms pumping, scarf flying behind, mouth open. Seamless running loop. He stays at the center. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "running, side view facing left",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_pant_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "is completely out of breath: bends forward, puts both hands on his knees, head hanging down, shoulders and back heave up and down with heavy breathing. Stays bent over. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_pant_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "is completely out of breath: bends forward, puts both hands on his knees, head hanging down, shoulders and back heave up and down with heavy breathing. Stays bent over. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_pant_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_west.png"
+    },
+    "description": "is completely out of breath: bends forward, puts both hands on his knees, head hanging down, shoulders and back heave up and down with heavy breathing. Stays bent over. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing, side view facing left",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_limpfall_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "has fainted and falls through the air on his back: body horizontal and limp, belly up, head back, arms and legs hanging loosely upward, eyes closed. He does not move at all, completely still like a doll, no flailing. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "unconscious, side view",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_limpfall_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "has fainted and falls through the air on his back: body horizontal and limp, belly up, head back, arms and legs hanging loosely upward, eyes closed. He does not move at all, completely still like a doll, no flailing. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "unconscious, side view",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_limpfall_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "has fainted and falls through the air on his back: body horizontal and limp, belly up, head back, arms and legs hanging loosely upward, eyes closed. He does not move at all, completely still like a doll, no flailing. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "unconscious, side view",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_topple_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "loses his footing at an edge: front foot steps into nothing, body tips forward to the left, arms go forward weakly, whole body tilts over head first until it is almost upside down. Slow and weak, no waving. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing weakly, side view facing left",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_topple_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "loses his footing at an edge: front foot steps into nothing, body tips forward to the left, arms go forward weakly, whole body tilts over head first until it is almost upside down. Slow and weak, no waving. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing weakly, side view facing left",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_topple_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/herob_west.png"
+    },
+    "description": "loses his footing at an edge: front foot steps into nothing, body tips forward to the left, arms go forward weakly, whole body tilts over head first until it is almost upside down. Slow and weak, no waving. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, wounded, a red stain on his chest",
+    "initial_pose": "standing weakly, side view facing left",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_slimehit_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_west.png"
+    },
+    "description": "is hit hard from the left: gets squashed flat with eyes squeezed shut, wobbles strongly, squashed again, then loses all shape and melts down into a flat green puddle on the ground and stays a puddle. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_slimehit_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_west.png"
+    },
+    "description": "is hit hard from the left: gets squashed flat with eyes squeezed shut, wobbles strongly, squashed again, then loses all shape and melts down into a flat green puddle on the ground and stays a puddle. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_slimehit_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_west.png"
+    },
+    "description": "is hit hard from the left: gets squashed flat with eyes squeezed shut, wobbles strongly, squashed again, then loses all shape and melts down into a flat green puddle on the ground and stays a puddle. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_slimejump_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_west.png"
+    },
+    "description": "crouches flat, then leaps up high to the left in a big arc with stretched body and an angry face, then lands and wobbles. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_slimejump_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_west.png"
+    },
+    "description": "crouches flat, then leaps up high to the left in a big arc with stretched body and an angry face, then lands and wobbles. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "c_slimejump_29",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/slime_west.png"
+    },
+    "description": "crouches flat, then leaps up high to the left in a big arc with stretched body and an angry face, then lands and wobbles. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round mint green slime blob with two eyes",
+    "initial_pose": "sitting flat on the ground",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "f_dummy_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one old straw training dummy on a single wooden post stuck in the ground, 30 px tall, bundled straw body tied with rope, sack-cloth head without a face, short wooden cross bar as arms, patched and worn, loose straw sticking out, no background, no shadow, no text",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 53
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "f_dummy_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one old straw training dummy on a single wooden post stuck in the ground, 30 px tall, bundled straw body tied with rope, sack-cloth head without a face, short wooden cross bar as arms, patched and worn, loose straw sticking out, no background, no shadow, no text",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 106
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "f_dummy_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one old straw training dummy on a single wooden post stuck in the ground, 30 px tall, bundled straw body tied with rope, sack-cloth head without a face, short wooden cross bar as arms, patched and worn, loose straw sticking out, no background, no shadow, no text",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 159
+   }
+  },
+  {
+   "batch": "BD_새동작",
+   "name": "f_dummy_4",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one old straw training dummy on a single wooden post stuck in the ground, 30 px tall, bundled straw body tied with rope, sack-cloth head without a face, short wooden cross bar as arms, patched and worn, loose straw sticking out, no background, no shadow, no text",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 212
+   }
   }
  ]
 }
