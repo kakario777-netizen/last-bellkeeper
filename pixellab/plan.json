@@ -5568,6 +5568,477 @@
     "no_background": true,
     "seed": 273
    }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_thief_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. slim young man thief, dark navy hood up with short black bangs showing, dark navy short cloak, grey scarf, black trousers, holding one short dagger in his right hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_thief_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 113
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_thief_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. slim young man thief, dark navy hood up with short black bangs showing, dark navy short cloak, grey scarf, black trousers, holding one short dagger in his right hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_thief_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 226
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_thief_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. slim young man thief, dark navy hood up with short black bangs showing, dark navy short cloak, grey scarf, black trousers, holding one short dagger in his right hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_thief_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 339
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_archer_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. young woman archer, long green ponytail hair, forest green tunic, brown leather belt and boots, holding a small wooden bow in her left hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_archer_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 113
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_archer_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. young woman archer, long green ponytail hair, forest green tunic, brown leather belt and boots, holding a small wooden bow in her left hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_archer_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 226
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_archer_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. young woman archer, long green ponytail hair, forest green tunic, brown leather belt and boots, holding a small wooden bow in her left hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_archer_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 339
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_guard_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. big sturdy young man, short blond hair, heavy grey steel armor, holding a large round iron shield in his left hand, no helmet. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_guard_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 113
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_guard_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. big sturdy young man, short blond hair, heavy grey steel armor, holding a large round iron shield in his left hand, no helmet. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_guard_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 226
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_guard_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. big sturdy young man, short blond hair, heavy grey steel armor, holding a large round iron shield in his left hand, no helmet. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_guard_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 339
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_mage_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. slender young man with silver-white hair, long deep purple robe with gold trim, holding a wooden staff with a glowing red gem in his right hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_mage_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 113
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_mage_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. slender young man with silver-white hair, long deep purple robe with gold trim, holding a wooden staff with a glowing red gem in his right hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_mage_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 226
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_mage_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. slender young man with silver-white hair, long deep purple robe with gold trim, holding a wooden staff with a glowing red gem in his right hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_mage_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 339
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_leader_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. tall confident young man swordsman, slicked back crimson red hair, black armor with gold trim, long dark red cape, holding a long shining silver sword in his right hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_leader_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 113
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_leader_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. tall confident young man swordsman, slicked back crimson red hair, black armor with gold trim, long dark red cape, holding a long shining silver sword in his right hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_leader_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 226
+   }
+  },
+  {
+   "batch": "L_배신자",
+   "name": "p_leader_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. tall confident young man swordsman, slicked back crimson red hair, black armor with gold trim, long dark red cape, holding a long shining silver sword in his right hand. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_leader_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 339
+   }
+  },
+  {
+   "batch": "M_석상반지",
+   "name": "f_idol_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, perfectly symmetrical flat straight-on front view, no perspective, not isometric, no side faces visible, one single object centered, no background, no shadow, no text: tall ancient dark stone statue of a hooded faceless figure holding out both cupped hands, cracked, faint violet glow in the hands",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "side",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "M_석상반지",
+   "name": "f_idol_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, perfectly symmetrical flat straight-on front view, no perspective, not isometric, no side faces visible, one single object centered, no background, no shadow, no text: tall ancient dark stone statue of a hooded faceless figure holding out both cupped hands, cracked, faint violet glow in the hands",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "side",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "M_석상반지",
+   "name": "f_idol_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, perfectly symmetrical flat straight-on front view, no perspective, not isometric, no side faces visible, one single object centered, no background, no shadow, no text: tall ancient dark stone statue of a hooded faceless figure holding out both cupped hands, cracked, faint violet glow in the hands",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "side",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "M_석상반지",
+   "name": "f_ring_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, perfectly symmetrical flat straight-on front view, no perspective, not isometric, no side faces visible, one single object centered, no background, no shadow, no text: one thick black iron ring with a glowing violet gem, game item icon",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "side",
+    "no_background": true,
+    "seed": 61
+   }
+  },
+  {
+   "batch": "M_석상반지",
+   "name": "f_ring_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, perfectly symmetrical flat straight-on front view, no perspective, not isometric, no side faces visible, one single object centered, no background, no shadow, no text: one thick black iron ring with a glowing violet gem, game item icon",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "side",
+    "no_background": true,
+    "seed": 122
+   }
+  },
+  {
+   "batch": "M_석상반지",
+   "name": "f_ring_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese RPG dungeon item pixel art, solid 1px black outline, few flat bright colors with one shadow tone, simple chunky shape, perfectly symmetrical flat straight-on front view, no perspective, not isometric, no side faces visible, one single object centered, no background, no shadow, no text: one thick black iron ring with a glowing violet gem, game item icon",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "view": "side",
+    "no_background": true,
+    "seed": 183
+   }
+  },
+  {
+   "batch": "N_바깥",
+   "name": "dawn_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art landscape at first dawn seen from the mouth of a dungeon, soft pale orange horizon, dark blue sky with last stars, misty pine forest hills silhouettes, narrow path going down, quiet and lonely mood, muted colors, no people, no text",
+    "image_size": {
+     "width": 256,
+     "height": 112
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "N_바깥",
+   "name": "dawn_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art landscape at first dawn seen from the mouth of a dungeon, soft pale orange horizon, dark blue sky with last stars, misty pine forest hills silhouettes, narrow path going down, quiet and lonely mood, muted colors, no people, no text",
+    "image_size": {
+     "width": 256,
+     "height": 112
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 34
+   }
+  },
+  {
+   "batch": "N_바깥",
+   "name": "dawn_3",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art landscape at first dawn seen from the mouth of a dungeon, soft pale orange horizon, dark blue sky with last stars, misty pine forest hills silhouettes, narrow path going down, quiet and lonely mood, muted colors, no people, no text",
+    "image_size": {
+     "width": 256,
+     "height": 112
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 51
+   }
   }
  ]
 }

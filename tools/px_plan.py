@@ -147,6 +147,20 @@ for n,d in IC2:
     for sd in (1,2): add("J_물건2",f"f_{n}_{sd}","img","/create-image-pixen",dict(description="tiny game icon, cute pixel art, solid 1px black outline, few flat bright colors, very simple bold shape filling the canvas, no background, no text: "+d,image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*71),1)
 for n,d in [("i_def2","medieval knight heater shield, flat top and pointed bottom, blue field with a yellow cross, silver rim"),("i_weak2","purple downward pointing arrow")]:
     for sd in (1,2,3): add("K_아이콘다시",f"f_{n}_{sd}","img","/create-image-pixen",dict(description="tiny game inventory icon, pixel art object, solid 1px black outline, few flat bright colors, no face, no eyes, filling the canvas, no background, no text: "+d,image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*91),1)
+# --- 스토리 모드(12-28): 배신한 옛 동료 5명, 석상, 반지, 바깥 풍경
+PEOPLE=("cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, "
+ "colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. A human adventurer who betrayed a friend. Expression: cold and serious, NOT smiling, mouth is one tiny flat dark line. ")
+P5=[("thief","slim young man thief, dark navy hood up with short black bangs showing, dark navy short cloak, grey scarf, black trousers, holding one short dagger in his right hand"),
+("archer","young woman archer, long green ponytail hair, forest green tunic, brown leather belt and boots, holding a small wooden bow in her left hand"),
+("guard","big sturdy young man, short blond hair, heavy grey steel armor, holding a large round iron shield in his left hand, no helmet"),
+("mage","slender young man with silver-white hair, long deep purple robe with gold trim, holding a wooden staff with a glowing red gem in his right hand"),
+("leader","tall confident young man swordsman, slicked back crimson red hair, black armor with gold trim, long dark red cape, holding a long shining silver sword in his right hand")]
+for n,d in P5:
+    for sd in (1,2,3):
+        v3("L_배신자",f"p_{n}_{sd}",d+". Standing still facing the viewer. Exactly one character, centered.",32); T[-1]["body"]["description"]=PEOPLE+d+". Standing still facing the viewer. Exactly one character, centered."; T[-1]["body"]["seed"]=sd*113
+for n,d,z in [("idol","tall ancient dark stone statue of a hooded faceless figure holding out both cupped hands, cracked, faint violet glow in the hands",32),("ring","one thick black iron ring with a glowing violet gem, game item icon",24)]:
+    for sd in (1,2,3): add("M_석상반지",f"f_{n}_{sd}","img","/create-image-pixen",dict(description=FR+d,image_size=dict(width=z,height=z),outline="single color black outline",detail="low detail",view="side",no_background=True,seed=sd*61),1)
+for sd in (1,2,3): add("N_바깥",f"dawn_{sd}","img","/create-image-pixflux",dict(description="wide pixel art landscape at first dawn seen from the mouth of a dungeon, soft pale orange horizon, dark blue sky with last stars, misty pine forest hills silhouettes, narrow path going down, quiet and lonely mood, muted colors, no people, no text",image_size=dict(width=256,height=112),view="side",outline="lineless",shading="medium shading",detail="medium detail",seed=sd*17),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict
