@@ -1,28 +1,18 @@
 {
- "time": "2026-12-28 05:15 UTC",
+ "time": "2026-12-28 05:19 UTC",
  "tasks": [
   [
-   "mv_slime",
+   "mv_slime2",
    "완료",
    8
   ],
   [
-   "mv_rat",
+   "mv_rat2",
    "완료",
    8
   ],
   [
-   "mv_bat",
-   "완료",
-   8
-  ],
-  [
-   "mv_skel",
-   "완료",
-   8
-  ],
-  [
-   "mv_shroom",
+   "mv_bat2",
    "완료",
    8
   ]
@@ -36,12 +26,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 19147.0,
+   "generations": 19126.0,
    "total": 20000.0
   }
  },
- "before": 19160.0,
- "after": 19147.0,
- "used": 13.0,
- "result": "끝. 남은 횟수 19147.0, 사용 13.0"
+ "before": 19135.0,
+ "after": 19126.0,
+ "used": 9.0,
+ "result": "끝. 남은 횟수 19126.0, 사용 9.0"
 }
