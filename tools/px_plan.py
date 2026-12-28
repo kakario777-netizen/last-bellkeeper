@@ -95,6 +95,10 @@ flash("A_주인공후보","try_f24",HERO2,24); flash("A_주인공후보","try_f3
 add("A_주인공후보","try_s24","char","/create-character-with-4-directions",dict(description=CUTE+HERO2,image_size=dict(width=24,height=24),view="low top-down",outline="single color black outline",shading="basic shading",detail="low detail",proportions=dict(type="preset",name="chibi")),1)
 for n,d,tp in MON5: flash("B_몬스터5","mf_"+n,d+". Standing still facing the viewer. Exactly one creature, centered.",32,tp)
 for n,d,tp in MON5: v3("C_몬스터5v3","mv_"+n,d+". Standing still facing the viewer. Exactly one creature, centered.",32,tp)
+SM=" It is a small creature, only about 20 pixels wide, with a lot of empty space around it, feet near the bottom of the canvas. Exactly one creature, centered, facing the viewer."
+v3("D_몬스터다시","mv_slime2","a simple blob of mint-green jelly shaped like a water drop with a flat bottom resting on the floor. The blob has absolutely nothing sticking out: smooth round outline only. Two big dot eyes, tiny smile, glossy highlight."+SM,32,"cat")
+v3("D_몬스터다시","mv_rat2","chubby little grey-brown dungeon mouse on four short legs, big round pink ears, thin pink tail, grumpy eyes, two front teeth."+SM,32,"cat")
+v3("D_몬스터다시","mv_bat2","tiny fluffy round violet bat flying in the air with both wide leathery wings spread out to the sides, big yellow eyes, one tiny fang, small pointed ears, no legs visible."+SM,32)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict
