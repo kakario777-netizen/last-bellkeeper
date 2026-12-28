@@ -70,6 +70,14 @@ run = json.load(open(f"{HERE}/run.json")); plan = json.load(open(f"{HERE}/plan.j
 start = left(); log["before"] = start; print("남은 횟수:", start)
 if start is None: finish("키가 맞지 않거나 접속이 안 됩니다.")
 if not run["batches"]: finish("확인만 했습니다. 생성 없음.")
+if run.get("fetch_tiles"):   # 이미 만든 타일을 다시 받기(횟수 안 씀)
+    L = req("GET", "/tiles-pro?limit=30"); json.dump(L, open(f"{OUT}/_tiles_list.json", "w"), ensure_ascii=False, indent=1)
+    for x in L.get("tiles") or []:
+        i = x.get("id") or x.get("tile_id")
+        if run["fetch_tiles"] not in json.dumps(x, ensure_ascii=False): continue
+        g = req("GET", f"/tiles-pro/{i}"); c = 0
+        for k, u in (g.get("storage_urls") or {}).items(): c += png(u, f"{OUT}/tl_{i[:8]}/{str(k).split('_')[-1]}.png")
+        log["tasks"].append([f"tl_{i[:8]}", c, str(x)[:160], [str(v)[:80] for v in g][:12]])
 todo = [t for t in plan["tasks"] if t["batch"] in run["batches"] and (t["name"] in run.get("redo", []) or not os.path.exists(f"{OUT}/{t['name']}/done.json"))]
 if sum(t["est"] for t in todo) > run["max_spend"]: finish(f"예상 {sum(t['est'] for t in todo)}회가 한도 {run['max_spend']}회를 넘어 시작하지 않음")
 def one(t):
@@ -99,7 +107,7 @@ def one(t):
     elif t["kind"] == "tiles":
         i = r.get("tile_id") or (last or {}).get("tile_id") or ((last or {}).get("last_response") or {}).get("tile_id")
         g = req("GET", f"/tiles-pro/{i}")
-        for k, x in enumerate(g.get("tiles") or []): saved += png(x, f"{OUT}/{n}/{x.get('index', k)}.png")
+        for k, u in (g.get("storage_urls") or {}).items(): saved += png(u, f"{OUT}/{n}/{str(k).split('_')[-1]}.png")
         if not saved: print(str(r)[:300], str(g)[:300])
     else: saved += png(find(last) or find(r), f"{OUT}/{n}/img.png")
     log["tasks"].append([n, "완료" if ok and saved else "실패", saved])
