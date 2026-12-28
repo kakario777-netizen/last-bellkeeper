@@ -1,33 +1,5 @@
-# 새 배경 -> art/bg. 등불 둘레는 밝게, 구석은 어둡게(층진 빛으로 도트 느낌 유지)
+# 이야기 배경 -> art/bg. 344x144, 픽셀랩 generate-image-v2 로 뽑은 그림을 그대로 쓴다(규격 글은 px_plan.py 의 SPEC2, SC3)
 from PIL import Image
-import math
-O='pixellab/out/bg2_'
-SRC=dict(guild=('guild_250_2',.62,[(60,42,62),(152,42,62),(214,42,62),(276,42,62),(226,96,46),(160,128,120)],(1.10,.98,.80)),
- inn=('inn_160_2',.66,[(226,82,60),(160,66,44),(160,118,54)],(1.06,.98,.92)),
- town=('town_250_2',.80,[(66,72,46),(110,30,40),(236,72,46),(302,74,40),(86,56,46)],(1.10,1.0,.88)),
- market=('market_170_2',.80,[(56,70,70),(160,70,70),(264,70,70)],(1.06,1.0,.92)),
- smith=('smith_170_2',.55,[(228,84,110),(228,110,80)],(1.18,.98,.78)),
- train=('train_250_1',.74,[(240,56,120),(160,120,90)],(1.10,.96,.86)),
- shallow=('shallow_250_2',.55,[(92,58,72),(232,58,72)],(1.14,1.0,.84)),
- rain=('rain_250_2',.62,[(160,54,60),(20,80,44),(120,80,40),(186,80,40),(300,80,44)],(1.10,1.0,.88)),
- shrine=('shrine_170_2',.72,[(104,80,54),(214,80,54),(160,60,70)],(1.12,1.0,.88)),
- tavern=('tavern_250_1',.62,[(160,86,96),(52,36,46),(262,40,50),(160,120,90)],(1.12,1.0,.82)),
- forest=('forest_170_1',.76,[(160,60,130),(60,110,70),(260,110,70)],(1.04,1.04,.94)),
- campnight=('campnight_170_2',.70,[(160,108,100),(261,20,60)],(1.12,1.0,.84)),
- gate=('gate_170_2',.58,[(96,62,56),(224,62,56),(160,124,90)],(1.12,1.0,.86)),
- cliff=('cliff_250_2',.66,[(90,100,110)],(.98,.98,1.08)),
- tomb=('tomb_170_1',.62,[(146,82,54),(202,82,54),(174,110,96)],(1.02,.92,1.14)),
- dawn=('dawn_170_1',.90,[(200,60,170),(160,110,150)],(1.08,1.0,.92)),
- store=('store_170_1',.56,[(172,50,96),(200,104,70)],(1.14,1.0,.82)),
- bridge=('bridge_170_2',.68,[(44,36,64),(270,36,64),(150,110,110)],(.92,1.0,1.12)),
- shields=('shields_170_1',.58,[(214,50,72),(284,50,72),(180,112,80)],(1.14,.98,.84)),
- ritual=('ritual_170_1',.60,[(196,118,86),(194,50,46)],(1.04,.90,1.16)),
- exit=('exit_170_1',.60,[(210,40,100),(210,112,96)],(1.12,1.0,.88)),
- deep=('deep_250_2',.60,[(160,122,150)],(.98,.96,1.08)))
-for n,(f,base,L,tint) in SRC.items():
-    im=Image.open(O+f+'/img.png').convert('RGB'); px=im.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            l=max([max(0,1-math.hypot(x-a,(y-b)*1.15)/r) for a,b,r in L]); l=min(1,round((l**.8)*7+((x+y)%2)*.35)/7)
-            k=base+(1.12-base)*l; r,g,b=px[x,y]; t=[1+(c-1)*l for c in tint]; px[x,y]=tuple(min(255,int(v*k*t[i])) for i,v in enumerate((r,g,b)))
-    im.save(f'art/bg/{n}.png'); print(n,im.size)
+SRC=dict(town='town2_2',guild='guild_1',market='market_2',smith='smith_1',train='train_2',shallow='shallow_2',rain='rain_2',inn='inn_1',shrine='shrine_1',tavern='tavern_2',forest='forest_2',campnight='campnight_2',
+ gate='gate_2',deep='deep_1',cliff='cliff_1',tomb='tomb_2',dawn='dawn_2',store='store_2',bridge='bridge_1',shields='shields_1',ritual='ritual_1',exit='exit_2')
+for n,f in SRC.items(): im=Image.open(f'pixellab/out/bg3_{f}/img.png').convert('RGB'); assert im.size==(344,144); im.save(f'art/bg/{n}.png')

@@ -41,7 +41,7 @@ for n in('wisp','frog','snail','acorn','ghost','mimic','shaman','knight'):
             S.paste(c,(k*32,r*32))
     S.save(DST+'m_'+n+'.png'); chars['m_'+n]=dict(w=32,h=32,foot=B[3]+(1 if n in('wisp','ghost') else 0),cx=16,top=B[1],a=dict(idle=[0,3]))
 os.makedirs('art/bg',exist_ok=True)
-for k,n in dict(town=2,guild=1,tavern=2,inn=1,market=1,smith=2,train=1,shrine=2,forest=1,gate=2,shallow=1,campnight=1,deep=2,cliff=2,tomb=2,rain=1).items():
+for k,n in {} and dict(town=2,guild=1,tavern=2,inn=1,market=1,smith=2,train=1,shrine=2,forest=1,gate=2,shallow=1,campnight=1,deep=2,cliff=2,tomb=2,rain=1).items():
     im=rd(f'{O}bg_{n and k}_{n}/img.png').convert('RGB'); px=im.load()
     g=im.convert('L'); w,h=im.size  # 위아래에 딸려 온 검은 띠를 잘라 낸다
     rows=[y for y in range(h) if max(g.crop((0,y,w,y+1)).getdata())>34]
@@ -52,7 +52,7 @@ for k,n in dict(town=2,guild=1,tavern=2,inn=1,market=1,smith=2,train=1,shrine=2,
     
     if k in('guild','inn','deep'): continue # tools/bg_pack.py 에서 새로 만듦
     im.save(f'art/bg/{k}.png'); print(k,im.size)
-Image.open(O+'dawn_1/img.png').convert('RGB').save('art/bg/dawn.png')
+
 # 동작: 48x48 칸, 가로 = 숨쉬기 3 + 걷기 4 + 공격 4 (+ 주인공 마법 4), 세로 = 앞 뒤 옆. 8장 중 고른 번호
 E4=[1,3,5,7]
 PICK=dict(
