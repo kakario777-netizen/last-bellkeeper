@@ -5460,6 +5460,114 @@
     "no_background": true,
     "seed": 142
    }
+  },
+  {
+   "batch": "K_아이콘다시",
+   "name": "f_i_def2_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game inventory icon, pixel art object, solid 1px black outline, few flat bright colors, no face, no eyes, filling the canvas, no background, no text: medieval knight heater shield, flat top and pointed bottom, blue field with a yellow cross, silver rim",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 91
+   }
+  },
+  {
+   "batch": "K_아이콘다시",
+   "name": "f_i_def2_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game inventory icon, pixel art object, solid 1px black outline, few flat bright colors, no face, no eyes, filling the canvas, no background, no text: medieval knight heater shield, flat top and pointed bottom, blue field with a yellow cross, silver rim",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 182
+   }
+  },
+  {
+   "batch": "K_아이콘다시",
+   "name": "f_i_def2_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game inventory icon, pixel art object, solid 1px black outline, few flat bright colors, no face, no eyes, filling the canvas, no background, no text: medieval knight heater shield, flat top and pointed bottom, blue field with a yellow cross, silver rim",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 273
+   }
+  },
+  {
+   "batch": "K_아이콘다시",
+   "name": "f_i_weak2_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game inventory icon, pixel art object, solid 1px black outline, few flat bright colors, no face, no eyes, filling the canvas, no background, no text: purple downward pointing arrow",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 91
+   }
+  },
+  {
+   "batch": "K_아이콘다시",
+   "name": "f_i_weak2_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game inventory icon, pixel art object, solid 1px black outline, few flat bright colors, no face, no eyes, filling the canvas, no background, no text: purple downward pointing arrow",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 182
+   }
+  },
+  {
+   "batch": "K_아이콘다시",
+   "name": "f_i_weak2_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game inventory icon, pixel art object, solid 1px black outline, few flat bright colors, no face, no eyes, filling the canvas, no background, no text: purple downward pointing arrow",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 273
+   }
   }
  ]
 }

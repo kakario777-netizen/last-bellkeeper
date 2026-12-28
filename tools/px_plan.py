@@ -145,6 +145,8 @@ IC2=[("i_fire","orange fireball"),("i_frost","pale blue snowflake"),("i_smash","
 ("i_atk","short iron sword, diagonal"),("i_def","small blue round shield"),("i_poison","green poison droplet"),("i_weak","broken grey sword"),("i_dark","dark crescent moon"),("i_soul","pale blue little ghost flame"),("i_foot","brown leather boot")]
 for n,d in IC2:
     for sd in (1,2): add("J_물건2",f"f_{n}_{sd}","img","/create-image-pixen",dict(description="tiny game icon, cute pixel art, solid 1px black outline, few flat bright colors, very simple bold shape filling the canvas, no background, no text: "+d,image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*71),1)
+for n,d in [("i_def2","medieval knight heater shield, flat top and pointed bottom, blue field with a yellow cross, silver rim"),("i_weak2","purple downward pointing arrow")]:
+    for sd in (1,2,3): add("K_아이콘다시",f"f_{n}_{sd}","img","/create-image-pixen",dict(description="tiny game inventory icon, pixel art object, solid 1px black outline, few flat bright colors, no face, no eyes, filling the canvas, no background, no text: "+d,image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*91),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict
