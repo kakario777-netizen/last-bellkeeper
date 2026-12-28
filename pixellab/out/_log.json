@@ -1,348 +1,63 @@
 {
- "time": "2026-12-28 09:12 UTC",
+ "time": "2026-12-28 09:17 UTC",
  "tasks": [
   [
-   "c_hero_atk_south",
+   "c_archer_atk_north_3",
    "완료",
    9
   ],
   [
-   "c_hero_walk_north",
+   "c_thief_atk_north_11",
    "완료",
    9
   ],
   [
-   "c_hero_walk_west",
+   "c_hero_atk_north_11",
    "완료",
    9
   ],
   [
-   "c_hero_atk_north",
+   "c_thief_atk_north_3",
    "완료",
    9
   ],
   [
-   "c_hero_walk_south",
+   "c_hero_atk_north_3",
    "완료",
    9
   ],
   [
-   "c_hero_atk_west",
+   "c_archer_atk_north_11",
    "완료",
    9
   ],
   [
-   "c_hero_cast_south",
+   "c_mage_atk_north_3",
    "완료",
    9
   ],
   [
-   "c_hero_cast_west",
+   "c_guard_atk_north_11",
    "완료",
    9
   ],
   [
-   "c_slime_walk_south",
+   "c_guard_atk_north_3",
    "완료",
    9
   ],
   [
-   "c_hero_cast_north",
+   "c_mage_atk_north_11",
    "완료",
    9
   ],
   [
-   "c_slime_walk_north",
+   "c_leader_atk_north_11",
    "완료",
    9
   ],
   [
-   "c_slime_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_slime_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_slime_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_slime_atk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_rat_walk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_rat_walk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_rat_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_rat_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_rat_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_rat_atk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_bat_walk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_bat_walk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_bat_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_bat_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_bat_atk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_skel_walk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_bat_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_skel_walk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_skel_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_skel_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_skel_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_skel_atk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_shroom_walk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_shroom_walk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_shroom_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_shroom_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_shroom_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_shroom_atk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_thief_walk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_thief_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_thief_walk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_thief_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_thief_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_thief_atk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_archer_walk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_archer_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_archer_walk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_archer_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_archer_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_archer_atk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_guard_walk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_guard_walk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_guard_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_guard_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_guard_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_guard_atk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_mage_walk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_mage_walk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_mage_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_mage_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_mage_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_leader_walk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_mage_atk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_leader_walk_west",
-   "완료",
-   9
-  ],
-  [
-   "c_leader_walk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_leader_atk_south",
-   "완료",
-   9
-  ],
-  [
-   "c_leader_atk_north",
-   "완료",
-   9
-  ],
-  [
-   "c_leader_atk_west",
+   "c_leader_atk_north_3",
    "완료",
    9
   ]
@@ -356,12 +71,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 17411.0,
+   "generations": 17395.0,
    "total": 20000.0
   }
  },
- "before": 17492.0,
- "after": 17411.0,
- "used": 81.0,
- "result": "끝. 남은 횟수 17411.0, 사용 81.0"
+ "before": 17408.0,
+ "after": 17395.0,
+ "used": 13.0,
+ "result": "끝. 남은 횟수 17395.0, 사용 13.0"
 }
