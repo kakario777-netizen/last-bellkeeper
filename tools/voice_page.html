@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>던전 목소리 대본</title>
+<meta name="claude:search" content="픽셀 던전 게임의 인물별 목소리 설정과 한국어 대사 목록. 인물을 고르면 성격, 목소리 만들기 영어 프롬프트, 연기 태그가 붙은 대사가 나오고 줄마다 복사 버튼과 완료 표시가 있다. 어두운 던전 색의 성우 대본, 보이스 스크립트 페이지.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17131f;--p:#241e30;--ink:#efe6d2;--dim:#b3a7bf;--g:#f0b54e;--v:#b98cff;--l:#3b3249}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum","Noto Sans KR",sans-serif;overflow-x:clip}
+h1,h2,b,button{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400}
+.w{max-width:980px;margin:auto;padding:0 16px}
+button{font-size:16px;min-height:44px;padding:0 16px;border:1px solid var(--l);border-radius:4px;background:#322a42;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+button.ok{background:var(--g);color:#231806;border-color:var(--g)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:28px 0 14px}h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:0}header p{margin:8px 0 0;color:var(--dim)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--l)}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:980px;margin:auto}
+#tabs button{flex:none;padding:4px 10px 4px 4px;display:flex;align-items:center;gap:8px;background:none}
+#tabs img{width:40px;height:40px;image-rendering:pixelated;background:#322a42;border-radius:3px}
+#tabs small{color:var(--dim);font-size:13px}#tabs [aria-selected=true]{background:#3d3352;border-color:var(--g)}
+</style>
+<header class="w"><h1>던전 목소리 대본</h1><p id="sum"></p></header>
+<nav><div id="tabs" role="tablist" aria-label="인물"></div></nav>
+<style>
+#who{display:grid;grid-template-columns:144px minmax(0,1fr);gap:20px;padding-top:24px;align-items:start}
+#who>img{width:144px;height:144px;image-rendering:pixelated;background:var(--p);border-radius:6px;padding:12px}
+h2{font-size:30px;line-height:1.15;margin:0}#who p{margin:6px 0}#who span{color:var(--g)}
+#pr{grid-column:1/-1;background:var(--p);border-radius:6px;padding:14px 16px}#pr p{margin:4px 0 12px;font-size:15px;color:#ddd2e8}
+ol{list-style:none;margin:24px 0 60px;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-top:1px solid var(--l);align-items:center}
+li small{grid-column:1/-1;color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:0 14px}
+li p{margin:0;font-size:18px;line-height:1.5}li i{font-style:normal;color:var(--v);font-size:15px}
+li div{display:flex;gap:6px}li.d p{opacity:.45}li.d .c{border-color:var(--g);color:var(--g)}
+@media(max-width:560px){#who{grid-template-columns:88px minmax(0,1fr);gap:14px}#who>img{width:88px;height:88px;padding:6px}li{grid-template-columns:minmax(0,1fr)}li div button{flex:1}}
+</style>
+<main class="w"><section id="who"></section><ol id="list"></ol></main>
+<script>
+{const D=/*DATA*/;
+const $=i=>document.getElementById(i),K='dungeon-voice';let S={d:{},w:'me'};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},n=o=>o.l.filter(x=>S.d[x.id]).length;
+const copy=async(t,b)=>{const o=b.textContent;let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'복사됨':'길게 눌러 복사';b.classList.toggle('ok',!!ok);setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1300)};
+const tabs=()=>{$('tabs').innerHTML=D.map(o=>`<button role="tab" id="t-${o.k}" data-k="${o.k}" aria-selected="${o.k==S.w}"><img src="${o.pic}" alt="">${o.name.split(' ')[0]}<small>${n(o)}/${o.l.length}</small></button>`).join('');const a=D.reduce((s,o)=>s+o.l.length,0);$('sum').textContent=`${D.length}명, 대사 ${a}줄. 끝낸 줄 ${D.reduce((s,o)=>s+n(o),0)}줄`};
+const show=()=>{const o=D.find(x=>x.k==S.w)||D[0];$('who').innerHTML=`<img src="${o.pic}" alt="${o.name}"><div><h2>${o.name}</h2><p>${o.age}</p><p><span>성격</span> ${o.per}</p><p><span>목소리</span> ${o.snd}</p></div><div id="pr"><b>보이스 디자인 프롬프트</b><p>${o.pr}</p><button id="cp">프롬프트 복사</button></div>`;$('cp').onclick=e=>copy(o.pr,e.target);
+$('list').innerHTML=o.l.map((x,i)=>`<li class="${S.d[x.id]?'d':''}"><small><span>${x.w}</span><span>${x.id}</span></small><p>${x.t?`<i>${x.t}</i> `:''}${x.s}</p><div><button data-c="${i}">복사</button><button class="c" data-d="${x.id}" aria-pressed="${!!S.d[x.id]}">${S.d[x.id]?'완료':'완료 표시'}</button></div></li>`).join('')};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.w=b.dataset.k;save();const x=$('tabs').scrollLeft;tabs();$('tabs').scrollLeft=x;show();if(scrollY>$('who').offsetTop)scrollTo(0,$('who').offsetTop-70)}};
+$('list').onclick=e=>{const b=e.target,o=D.find(x=>x.k==S.w)||D[0];if(b.dataset.c){const x=o.l[b.dataset.c];copy((x.t+' '+x.s).trim(),b)}else if(b.dataset.d){const i=b.dataset.d;S.d[i]?delete S.d[i]:S.d[i]=1;save();const x=$('tabs').scrollLeft;tabs();$('tabs').scrollLeft=x;show()}};
+tabs();show()}
+</script></body></html>

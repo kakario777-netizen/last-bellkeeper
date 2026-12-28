@@ -49,6 +49,8 @@ for k,n in dict(town=2,guild=1,tavern=2,inn=1,market=1,smith=2,train=1,shrine=2,
     if k=='forest':  # 팻말의 엉터리 글자를 지운다
         d=ImageDraw.Draw(im); c=im.getpixel((226,59)); d.rectangle((225,58,254,66),fill=c); d.rectangle((225,68,254,74),fill=c)
         for x in(230,241,249): d.line((x,61,x+4,61),fill=(112,72,66)); d.line((x-3,71,x+2,71),fill=(112,72,66))
+    
+    if k in('guild','inn','deep'): continue # tools/bg_pack.py 에서 새로 만듦
     im.save(f'art/bg/{k}.png'); print(k,im.size)
 Image.open(O+'dawn_1/img.png').convert('RGB').save('art/bg/dawn.png')
 # 동작: 48x48 칸, 가로 = 숨쉬기 3 + 걷기 4 + 공격 4 (+ 주인공 마법 4), 세로 = 앞 뒤 옆. 8장 중 고른 번호

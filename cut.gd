@@ -3,7 +3,7 @@ extends RefCounted
 const S := preload("res://story.gd")
 const CPS := 16.0      # 1초에 찍히는 글자
 const HOLD := 1.48     # 다 찍힌 뒤 머무는 시간
-const BASE := {"inn": 7, "smith": 11, "market": 14, "tavern": 10, "shallow": 9, "rain": 12} # 배경마다 발 디딜 높이
+const BASE := {"smith": 11, "market": 14, "tavern": 10, "shallow": 9, "rain": 12} # 배경마다 발 디딜 높이
 var m                  # main.gd
 var id := ""; var l := []; var i := 0; var t := 0.0; var after := Callable()
 var bg := ""; var bt := 9.0; var a := {}; var o := []; var li := []; var fx := ""; var ft := 9.0; var total := 0.0
@@ -13,11 +13,15 @@ func start(n: String, cb: Callable) -> void:
 	id = n; l = S.SCENE[n]; i = -1; after = cb; bg = ""; a = {}; o = []; li = []; fx = ""; next()
 func on() -> bool: return id != ""
 func full() -> bool: return bg != ""
-func dur() -> float: return l[i][1].length() / CPS + HOLD + (float(l[i][2].get("w", 0)) if l[i].size() > 2 else 0.0)
+func dur() -> float: return maxf(l[i][1].length() / CPS + HOLD, vl + .7) + (float(l[i][2].get("w", 0)) if l[i].size() > 2 else 0.0)
+var vl := 0.0 # 지금 줄의 목소리 길이. voice/<장면>_<세 자리 번호>.mp3(.ogg)가 있으면 저절로 읽는다
+func say() -> void:
+	vl = m.snd.speak("" if i >= l.size() else "%s_%03d" % [id, i])
 func next() -> void:
 	for n in a.keys(): if a[n].f == "X": a.erase(n)
 	i += 1; t = 0
 	if i >= l.size(): end(); return
+	say()
 	var c: Dictionary = l[i][2] if l[i].size() > 2 else {}
 	if c.has("bg"): bg = c.bg; bt = 0; a = {}; o = []; li = []
 	if c.has("o"): o = c.o
@@ -28,7 +32,7 @@ func next() -> void:
 		if not a.has(n): a[n] = {x=float(v[0]), y=float(v[1]), mv=false}
 		a[n].merge({tx=float(v[0]), ty=float(v[1]), d=v[2], f=f, at=0.0}, true)
 func end() -> void:
-	var cb := after; id = ""; bg = ""; cb.call()
+	m.snd.speak(""); var cb := after; id = ""; bg = ""; cb.call()
 func step(dt: float) -> void:
 	if not on(): return
 	t += dt; bt += dt; ft += dt; total += dt

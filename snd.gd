@@ -27,6 +27,16 @@ func voice(kind: String, die := false, boss := false) -> void:
 	var g: String = ("d_" if die else "v_") + VOICE.get(kind, kind)
 	if boss: play("d_boss" if die else "v_boss")
 	if N.has(g): play(g, 0.0, .8 if boss else 1.0)
+var mouth: AudioStreamPlayer
+func speak(n: String) -> float: # 대사 읽기. 돌려주는 값은 길이(초)
+	if mouth: mouth.stop()
+	if n == "" or not on.sfx: return 0.0
+	for e in [".ogg", ".mp3"]:
+		var f: String = "res://voice/" + n + e
+		if ResourceLoader.exists(f):
+			if mouth == null: mouth = AudioStreamPlayer.new(); add_child(mouth)
+			mouth.stream = load(f); mouth.play(); return mouth.stream.get_length()
+	return 0.0
 func bed(want: Dictionary) -> void: # {a_wind: 1.0, ...} 만 남기고 스르르 바꾼다
 	for n in want:
 		if lay.has(n) or not on.sfx: continue

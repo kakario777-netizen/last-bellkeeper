@@ -20,6 +20,13 @@ func until(seedn: int, cond: Callable, lim := 3000) -> bool:
 func find(cond: Callable) -> void:
 	for sd in range(1, 60): if until(sd, cond): return
 	print("못 찾음")
+func bgs() -> void: # 새로 만든 배경 장면만
+	var c = m.cutx; m.set_mode("story"); c.start("intro", func(): pass); m.scr = "scene"
+	for k in c.l.size():
+		var last: bool = k == c.l.size() - 1
+		if c.bg in ["guild", "inn", "deep"]: c.t = c.dur() - 1.0; for n in c.a: c.a[n].x = c.a[n].tx; c.a[n].y = c.a[n].ty
+		if c.bg in ["guild", "inn", "deep"]: c.bt = 2; c.ft = 2; await snap("anim_bg_%03d_%s" % [k, c.bg])
+		if not last: c.next()
 func story() -> void: # 인트로 모든 줄을 한 장씩 + 스토리 화면들
 	var c = m.cutx; m.set_mode("story"); m.scr = "scene"
 	for n in ["intro", "first_death", "ending"]:
@@ -87,6 +94,7 @@ func run() -> void:
 	m.md = m.meta
 	if "stouch" in OS.get_cmdline_user_args(): await story_touch(); await ending(); quit(); return
 	if "new" in OS.get_cmdline_user_args(): await news(); quit(); return
+	if "bgs" in OS.get_cmdline_user_args(): await bgs(); quit(); return
 	if "only" in OS.get_cmdline_user_args(): await story(); quit(); return
 	await snap("01_title")
 	m.scr = "altar"; await snap("02_altar"); m.scr = "help"; await snap("03_help")
