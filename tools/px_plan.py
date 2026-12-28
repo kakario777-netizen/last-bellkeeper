@@ -161,6 +161,30 @@ for n,d in P5:
 for n,d,z in [("idol","tall ancient dark stone statue of a hooded faceless figure holding out both cupped hands, cracked, faint violet glow in the hands",32),("ring","one thick black iron ring with a glowing violet gem, game item icon",24)]:
     for sd in (1,2,3): add("M_석상반지",f"f_{n}_{sd}","img","/create-image-pixen",dict(description=FR+d,image_size=dict(width=z,height=z),outline="single color black outline",detail="low detail",view="side",no_background=True,seed=sd*61),1)
 for sd in (1,2,3): add("N_바깥",f"dawn_{sd}","img","/create-image-pixflux",dict(description="wide pixel art landscape at first dawn seen from the mouth of a dungeon, soft pale orange horizon, dark blue sky with last stars, misty pine forest hills silhouettes, narrow path going down, quiet and lonely mood, muted colors, no people, no text",image_size=dict(width=256,height=112),view="side",outline="lineless",shading="medium shading",detail="medium detail",seed=sd*17),1)
+# --- 인트로 배경(12-28): 일본 판타지 만화풍 마을과 길드
+BGS=("wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, "
+ "the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. ")
+BG=[("town","medieval fantasy town main street at early morning, timber-framed houses with orange roofs, hanging shop signs without letters, stone road, distant castle"),
+("guild","inside of an adventurer guild hall, long wooden reception counter, big quest board covered with paper notes on the wall, hanging lanterns, wooden beams, banners"),
+("tavern","inside of a fantasy tavern at night, wooden tables with beer mugs, barrels, fireplace, warm lantern light in a dark room"),
+("inn","tiny shabby attic inn room at night, narrow bed, small window with moonlight, one candle on a small desk, old backpack, wooden floor"),
+("market","fantasy town market street at noon, colorful cloth stalls with fruits and potions, crates, stone road"),
+("smith","inside of a blacksmith shop, glowing forge, anvil, swords and shields hanging on a dark brick wall"),
+("train","training yard behind a town wall at sunset, straw training dummies, wooden swords on a rack, long shadows, orange sky"),
+("shrine","small quiet Japanese shrine on a hill at dusk, red torii gate, stone lanterns, stone steps, cedar trees"),
+("forest","path through a deep misty forest in the morning, tall cedar trees, light rays, wooden signpost without letters"),
+("gate","huge ancient dungeon entrance in a cliff, round stone arch, stairs going down into black darkness, two torches, dead trees, cloudy evening"),
+("shallow","shallow dungeon corridor with mossy blue-grey brick walls, two wall torches, puddles, stone floor"),
+("campnight","small camp in a night forest, starry sky, tents, dark trees, stone ring for a campfire"),
+("deep","huge deep dungeon cavern hall, broken giant pillars, dark violet mist, very dark, ancient ruins, cracked stone floor"),
+("cliff","edge of a bottomless chasm inside a dark cave, broken stone bridge, blue-black darkness, very dark"),
+("tomb","hidden ancient underground shrine chamber, very dark, cracked round altar floor, broken arches, faint violet light from above"),
+("rain","dark alley of a medieval town at night in heavy rain, wet stone road, one dim window light, puddles")]
+for n,d in BG:
+    for sd in (1,2): add("O_인트로배경",f"bg_{n}_{sd}","img","/create-image-pixflux",dict(description=BGS+d,image_size=dict(width=320,height=144),view="side",outline="lineless",shading="medium shading",detail="medium detail",seed=sd*29),1)
+NPC=("cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, no dithering, no background, no shadow. ")
+for n,d in [("recep","young woman guild receptionist, light brown short bob hair, white blouse, dark green vest with a small ribbon, long skirt, gentle face"),("smithy","stocky old blacksmith man, bald head, big grey beard, brown leather apron, thick arms"),("vet","old veteran adventurer man, grey messy hair, eye patch, worn brown coat, holding a wooden beer mug")]:
+    for sd in (1,2): v3("P_마을사람",f"p_{n}_{sd}",d,32); T[-1]["body"]["description"]=NPC+d+". Standing still facing the viewer. Exactly one character, centered."; T[-1]["body"]["seed"]=sd*131
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict

@@ -6039,6 +6039,734 @@
     "detail": "medium detail",
     "seed": 51
    }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_town_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. medieval fantasy town main street at early morning, timber-framed houses with orange roofs, hanging shop signs without letters, stone road, distant castle",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_town_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. medieval fantasy town main street at early morning, timber-framed houses with orange roofs, hanging shop signs without letters, stone road, distant castle",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_guild_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. inside of an adventurer guild hall, long wooden reception counter, big quest board covered with paper notes on the wall, hanging lanterns, wooden beams, banners",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_guild_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. inside of an adventurer guild hall, long wooden reception counter, big quest board covered with paper notes on the wall, hanging lanterns, wooden beams, banners",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_tavern_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. inside of a fantasy tavern at night, wooden tables with beer mugs, barrels, fireplace, warm lantern light in a dark room",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_tavern_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. inside of a fantasy tavern at night, wooden tables with beer mugs, barrels, fireplace, warm lantern light in a dark room",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_inn_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. tiny shabby attic inn room at night, narrow bed, small window with moonlight, one candle on a small desk, old backpack, wooden floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_inn_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. tiny shabby attic inn room at night, narrow bed, small window with moonlight, one candle on a small desk, old backpack, wooden floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_market_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. fantasy town market street at noon, colorful cloth stalls with fruits and potions, crates, stone road",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_market_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. fantasy town market street at noon, colorful cloth stalls with fruits and potions, crates, stone road",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_smith_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. inside of a blacksmith shop, glowing forge, anvil, swords and shields hanging on a dark brick wall",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_smith_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. inside of a blacksmith shop, glowing forge, anvil, swords and shields hanging on a dark brick wall",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_train_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. training yard behind a town wall at sunset, straw training dummies, wooden swords on a rack, long shadows, orange sky",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_train_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. training yard behind a town wall at sunset, straw training dummies, wooden swords on a rack, long shadows, orange sky",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_shrine_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. small quiet Japanese shrine on a hill at dusk, red torii gate, stone lanterns, stone steps, cedar trees",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_shrine_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. small quiet Japanese shrine on a hill at dusk, red torii gate, stone lanterns, stone steps, cedar trees",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_forest_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. path through a deep misty forest in the morning, tall cedar trees, light rays, wooden signpost without letters",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_forest_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. path through a deep misty forest in the morning, tall cedar trees, light rays, wooden signpost without letters",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_gate_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. huge ancient dungeon entrance in a cliff, round stone arch, stairs going down into black darkness, two torches, dead trees, cloudy evening",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_gate_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. huge ancient dungeon entrance in a cliff, round stone arch, stairs going down into black darkness, two torches, dead trees, cloudy evening",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_shallow_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. shallow dungeon corridor with mossy blue-grey brick walls, two wall torches, puddles, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_shallow_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. shallow dungeon corridor with mossy blue-grey brick walls, two wall torches, puddles, stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_campnight_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. small camp in a night forest, starry sky, tents, dark trees, stone ring for a campfire",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_campnight_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. small camp in a night forest, starry sky, tents, dark trees, stone ring for a campfire",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_deep_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. huge deep dungeon cavern hall, broken giant pillars, dark violet mist, very dark, ancient ruins, cracked stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_deep_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. huge deep dungeon cavern hall, broken giant pillars, dark violet mist, very dark, ancient ruins, cracked stone floor",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_cliff_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. edge of a bottomless chasm inside a dark cave, broken stone bridge, blue-black darkness, very dark",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_cliff_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. edge of a bottomless chasm inside a dark cave, broken stone bridge, blue-black darkness, very dark",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_tomb_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. hidden ancient underground shrine chamber, very dark, cracked round altar floor, broken arches, faint violet light from above",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_tomb_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. hidden ancient underground shrine chamber, very dark, cracked round altar floor, broken arches, faint violet light from above",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_rain_1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. dark alley of a medieval town at night in heavy rain, wet stone road, one dim window light, puddles",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 29
+   }
+  },
+  {
+   "batch": "O_인트로배경",
+   "name": "bg_rain_2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "wide pixel art background for a Japanese fantasy manga RPG cutscene, cozy isekai adventurer town style, low-resolution chunky pixels, muted moody colors, dim light, soft shadows, eye-level side view, the lower third is empty flat ground for characters to stand on, no people, no characters, no text, no letters, no user interface. dark alley of a medieval town at night in heavy rain, wet stone road, one dim window light, puddles",
+    "image_size": {
+     "width": 320,
+     "height": 144
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "seed": 58
+   }
+  },
+  {
+   "batch": "P_마을사람",
+   "name": "p_recep_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, no dithering, no background, no shadow. young woman guild receptionist, light brown short bob hair, white blouse, dark green vest with a small ribbon, long skirt, gentle face. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_recep_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 131
+   }
+  },
+  {
+   "batch": "P_마을사람",
+   "name": "p_recep_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, no dithering, no background, no shadow. young woman guild receptionist, light brown short bob hair, white blouse, dark green vest with a small ribbon, long skirt, gentle face. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_recep_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 262
+   }
+  },
+  {
+   "batch": "P_마을사람",
+   "name": "p_smithy_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, no dithering, no background, no shadow. stocky old blacksmith man, bald head, big grey beard, brown leather apron, thick arms. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_smithy_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 131
+   }
+  },
+  {
+   "batch": "P_마을사람",
+   "name": "p_smithy_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, no dithering, no background, no shadow. stocky old blacksmith man, bald head, big grey beard, brown leather apron, thick arms. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_smithy_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 262
+   }
+  },
+  {
+   "batch": "P_마을사람",
+   "name": "p_vet_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, no dithering, no background, no shadow. old veteran adventurer man, grey messy hair, eye patch, worn brown coat, holding a wooden beer mug. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_vet_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 131
+   }
+  },
+  {
+   "batch": "P_마을사람",
+   "name": "p_vet_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, no dithering, no background, no shadow. old veteran adventurer man, grey messy hair, eye patch, worn brown coat, holding a wooden beer mug. Standing still facing the viewer. Exactly one character, centered.",
+    "name": "p_vet_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 262
+   }
   }
  ]
 }
