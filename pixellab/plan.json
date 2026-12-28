@@ -2537,6 +2537,100 @@
     "outline": "single color black outline",
     "detail": "low detail"
    }
+  },
+  {
+   "batch": "E_주인공표정",
+   "name": "hero_n11",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round cute face. Expression: tense and serious, NOT smiling, mouth is just one tiny closed flat dark pixel line, slightly worried eyebrows, big dark eyes. Teal scarf, worn cream shirt, brown trousers, small brown shoes, small orange-brown leather backpack. Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.",
+    "name": "hero_n11",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 11
+   }
+  },
+  {
+   "batch": "E_주인공표정",
+   "name": "hero_n22",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round cute face. Expression: tense and serious, NOT smiling, mouth is just one tiny closed flat dark pixel line, slightly worried eyebrows, big dark eyes. Teal scarf, worn cream shirt, brown trousers, small brown shoes, small orange-brown leather backpack. Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.",
+    "name": "hero_n22",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 22
+   }
+  },
+  {
+   "batch": "E_주인공표정",
+   "name": "hero_n33",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round cute face. Expression: tense and serious, NOT smiling, mouth is just one tiny closed flat dark pixel line, slightly worried eyebrows, big dark eyes. Teal scarf, worn cream shirt, brown trousers, small brown shoes, small orange-brown leather backpack. Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.",
+    "name": "hero_n33",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 33
+   }
+  },
+  {
+   "batch": "E_주인공표정",
+   "name": "hero_n44",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round cute face. Expression: tense and serious, NOT smiling, mouth is just one tiny closed flat dark pixel line, slightly worried eyebrows, big dark eyes. Teal scarf, worn cream shirt, brown trousers, small brown shoes, small orange-brown leather backpack. Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.",
+    "name": "hero_n44",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 44
+   }
+  },
+  {
+   "batch": "E_주인공표정",
+   "name": "hero_edit",
+   "kind": "state",
+   "path": "/create-character-state",
+   "est": 25,
+   "body": {
+    "edit_description": "Change only the mouth: closed, one tiny flat dark line, serious and nervous, no smile, no open mouth. Keep everything else exactly the same.",
+    "state_name": "serious",
+    "no_background": true,
+    "use_color_palette_from_reference": true
+   },
+   "char": "try_v32"
   }
  ]
 }

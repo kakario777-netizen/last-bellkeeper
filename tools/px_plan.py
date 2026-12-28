@@ -99,6 +99,12 @@ SM=" It is a small creature, only about 20 pixels wide, with a lot of empty spac
 v3("D_몬스터다시","mv_slime2","a simple blob of mint-green jelly shaped like a water drop with a flat bottom resting on the floor. The blob has absolutely nothing sticking out: smooth round outline only. Two big dot eyes, tiny smile, glossy highlight."+SM,32,"cat")
 v3("D_몬스터다시","mv_rat2","chubby little grey-brown dungeon mouse on four short legs, big round pink ears, thin pink tail, grumpy eyes, two front teeth."+SM,32,"cat")
 v3("D_몬스터다시","mv_bat2","tiny fluffy round violet bat flying in the air with both wide leathery wings spread out to the sides, big yellow eyes, one tiny fang, small pointed ears, no legs visible."+SM,32)
+HERO3=("young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round cute face. Expression: tense and serious, NOT smiling, "
+ "mouth is just one tiny closed flat dark pixel line, slightly worried eyebrows, big dark eyes. Teal scarf, worn cream shirt, brown trousers, small brown shoes, small orange-brown leather backpack. "
+ "Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.")
+for k in (11,22,33,44):
+    v3("E_주인공표정",f"hero_n{k}",HERO3,32); T[-1]["body"]["seed"]=k
+add("E_주인공표정","hero_edit","state","/create-character-state",dict(edit_description="Change only the mouth: closed, one tiny flat dark line, serious and nervous, no smile, no open mouth. Keep everything else exactly the same.",state_name="serious",no_background=True,use_color_palette_from_reference=True),25,char="try_v32")
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict
