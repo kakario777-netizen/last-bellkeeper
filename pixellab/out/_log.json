@@ -1,195 +1,350 @@
 {
- "time": "2026-12-28 07:37 UTC",
+ "time": "2026-12-28 09:12 UTC",
  "tasks": [
   [
-   "bg_guild_2",
+   "c_hero_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_town_1",
+   "c_hero_walk_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_town_2",
+   "c_hero_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_tavern_1",
+   "c_hero_atk_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_guild_1",
+   "c_hero_walk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_tavern_2",
+   "c_hero_atk_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_inn_2",
+   "c_hero_cast_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_smith_1",
+   "c_hero_cast_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_inn_1",
+   "c_slime_walk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_market_2",
+   "c_hero_cast_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_market_1",
+   "c_slime_walk_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_smith_2",
+   "c_slime_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_train_2",
+   "c_slime_atk_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_train_1",
+   "c_slime_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_shrine_2",
+   "c_slime_atk_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_forest_1",
+   "c_rat_walk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_shrine_1",
+   "c_rat_walk_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_gate_2",
+   "c_rat_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_forest_2",
+   "c_rat_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_shallow_1",
+   "c_rat_atk_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_shallow_2",
+   "c_rat_atk_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_gate_1",
+   "c_bat_walk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_campnight_2",
+   "c_bat_walk_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_deep_2",
+   "c_bat_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_campnight_1",
+   "c_bat_atk_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_deep_1",
+   "c_bat_atk_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_cliff_1",
+   "c_skel_walk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_tomb_1",
+   "c_bat_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_cliff_2",
+   "c_skel_walk_north",
    "완료",
-   1
+   9
   ],
   [
-   "bg_tomb_2",
+   "c_skel_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "bg_rain_1",
+   "c_skel_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "bg_rain_2",
+   "c_skel_atk_north",
    "완료",
-   1
+   9
   ],
   [
-   "p_smithy_2",
+   "c_skel_atk_west",
    "완료",
-   8
+   9
   ],
   [
-   "p_vet_1",
+   "c_shroom_walk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_recep_1",
+   "c_shroom_walk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_recep_2",
+   "c_shroom_atk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_smithy_1",
+   "c_shroom_atk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_vet_2",
+   "c_shroom_walk_west",
    "완료",
-   8
+   9
+  ],
+  [
+   "c_shroom_atk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_thief_walk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_thief_walk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_thief_walk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_thief_atk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_thief_atk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_thief_atk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_archer_walk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_archer_atk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_archer_walk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_archer_walk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_archer_atk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_archer_atk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_guard_walk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_guard_walk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_guard_walk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_guard_atk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_guard_atk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_guard_atk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_mage_walk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_mage_walk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_mage_walk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_mage_atk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_mage_atk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_leader_walk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_mage_atk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_leader_walk_west",
+   "완료",
+   9
+  ],
+  [
+   "c_leader_walk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_leader_atk_south",
+   "완료",
+   9
+  ],
+  [
+   "c_leader_atk_north",
+   "완료",
+   9
+  ],
+  [
+   "c_leader_atk_west",
+   "완료",
+   9
   ]
  ],
  "balance_raw": {
@@ -201,12 +356,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 17604.0,
+   "generations": 17411.0,
    "total": 20000.0
   }
  },
- "before": 17648.0,
- "after": 17604.0,
- "used": 44.0,
- "result": "끝. 남은 횟수 17604.0, 사용 44.0"
+ "before": 17492.0,
+ "after": 17411.0,
+ "used": 81.0,
+ "result": "끝. 남은 횟수 17411.0, 사용 81.0"
 }
