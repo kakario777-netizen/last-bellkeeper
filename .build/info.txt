@@ -1,11 +1,11 @@
-빌드 0.1.1
--rw-r--r-- 1 runner runner 37233258 Dec 28 16:59 build/dungeon-0.1.1.apk
-V3.0 Signer: certificate DN: CN=test
-V3.0 Signer: certificate SHA-256 digest: 1dd82d7d2f0273f932e47e54e137e5a596a70cfdaf24dd71f1c490b18f5a3a49
-package: name='com.kakario.dungeonsurvive' versionCode='1' versionName='0.1.1' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+빌드 0.1.2
+-rw-r--r-- 1 runner runner 52751304 Dec 28 17:18 build/dungeon-0.1.2.apk
+V3.0 Signer: certificate DN: CN=kakario, O=kakario, C=KR
+V3.0 Signer: certificate SHA-256 digest: ce1c2759e84876159a8d88f73ffa28b21c713447af5222a40a3905140ad79461
+package: name='com.kakario.dungeonsurvive' versionCode='2' versionName='0.1.2' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
 sdkVersion:'21'
 targetSdkVersion:'34'
 application-label:'던전에서 살아남는 법'
 native-code: 'arm64-v8a'
-안에 든 것: 목소리 106 / 소리 262 / 도구 0
-실행 1 · success · 릴리스 false
+안에 든 것: 목소리 106 / 소리 274 / 도구 0
+실행 2 · success · 릴리스 true
