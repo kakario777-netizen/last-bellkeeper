@@ -15519,6 +15519,274 @@
     "no_background": true,
     "seed": 212
    }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "f_dummy2_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one small old straw training dummy on one wooden post, bundled straw body tied with rope, round sack-cloth head without a face, very short wooden cross bar, slim narrow shape, patched and worn, no hat, no background, no shadow, no text",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 59
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "f_dummy2_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one small old straw training dummy on one wooden post, bundled straw body tied with rope, round sack-cloth head without a face, very short wooden cross bar, slim narrow shape, patched and worn, no hat, no background, no shadow, no text",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 118
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "f_dummy2_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one small old straw training dummy on one wooden post, bundled straw body tied with rope, round sack-cloth head without a face, very short wooden cross bar, slim narrow shape, patched and worn, no hat, no background, no shadow, no text",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 177
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "f_dummy2_4",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one small old straw training dummy on one wooden post, bundled straw body tied with rope, round sack-cloth head without a face, very short wooden cross bar, slim narrow shape, patched and worn, no hat, no background, no shadow, no text",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 236
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "f_dummy2_5",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one small old straw training dummy on one wooden post, bundled straw body tied with rope, round sack-cloth head without a face, very short wooden cross bar, slim narrow shape, patched and worn, no hat, no background, no shadow, no text",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 295
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "f_dummy2_6",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object, cute Japanese indie game style pixel art, straight front view, 1px dark outline, few flat colors with one shadow tone: one small old straw training dummy on one wooden post, bundled straw body tied with rope, round sack-cloth head without a face, very short wooden cross bar, slim narrow shape, patched and worn, no hat, no background, no shadow, no text",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 354
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "c_toast_hero_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_south.png"
+    },
+    "description": "lifts a wooden beer mug with foam up high in a happy toast, holds it up, then brings it to the mouth and drinks, then lowers it again. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "c_toast_hero_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_south.png"
+    },
+    "description": "lifts a wooden beer mug with foam up high in a happy toast, holds it up, then brings it to the mouth and drinks, then lowers it again. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack",
+    "initial_pose": "standing still",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "c_toast_thief_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_west.png"
+    },
+    "description": "lifts a wooden beer mug with foam up high in a happy toast, holds it up, then brings it to the mouth and drinks, then lowers it again. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "c_toast_thief_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_west.png"
+    },
+    "description": "lifts a wooden beer mug with foam up high in a happy toast, holds it up, then brings it to the mouth and drinks, then lowers it again. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger",
+    "initial_pose": "standing still",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "c_toast_guard_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_west.png"
+    },
+    "description": "lifts a wooden beer mug with foam up high in a happy toast, holds it up, then brings it to the mouth and drinks, then lowers it again. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "c_toast_guard_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_west.png"
+    },
+    "description": "lifts a wooden beer mug with foam up high in a happy toast, holds it up, then brings it to the mouth and drinks, then lowers it again. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield",
+    "initial_pose": "standing still",
+    "seed": 17
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "c_toast_archer_5",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_west.png"
+    },
+    "description": "lifts a wooden beer mug with foam up high in a happy toast, holds it up, then brings it to the mouth and drinks, then lowers it again. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still",
+    "seed": 5
+   }
+  },
+  {
+   "batch": "BE_허수아비",
+   "name": "c_toast_archer_17",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_west.png"
+    },
+    "description": "lifts a wooden beer mug with foam up high in a happy toast, holds it up, then brings it to the mouth and drinks, then lowers it again. Same size, same colors, crisp pixel art, no effects, no shadow.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow",
+    "initial_pose": "standing still",
+    "seed": 17
+   }
   }
  ]
 }
