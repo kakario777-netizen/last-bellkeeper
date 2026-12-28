@@ -1,0 +1,2230 @@
+{
+ "tasks": [
+  {
+   "batch": "1_주인공기본",
+   "name": "hero_a0w0",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. young bell keeper, slightly big head, messy dark brown hair #4a3226, light tan skin #d2a07a, serious small dark eyes, slim build. Bare chest and bare arms, ragged brown cloth trousers #5b4636, rope belt, bare feet. Both hands are empty. His back is bare skin. Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "2_주인공모습",
+   "name": "hero_a0w1",
+   "kind": "state",
+   "path": "/create-character-state",
+   "est": 10,
+   "body": {
+    "edit_description": "He holds one short plain iron sword in his right hand, blade pointing down beside his leg. Keep the same face, hair, body size, pose and pixel style.",
+    "state_name": "hero_a0w1",
+    "no_background": true,
+    "use_color_palette_from_reference": false
+   },
+   "char": "hero_a0w0"
+  },
+  {
+   "batch": "2_주인공모습",
+   "name": "hero_a1w0",
+   "kind": "state",
+   "path": "/create-character-state",
+   "est": 10,
+   "body": {
+    "edit_description": "He now wears a dark brown studded leather vest, leather bracers and brown boots. Hands are empty. Keep the same face, hair, body size, pose and pixel style.",
+    "state_name": "hero_a1w0",
+    "no_background": true,
+    "use_color_palette_from_reference": false
+   },
+   "char": "hero_a0w0"
+  },
+  {
+   "batch": "2_주인공모습",
+   "name": "hero_a1w1",
+   "kind": "state",
+   "path": "/create-character-state",
+   "est": 10,
+   "body": {
+    "edit_description": "He holds one short plain iron sword in his right hand, blade pointing down beside his leg. Keep the same face, hair, body size, pose and pixel style.",
+    "state_name": "hero_a1w1",
+    "no_background": true,
+    "use_color_palette_from_reference": false
+   },
+   "char": "hero_a1w0"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a0w0__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a0w0"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a0w0__walk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "walking in place, small quick steps",
+    "animation_name": "walk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a0w0"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a0w0__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "quick straight punch forward: pulls the fist back, punches, holds, returns",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a0w0"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a0w0__cast",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "casting a spell: raises both hands above the head, then thrusts both open palms forward",
+    "animation_name": "cast",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a0w0"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a0w1__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a0w1"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a0w1__walk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "walking in place, small quick steps",
+    "animation_name": "walk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a0w1"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a0w1__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "quick overhead sword chop forward: raises the sword, swings down hard, holds, returns",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a0w1"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a0w1__cast",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "casting a spell: raises both hands above the head, then thrusts both open palms forward",
+    "animation_name": "cast",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a0w1"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a1w0__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a1w0"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a1w0__walk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "walking in place, small quick steps",
+    "animation_name": "walk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a1w0"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a1w0__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "quick straight punch forward: pulls the fist back, punches, holds, returns",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a1w0"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a1w0__cast",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "casting a spell: raises both hands above the head, then thrusts both open palms forward",
+    "animation_name": "cast",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a1w0"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a1w1__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a1w1"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a1w1__walk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "walking in place, small quick steps",
+    "animation_name": "walk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a1w1"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a1w1__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "quick overhead sword chop forward: raises the sword, swings down hard, holds, returns",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a1w1"
+  },
+  {
+   "batch": "3_주인공동작",
+   "name": "hero_a1w1__cast",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "casting a spell: raises both hands above the head, then thrusts both open palms forward",
+    "animation_name": "cast",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "hero_a1w1"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_rat",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. starving giant rat, dirty grey-brown fur #6e5a50, long pink tail, red eyes, low body on four legs Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "template_id": "cat"
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_rat__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_rat"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_rat__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "lunges forward and bites",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_rat"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_skel",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. skeleton soldier, yellowish bones #d8d2c0, hollow black eye sockets with red dots, torn loincloth, empty hands Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_skel__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_skel"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_skel__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "slashes forward with one bony claw hand",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_skel"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_bat",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. vampire bat hovering at chest height, wide dark purple wings #5a3f66 spread, red eyes, tiny fangs Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_bat__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "flapping its wings, hovering in place",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_bat"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_bat__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "dives forward and bites",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_bat"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_zomb",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. rotting zombie, sickly green skin #7f9466, torn dark grey clothes, one arm hanging lower, slouched Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_zomb__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_zomb"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_zomb__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "swings both arms forward to grab",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_zomb"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_wolf",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. shadow wolf, dark blue-grey fur #565a6c, black mane, red eyes, lean body on four legs Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "template_id": "dog"
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_wolf__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_wolf"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_wolf__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "leaps forward and bites",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_wolf"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_spid",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. giant grave spider, black-violet hairy body #4b3a48, red mark on the abdomen, eight legs, many red eyes Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_spid__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_spid"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_spid__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "rears up and stabs forward with its front legs",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_spid"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_wraith",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. floating wraith, pale blue-grey torn hood and cloak #6f86a8, black empty face with two pale blue eyes, no legs, ragged hem Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_wraith__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "floating in place, cloak swaying",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_wraith"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_wraith__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "sweeps a long sleeve forward",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_wraith"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_knight",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. fallen knight in dull steel plate armor #848a9a, closed helmet with a red glowing slit, short red plume, one broad sword held in the right hand Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_knight__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_knight"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_knight__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "heavy overhead sword chop forward",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_knight"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_priest",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. heretic priest in a long dark red hooded robe #7c2430, black hidden face with red eyes, gold cross pendant on the chest, empty hands Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_priest__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_priest"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_priest__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "thrusts one hand forward and casts dark magic",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_priest"
+  },
+  {
+   "batch": "4_몬스터기본",
+   "name": "m_imp",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. ember demon, dark red skin #9c3b28, two curved yellow horns, glowing orange belly, small claws, short stocky body Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_imp__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_imp"
+  },
+  {
+   "batch": "5_몬스터동작",
+   "name": "m_imp__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "throws a small fireball forward",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_imp"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss0",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. skeletal grave king, gold crown, purple cape #4a3a5e, gold breastplate, big and broad Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "heroic"
+    }
+   }
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss0__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss0"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss0__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "huge two-handed smash forward",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss0"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss1",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. forest-devouring king, wooden antler crown, body of twisted dark roots and moss #3c5038, glowing yellow eyes, big and broad Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "heroic"
+    }
+   }
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss1__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss1"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss1__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "huge two-handed smash forward",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss1"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss2",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. bone king, crown of ribs, armor made of piled bones #d0c8b0 over a brown shroud, big and broad Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "heroic"
+    }
+   }
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss2__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss2"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss2__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "huge two-handed smash forward",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss2"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss3",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. frost king, tall crown of ice shards, blue frozen armor #3a587a, pale blue beard, big and broad Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "heroic"
+    }
+   }
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss3__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss3"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss3__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "huge two-handed smash forward",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss3"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss4",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. ash king, crown of glowing embers, charred black-red armor #6a2a22 with orange cracks, big and broad Exactly one creature, centered. Head and body point the same way, relaxed symmetrical stance, standing still.",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "proportions": {
+     "type": "preset",
+     "name": "heroic"
+    }
+   }
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss4__idle",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "breathing slowly in place, chest and shoulders rise and sink by one pixel, feet do not move",
+    "animation_name": "idle",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss4"
+  },
+  {
+   "batch": "6_보스",
+   "name": "m_boss4__atk",
+   "kind": "anim",
+   "path": "/animate-character",
+   "est": 3,
+   "body": {
+    "mode": "pixminimax",
+    "action_description": "huge two-handed smash forward",
+    "animation_name": "atk",
+    "frame_count": 4,
+    "keep_first_frame": true,
+    "directions": [
+     "south",
+     "north",
+     "west"
+    ]
+   },
+   "char": "m_boss4"
+  },
+  {
+   "batch": "7_배경",
+   "name": "floor0",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "seamless top-down ground texture, worn grey-brown cobblestone path, small uneven stones, thin dark gaps, a little moss. Even brightness everywhere, no objects, no border, low-resolution chunky pixels, muted dark colors",
+    "image_size": {
+     "width": 96,
+     "height": 96
+    },
+    "view": "high top-down",
+    "outline": "lineless",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop0a",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. weathered grey round-top tombstone with a small cross carved in it. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 32,
+     "height": 40
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop0b",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. old grey stone cross on a small base. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 32,
+     "height": 40
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop0c",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. small bare dead tree, thin twisted branches. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "floor1",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "seamless top-down ground texture, dark brown packed dirt path, a few small pebbles and roots. Even brightness everywhere, no objects, no border, low-resolution chunky pixels, muted dark colors",
+    "image_size": {
+     "width": 96,
+     "height": 96
+    },
+    "view": "high top-down",
+    "outline": "lineless",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop1a",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. dark green pointed fir tree. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 48,
+     "height": 56
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop1b",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. rotten dark olive round-crown tree, thick trunk. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 48,
+     "height": 56
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop1c",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. broken tree stump with mushrooms. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "floor2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "seamless top-down ground texture, cold grey-violet square stone floor tiles, chipped corners, thin dark gaps. Even brightness everywhere, no objects, no border, low-resolution chunky pixels, muted dark colors",
+    "image_size": {
+     "width": 96,
+     "height": 96
+    },
+    "view": "high top-down",
+    "outline": "lineless",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop2a",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. broken grey-violet stone pillar. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 32,
+     "height": 48
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop2b",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. pile of old skulls and bones. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop2c",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. tall iron candle stand with three lit candles. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 32,
+     "height": 48
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "floor3",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "seamless top-down ground texture, frozen blue-grey ground, thin ice cracks, scattered snow specks. Even brightness everywhere, no objects, no border, low-resolution chunky pixels, muted dark colors",
+    "image_size": {
+     "width": 96,
+     "height": 96
+    },
+    "view": "high top-down",
+    "outline": "lineless",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop3a",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. cluster of pale blue ice spikes. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 32,
+     "height": 40
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop3b",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. snow-covered grey boulder. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 40,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop3c",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. dead frozen reeds and a small icy bush. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "floor4",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "seamless top-down ground texture, dark burnt ash ground with a few thin glowing orange cracks. Even brightness everywhere, no objects, no border, low-resolution chunky pixels, muted dark colors",
+    "image_size": {
+     "width": 96,
+     "height": 96
+    },
+    "view": "high top-down",
+    "outline": "lineless",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop4a",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. charred black-brown jagged rock with faint ember glow. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 40,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop4b",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. burnt leafless black tree. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "prop4c",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. broken burnt wall corner of dark bricks. One object only, its base sits at the bottom center.",
+    "image_size": {
+     "width": 40,
+     "height": 40
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "7_배경",
+   "name": "wall2",
+   "kind": "img",
+   "path": "/create-image-pixflux",
+   "est": 1,
+   "body": {
+    "description": "front face of a cold grey-violet dungeon brick wall, seamless horizontally, lighter worn top edge, darker toward the bottom, low-resolution chunky pixels",
+    "image_size": {
+     "width": 96,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "lineless",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_chest",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. closed old wooden chest with brass bands and lock, front facing. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_chest_open",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. the same kind of old wooden chest with brass bands, lid open, empty dark inside. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_shrine",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. small grey stone idol statue on a pedestal, glowing teal gem in its chest. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_coin",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. small pile of three gold coins. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_potion",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. small round glass bottle of red potion with a cork. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_scroll",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. rolled parchment scroll with a red wax seal. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_altar",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. stone altar stained with dried blood, two lit candles on top. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_corpse",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. skeleton of a dead pilgrim lying on its side in a grey-brown cloak. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_well",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. round dark stone well with a small wooden roof and rope. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_crow",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. black crow sitting on a short wooden post. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_coffin",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. closed wooden coffin standing upright, nailed shut, brass cross. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_mush",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. one big purple mushroom with pale dots. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_gamble",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. small wooden table with a skull, dice and coins on it. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_shop",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. mysterious hooded merchant in a dark violet cloak sitting behind a small wooden counter with bottles. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_cage",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. rusty iron cage with a ragged prisoner inside. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_gate",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. tall grey stone arch with a big golden bell hanging inside. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "8_물건",
+   "name": "o_fire0",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. small campfire with stones around it, orange flames. One object only.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "low top-down",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_fire",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: fireball. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_frost",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: ice snowflake crystal. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_smash",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: heavy iron war hammer. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_bolt",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: yellow lightning bolt. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_heal",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: red heart. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_time",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: brass hourglass. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_blink",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: violet swirling portal. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_atk",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: iron sword, diagonal. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_def",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: blue steel shield with a gold emblem. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_poison",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: green skull. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_weak",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: violet broken sword. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_dark",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: pale eye wrapped in darkness. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "9_아이콘",
+   "name": "o_i_soul",
+   "kind": "img",
+   "path": "/map-objects",
+   "est": 1,
+   "body": {
+    "description": "dark medieval fantasy roguelike game sprite, low-resolution chunky readable pixels, limited muted palette of about 16 colors, 1px near-black outline #0b0910, light from the top-left with one darker shade on the right side, clean flat clusters, no dithering, no text, no ground, no shadow. game skill icon: pale blue soul flame. Simple bold shape that fills most of the canvas, readable at tiny size.",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "view": "side",
+    "outline": "single color outline",
+    "shading": "basic shading",
+    "detail": "low detail"
+   }
+  }
+ ]
+}

@@ -3,7 +3,9 @@ extends Node2D
 const Sim := preload("res://sim.gd")
 const D := preload("res://data.gd")
 const A := preload("res://art_index.gd")
+const PX := preload("res://px_index.gd")
 const T16 := 16
+const PS := 2.0 / 3.0   # 새 그림 24점 = 한 칸(16)
 const INK := Color("e8e0cc"); const DIM := Color("8c8494"); const GOLD := Color("e6b450"); const RED := Color("e4574a"); const GRN := Color("8fc26a"); const BLU := Color("6fa0e0")
 const COL := {"w": INK, "y": GOLD, "r": RED, "g": GRN}
 var f9: FontFile; var f11: FontFile
@@ -33,6 +35,8 @@ func _ready() -> void:
 	for f in [f9, f11]:
 		f.antialiasing = TextServer.FONT_ANTIALIASING_NONE; f.hinting = TextServer.HINTING_NONE; f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
 	for n in ["hero", "mons", "boss", "tiles", "objs", "light", "light_s"]: tx[n] = load("res://art/%s.png" % n)
+	for n in PX.CHARS: tx["c_" + n] = load("res://art/px/%s.png" % n)
+	for n in PX.IMG: tx["p_" + n] = load("res://art/px/%s.png" % n)
 	var fi := FileAccess.open("user://meta.dat", FileAccess.READ)
 	if fi: meta.merge(fi.get_var(), true)
 	var sa := DisplayServer.get_display_safe_area()
@@ -241,7 +245,14 @@ func btn(r: Rect2, n: String, v = null, on := true) -> void:
 func tbtn(r: Rect2, t: String, n: String, v = null, on := true) -> void:
 	btn(r, n, v, on); txt(r.get_center().x, r.position.y + (r.size.y - 11) / 2 , t, INK if on else DIM, 1)
 func obj(n: String, p: Vector2, mod := Color.WHITE) -> void:
+	if pimg("o_" + n, p + Vector2(8, 8), .5, mod, false): return
 	var i: int = A.OBJ[n]; draw_texture_rect_region(tx.objs, Rect2(p.round(), Vector2(16, 16)), Rect2(i % 10 * 16, i / 10 * 16, 16, 16), mod)
+func pimg(n: String, p: Vector2, sc := PS, mod := Color.WHITE, foot := true) -> bool: # 새 그림이 있으면 그린다. foot: p 가 발밑 가운데
+	if not PX.IMG.has(n): return false
+	var z := Vector2(PX.IMG[n][0], PX.IMG[n][1]) * sc
+	draw_texture_rect(tx["p_" + n], Rect2((p - Vector2(z.x / 2, z.y if foot else z.y / 2)).round(), z), false, mod); return true
+func wobj(n: String, p: Vector2, mod := Color.WHITE) -> void: # 길 위의 물건
+	if not pimg("o_" + n, p + Vector2(8, 15), PS, mod): obj(n, p, mod)
 func bar(r: Rect2, k: float, c: Color) -> void:
 	draw_rect(r, Color("050409")); draw_rect(r.grow(-1), Color("241e2a"))
 	var w := roundf((r.size.x - 2) * clampf(k, 0, 1))
@@ -274,9 +285,11 @@ func d_world() -> void:
 			if fl: col = rnd % 4 if z != 4 or rnd % 7 == 0 else rnd % 2 * 2
 			else: col = (7 + rnd % 2) if s.grid[i + 256] == 1 else (4 + (rnd % 2 if rnd % 9 else 2))
 			var p := off + Vector2(x, y) * T16
-			draw_texture_rect_region(tx.tiles, Rect2(p, Vector2(16, 16)), Rect2(col * 16, z * 16, 16, 16))
+			if not d_tile(fl, x, y, z, rnd, i, p): draw_texture_rect_region(tx.tiles, Rect2(p, Vector2(16, 16)), Rect2(col * 16, z * 16, 16, 16))
 			if fl and s.grid[i - 256] != 1: draw_rect(Rect2(p, Vector2(16, 3)), Color(0, 0, 0, .35))
 			if s.grid[i] == 2: obj("crack", p)
+	for y in range(maxi(1, hy - ny), mini(254, hy + ny)):
+		for x in range(maxi(1, hx - nx), mini(254, hx + nx)): d_prop(x, y, off)
 	for y in range(hy - ny, hy + ny):
 		for x in range(hx - nx, hx + nx):
 			var o: Dictionary = s.objs.get(s.ix(x, y), {})
@@ -299,20 +312,40 @@ func d_world() -> void:
 	if view_hp < s.p.mhp * .3:
 		var a := .25 + .15 * sin(clock * 5)
 		for i in 4: draw_rect(Rect2(Vector2(i * 2, i * 2), VS - Vector2(i * 4, i * 4)), Color(.8, .05, .05, a * (1 - i * .25)), false, 2)
+const BG := ["2b362f", "1f3022", "1d1a24", "25323f", "211417"]
+func d_tile(fl: bool, x: int, y: int, z: int, rnd: int, i: int, p: Vector2) -> bool:
+	if not PX.IMG.has("floor%d" % z): return false
+	if fl: draw_texture_rect_region(tx["p_floor%d" % z], Rect2(p, Vector2(16, 16)), Rect2(x % 4 * 24, y % 4 * 24, 24, 24)); return true
+	draw_rect(Rect2(p, Vector2(16, 16)), Color(BG[z]).lightened(.03 * (rnd % 3)))
+	if z == 2 and s.grid[i + 256] == 1 and PX.IMG.has("wall2"): draw_texture_rect_region(tx.p_wall2, Rect2(p, Vector2(16, 16)), Rect2(x % 4 * 24, 4, 24, 24))
+	return true
+func d_prop(x: int, y: int, off: Vector2) -> void: # 길 옆 나무·비석: 칸보다 커서 윗줄부터 겹쳐 그린다
+	var i: int = s.ix(x, y); var z: int = s.zone[i]
+	if z > 4 or s.grid[i] != 0 or not PX.IMG.has("floor%d" % z): return
+	var rnd := (x * 73856093 ^ y * 19349663) >> 3 & 255
+	if z == 2 and (s.grid[i + 256] == 1 or rnd % 5): return
+	for t in 3: # 길을 가리지 않는 것만 고른다
+		var n := "prop%d%s" % [z, ["a", "b", "c"][(rnd + t) % 3]]
+		if not PX.IMG.has(n): continue
+		var w: float = PX.IMG[n][0] * PS; var h: float = PX.IMG[n][1] * PS
+		if h > 18 and s.grid[i - 256] != 0: continue
+		if h > 34 and y > 1 and s.grid[i - 512] != 0: continue
+		if w > 19 and (s.grid[i - 1] != 0 or s.grid[i + 1] != 0): continue
+		pimg(n, off + Vector2(x, y) * T16 + Vector2(8, 15)); return
 func d_obj(o: Dictionary, p: Vector2) -> void:
 	match o.k:
 		"trap":
 			if not o.seen: return
 			if o.s == "spike":
-				obj("spike1" if s.spike_up(o) else "spike0", p)
+				wobj("spike1" if s.spike_up(o) else "spike0", p)
 				if s.spike_up(o, s.turn + 1) and fmod(clock, .5) < .3: draw_rect(Rect2(p + Vector2(1, 1), Vector2(14, 14)), Color(RED, .8), false, 1)
-			else: obj("trap_on" if o.get("done", false) else "trap", p)
-			if not o.get("done", false) and o.s != "spike" : obj("trap", p, Color(3, 1, 1))
-		"chest": obj("chest_open" if o.get("open", false) else "chest", p)
-		"shrine": obj("shrine_off" if o.get("done", false) else "shrine", p)
-		"event": obj(o.s if o.s != "fire" else "fire%d" % (int(clock * 5) % 2), p)
-		"coin", "potion": obj(o.k, p + Vector2(0, roundf(sin(clock * 4))))
-		_: obj(o.k, p)
+			else: wobj("trap_on" if o.get("done", false) else "trap", p)
+			if not o.get("done", false) and o.s != "spike" : wobj("trap", p, Color(3, 1, 1))
+		"chest": wobj("chest_open" if o.get("open", false) else "chest", p)
+		"shrine": wobj("shrine_off" if o.get("done", false) else "shrine", p)
+		"event": wobj(o.s if o.s != "fire" else "fire%d" % (int(clock * 5) % 2), p)
+		"coin", "potion": wobj(o.k, p + Vector2(0, roundf(sin(clock * 4))))
+		_: wobj(o.k, p)
 func d_act(a: Dictionary, off: Vector2) -> void:
 	var p: Vector2 = off + a.p * T16
 	var el: float = clock - a.at
@@ -327,6 +360,7 @@ func d_act(a: Dictionary, off: Vector2) -> void:
 		if st < .09: mod = Color(5, 5, 5)
 	p = p.round()
 	draw_rect(Rect2(p + Vector2(3, 14), Vector2(10, 2)), Color(0, 0, 0, .4))
+	if d_px(a, p, el, mod): return
 	if a.k == "hero":
 		var d: int = mini(a.dir, 2); var f := int(clock * 3.2) % 4; f = 1 if f == 3 else f
 		if a.an == "move": f = 3 + int(el / .075) % 2
@@ -345,6 +379,28 @@ func d_act(a: Dictionary, off: Vector2) -> void:
 		var sr2 := Rect2(f2 * sz, r * sz, sz, sz)
 		if a.fl: sr2.size.x = -sz
 		draw_texture_rect_region(tx.boss if boss else tx.mons, Rect2(p - Vector2((sz - 16) / 2, sz - 18), Vector2(sz, sz)), sr2, mod)
+func hero_look() -> String: # 갑옷·무기에 맞는 모습, 아직 없으면 가까운 것
+	var ar := 1 if s.p.arm > 0 else 0; var we := 1 if s.p.wep > 0 else 0
+	for n in ["hero_a%dw%d" % [ar, we], "hero_a0w%d" % we, "hero_a0w0"]: if PX.CHARS.has(n): return n
+	return ""
+func d_px(a: Dictionary, p: Vector2, el: float, mod: Color) -> bool:
+	var n: String = hero_look() if a.k == "hero" else "m_" + str(a.k) + (str(int(a.z) % 5) if a.k == "boss" else "")
+	if not PX.CHARS.has(n): return false
+	var c: Dictionary = PX.CHARS[n]; var an: String = {"move": "walk", "idle": "idle", "atk": "atk", "cast": "cast"}[a.an]
+	if not c.a.has(an): an = "idle"
+	var k: int = c.a[an][1]; var f := 0
+	match an:
+		"idle": f = [0, 1, 2, 1][int(clock * 3.2 + a.p.x) % 4] % k if a.fz <= 0 else 0
+		"walk": f = int(clock / .09) % k
+		"atk": f = mini(k - 1, int(el / .08))
+		"cast": f = mini(k - 1, int(el / .1))
+	var d: int = a.dir
+	if a.k != "hero" and a.an != "atk": d = 0   # 몬스터는 서 있을 때 앞을 본다
+	var sr := Rect2((c.a[an][0] + f) * c.w, mini(d, 2) * c.h, c.w, c.h)
+	if d == 3: sr.size.x = -sr.size.x
+	var cx: float = c.cx if d != 3 else c.w - c.cx
+	draw_texture_rect_region(tx["c_" + n], Rect2(p + Vector2(8 - cx * PS, 15 - c.foot * PS), Vector2(c.w, c.h) * PS), sr, mod)
+	return true
 func px(p: Vector2, n: int, c: Color) -> void: draw_rect(Rect2(p.round(), Vector2(n, n)), c)
 func d_fx(f: Dictionary, off: Vector2) -> void:
 	var k: float = (clock - f.t) / .5
