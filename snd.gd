@@ -1,0 +1,53 @@
+extends Node
+# 소리: 효과음(sfx/), 바닥에 깔리는 소리(a_*), 배경음악(music/이름.ogg 또는 .mp3 가 있으면 저절로 나온다)
+const N := preload("res://sfx_index.gd").N
+const JIT := {"step": .10, "grass": .08, "swing": .08, "punch": .07, "blade": .07, "hurt": .06, "coin": .05, "tap": .04} # 칠 때마다 조금씩 다른 높이
+const GAP := {"boom": .5, "bolt": .3, "soft": .09, "alert": .25, "good": .3, "bad": .3, "equip": .3} # 한꺼번에 여럿이 나도 한 번만
+const VOICE := {"thief": "man", "archer": "man", "guard": "man", "mage": "man", "leader": "man"}
+var on := {sfx=true, bgm=true}
+var st := {}; var pool := []; var k := 0; var lastv := {}; var at := {}; var clock := 0.0
+var lay := {} # 겹쳐 흐르는 소리: 이름 -> [재생기, 목표 크기, 지금 크기]
+var song := ""; var log := [] # log 는 시험용
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if AudioServer.get_bus_effect_count(0) == 0: var lm := AudioEffectHardLimiter.new(); lm.ceiling_db = -1.5; AudioServer.add_bus_effect(0, lm) # 겹쳐도 깨지지 않게
+	for n in N: for i in N[n]: st["%s_%d" % [n, i]] = load("res://sfx/%s_%d.ogg" % [n, i])
+	for i in 14: var p := AudioStreamPlayer.new(); add_child(p); pool.append(p)
+func play(n: String, db := 0.0, pit := 1.0) -> void:
+	log.append(n)
+	if log.size() > 400: log = log.slice(200)
+	if not on.sfx or not N.has(n) or clock - at.get(n, -9.0) < GAP.get(n, .045): return
+	at[n] = clock
+	var i: int = randi() % N[n]
+	if N[n] > 1 and i == lastv.get(n, -1): i = (i + 1) % N[n]
+	lastv[n] = i
+	var p: AudioStreamPlayer = pool[k]; k = (k + 1) % pool.size()
+	p.stream = st["%s_%d" % [n, i]]; p.volume_db = db; var j: float = JIT.get(n, .04); p.pitch_scale = pit * randf_range(1 - j, 1 + j); p.play()
+func voice(kind: String, die := false, boss := false) -> void:
+	var g: String = ("d_" if die else "v_") + VOICE.get(kind, kind)
+	if boss: play("d_boss" if die else "v_boss")
+	if N.has(g): play(g, 0.0, .8 if boss else 1.0)
+func bed(want: Dictionary) -> void: # {a_wind: 1.0, ...} 만 남기고 스르르 바꾼다
+	for n in want:
+		if lay.has(n) or not on.sfx: continue
+		var s = load("res://sfx/%s.ogg" % n); s.loop = true
+		var p := AudioStreamPlayer.new(); add_child(p); p.stream = s; p.volume_db = -60; p.play(randf() * s.get_length() * .5); lay[n] = [p, 0.0, 0.0]
+	for n in lay: if n.begins_with("a_"): lay[n][1] = want.get(n, 0.0) if on.sfx else 0.0
+func path(n: String) -> String:
+	for e in [".ogg", ".mp3"]: if ResourceLoader.exists("res://music/" + n + e): return "res://music/" + n + e
+	return ""
+func music(n: String) -> void:
+	if not on.bgm: n = ""
+	if n == song: return
+	song = n; log.append("bgm:" + n)
+	for q in lay: if not q.begins_with("a_"): lay[q][1] = 0.0
+	if n == "" or path(n) == "": return
+	if not lay.has(n):
+		var s = load(path(n)); s.loop = not n in ["dead"]
+		var p := AudioStreamPlayer.new(); add_child(p); p.stream = s; p.volume_db = -60; p.play(); lay[n] = [p, 0.0, 0.0]
+	lay[n][1] = .5
+func _process(dt: float) -> void:
+	clock += dt
+	for n in lay.keys():
+		var l: Array = lay[n]; l[2] = move_toward(l[2], l[1], dt * (.6 if l[1] > l[2] else .45)); l[0].volume_db = linear_to_db(maxf(.0008, l[2]))
+		if l[1] == 0.0 and l[2] <= 0.0: l[0].queue_free(); lay.erase(n)

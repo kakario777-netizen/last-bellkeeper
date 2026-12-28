@@ -17,6 +17,7 @@ const STORY0 := {cred=0, pas={}, start="", best=0, deep=0, runs=0, slain=[], met
 var md := meta          # 지금 고른 모드의 기록
 var mode := "free"
 var cutx                # 이야기 장면
+var snd: Node           # 소리(snd.gd)
 var sure := ""
 var scr := "title"
 var hits := []         # [Rect2, 이름, 값]
@@ -58,6 +59,7 @@ func _ready() -> void:
 	if fi: meta.merge(fi.get_var(), true)
 	var st0 := STORY0.duplicate(true); st0.merge(meta.story, true); meta.story = st0
 	cutx = load("res://cut.gd").new(self)
+	snd = load("res://snd.gd").new(); add_child(snd); snd.on.sfx = not meta.get("nosfx", false); snd.on.bgm = not meta.get("nobgm", false)
 	var sa := DisplayServer.get_display_safe_area(); var ws := DisplayServer.window_get_size()
 	if OS.has_feature("mobile") and ws.x > 0:
 		var k: float = get_viewport_rect().size.x / float(ws.x)
@@ -102,6 +104,8 @@ func save_run() -> void:
 func has_run(k := "") -> bool: return FileAccess.file_exists(rf(k))
 func kill_run() -> void: if has_run(): DirAccess.remove_absolute(rf())
 func _notification(w: int) -> void:
+	if w == NOTIFICATION_APPLICATION_PAUSED: AudioServer.set_bus_mute(0, true)
+	if w == NOTIFICATION_APPLICATION_RESUMED: AudioServer.set_bus_mute(0, false)
 	if w in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_FOCUS_OUT]: save_run()
 	if w == NOTIFICATION_WM_GO_BACK_REQUEST and scr == "play" and not cutx.on(): pop = "" if pop != "" else "menu"
 
@@ -147,6 +151,8 @@ func play_events() -> void:
 	tl = []; tt = 0.0
 	if s.ev.any(func(e): return e.t == "floor"): # 다른 층으로 넘어갔다(계단, 구덩이)
 		for e in s.ev: if e.t == "say": add_log(e.s, COL[e.c])
+		if not s.ev.any(func(e): return e.t == "snd" and e.k == "fall"): snd.play("stairs")
+		else: snd.play("fall")
 		s.ev.clear(); tend = 0; sync(); flash = -.7; fxs = []; flo = []; trav = -1; held = -1; return
 	var base := 0.0; var par := 0.0
 	var DUR := {"atk": .17, "hit": .17, "miss": .15, "cast": .26, "shot": .16, "fx": .06, "die": .12, "warp": .2, "alert": .1, "spawn": .15, "flash": .05, "pull": .14, "hop": .12, "mheal": .1}
@@ -158,8 +164,51 @@ func play_events() -> void:
 	tend = maxf(base, par)
 	s.ev.clear()
 	for m in s.mons: if not act.has(m.id): var a := mact(m); a.hide = true; act[m.id] = a
+var swing := -9.0; var swing_big := false; var crits := false
+func sound(e: Dictionary, a: Dictionary) -> void: # 연출마다 어울리는 소리
+	var me: bool = e.get("who", 0) == 0
+	match e.t:
+		"snd": snd.play(e.k)
+		"move": if me: snd.play("step")
+		"atk":
+			if me: swing = clock; swing_big = e.get("big", false); snd.play("swing")
+			elif not a.is_empty() and snd.clock - snd.at.get("v_all", -9.0) > .8: snd.at["v_all"] = snd.clock; snd.voice(a.k, false, a.boss)
+		"hit":
+			if me: snd.play("hurt")
+			elif clock - swing < .3:
+				var w: int = s.p.wep; snd.play("crit" if e.crit else ("heavy" if swing_big or w in [3, 4] else ("punch" if w == 0 else "blade")))
+			else: snd.play("soft")
+		"miss": snd.play("miss")
+		"heal": if e.v >= 5: snd.play("heal")
+		"pick": snd.play("coin" if e.k == "coin" else "pick")
+		"die":
+			if me: snd.play("dead")
+			elif not a.is_empty(): snd.voice(a.k, true, a.boss)
+		"warp": snd.play("blink")
+		"hop": snd.play("v_wisp")
+		"spawn", "alert": if not a.is_empty(): snd.play("alert"); snd.voice(a.k, false, a.boss)
+		"mheal": snd.play("good", -4)
+		"night": snd.play("night")
+		"cast": snd.play("cast")
+		"shot": snd.play({"fire": "fire", "dark": "dark", "arrow": "arrow", "tongue": "tongue", "bomb": "throw"}.get(e.k, "cast"))
+		"fx": snd.play({"boom": "boom", "bolt": "bolt", "frost": "frost", "rock": "", "ring": "", "smoke": "", "chest": "chest", "shrine": "shrine", "level": "level", "leaf": "grass"}.get(e.k, ""))
+func ambience() -> void: # 지금 화면에 맞는 바닥 소리와 음악
+	var b := {}; var g := ""
+	if cutx.on() and cutx.full():
+		var c: String = cutx.bg; b = {"rain": {"a_rain": 1.0}, "campnight": {"a_fire": 1.0, "a_wind": .4}, "cliff": {"a_wind": 1.0}, "tomb": {"a_drops": .9}, "deep": {"a_deep": .8}, "gate": {"a_wind": .8}, "void": {"a_deep": 1.0}, "tavern": {"a_fire": .5}}.get(c, {})
+		g = {"town": "town", "guild": "town", "market": "town", "smith": "town", "train": "town", "shallow": "town", "forest": "town", "inn": "lonely", "rain": "lonely", "shrine": "lonely", "tavern": "tavern", "campnight": "tavern", "gate": "betray", "deep": "betray", "cliff": "betray", "tomb": "ring", "void": "ring", "dawn": "ending"}.get(c, snd.song)
+	elif scr == "play":
+		var dp: int = s.floor_no(); b = {"a_wind": .8, "a_drops": .7} if dp <= 4 else {"a_deep": .8, "a_drops": .5}
+		for i in s.objs: if s.objs[i].k == "event" and s.objs[i].s == "fire": var q: Vector2i = s.pos(i) - s.pv(); var d := q.length(); if d < 7: b.a_fire = 1 - d / 7.5
+		g = "dungeon1" if dp <= 4 else "dungeon2"
+		if s.mons.any(func(m): return (m.foe or m.boss) and m.st == "hunt" and s.sees(Vector2i(m.x, m.y))) or (snd.song == "boss" and s.mons.any(func(m): return (m.foe or m.boss) and m.st == "hunt")): g = "boss"
+		elif s.pend.get("k", "") == "shop": g = "shop"
+	elif scr == "dead": g = "dead" if not last.get("won", false) else "ending"
+	else: b = {"a_fire": .7, "a_wind": .5}; g = "title"
+	snd.bed(b); snd.music(g)
 func fire(e: Dictionary) -> void:
 	var a: Dictionary = act.get(e.get("who", 0), {})
+	sound(e, a)
 	match e.t:
 		"say": add_log(e.s, COL[e.c])
 		"move":
@@ -244,7 +293,7 @@ func _process(dt: float) -> void:
 			elif a.an == "cast" and clock - a.at > .32: a.an = "idle"
 	fxs = fxs.filter(func(f): return clock - f.t < .55)
 	flo = flo.filter(func(f): return clock - f.t < .8)
-	light(dt); queue_redraw(); ui.queue_redraw()
+	light(dt); ambience(); queue_redraw(); ui.queue_redraw()
 
 func go(d: int) -> void:
 	if anim() or s.busy() or pop != "": return
@@ -311,7 +360,10 @@ func _input(e: InputEvent) -> void:
 			held = k if e.pressed else -1
 			if e.pressed: want = ["dir", k]
 func tap(n: String, v) -> void:
+	if not n in ["dir", "none", "talk", "skill", "pot", "scr", "pick", "sfx", "pas", "sitem"]: snd.play("open" if n == "pop" and v != "" else ("page" if n in ["tab", "hpage"] else "tap"))
 	match n:
+		"sfx", "bgm":
+			snd.on[n] = not snd.on[n]; meta["no" + n] = not snd.on[n]; save_meta(); snd.song = "?"; snd.play("tap")
 		"dir": held = v; trav = -1; want = ["dir", v]
 		"mode": set_mode(v); scr = "mode"
 		"new":
@@ -336,14 +388,20 @@ func tap(n: String, v) -> void:
 		"giveup": s.dead = true; s.killer = "스스로 등불을 껐다"; finish()
 		"pick":
 			if anim() or clock - lock_t < .3: return
-			s.choose(v); play_events(); save_run()
+			var c0: int = s.p.coin; var sh: bool = s.pend.get("k", "") == "shop"
+			s.choose(v)
+			if sh and v != -1: snd.play("buy" if s.p.coin < c0 else "no")
+			else: snd.play("tap")
+			play_events(); save_run()
 		"tab": info_tab = v
 		"hpage": hpage = v
 		"pas":
 			var c: Array = D.PASSIVE[v].c; var l := int(md.pas.get(v, 0))
-			if l < c.size() and md.cred >= c[l]: md.cred -= c[l]; md.pas[v] = l + 1; save_meta()
+			if l < c.size() and md.cred >= c[l]: md.cred -= c[l]; md.pas[v] = l + 1; save_meta(); snd.play("level")
+			else: snd.play("no")
 		"sitem":
-			if md.start == "" and md.cred >= D.START[v].c: md.cred -= D.START[v].c; md.start = v; save_meta()
+			if md.start == "" and md.cred >= D.START[v].c: md.cred -= D.START[v].c; md.start = v; save_meta(); snd.play("equip")
+			else: snd.play("no")
 
 # ------------------------------------------------ 그리기 도구 (화면 글·틀은 그림과 같은 도트 크기: UV 좌표)
 const FN := {7: ["res://fonts/Galmuri7.ttf", 8, 7], 9: ["res://fonts/Galmuri9.ttf", 10, 9], 11: ["res://fonts/Galmuri11.ttf", 12, 10], 12: ["res://fonts/Galmuri11-Bold.ttf", 12, 10], 14: ["res://fonts/Galmuri14.ttf", 15, 13]}
@@ -842,10 +900,11 @@ func d_pop() -> void:
 				tbtn(Rect2(x, r.end.y - 41, 313, 29), "떠난다", "pick", -1)
 	elif pop == "map": d_map()
 	elif pop == "menu":
-		var r := win(236, 164, "잠시 멈춤", true)
+		var r := win(236, 194, "잠시 멈춤", true)
 		txt(UV.x / 2, r.position.y + 22, "%d턴째 · 지금 끝나면 %s %d" % [s.turn, cn(), s.credit()], W.dim, 1, 9)
 		var y := r.position.y + 42
 		for a in [["계속하기", "pop", "", true], ["저장하고 나가기", "title", true, false], ["이번 판 포기하기", "giveup", null, false]]: tbtn(Rect2(r.position.x + 14, y, 208, 32), a[0], a[1], a[2], true, a[3]); y += 36
+		sbtn(Rect2(r.position.x + 14, y, 102, 28), "sfx"); sbtn(Rect2(r.position.x + 120, y, 102, 28), "bgm")
 	elif pop == "info": d_info()
 func d_map() -> void:
 	var r := win(470, 222, "", true); var q := Rect2(r.position + Vector2(12, 12), Vector2(312, 198)); nine("inset", q)
@@ -946,7 +1005,9 @@ func d_title() -> void:
 		if k == 0 and so.intro: l2 = "옛 동료 %d / 5 · 죽음 %d번" % [so.slain.size(), so.deaths] if not so.clear else "끝까지 봤다 · 죽음 %d번" % so.deaths
 		if k == 1 and meta.runs: l2 = "최고 %d턴 · 지하 %d층" % [meta.best, meta.deep]
 		txt(x + 66, y + 35, l1, Color("c9bba6"), 0, 9); txt(x + 66, y + 50, l2, GOLD, 0, 9); y += 82
-	tbtn(Rect2(x, y, 204, 32), "하는 법", "help")
+	tbtn(Rect2(x, y, 76, 32), "하는 법", "help"); sbtn(Rect2(x + 80, y, 62, 32), "sfx"); sbtn(Rect2(x + 146, y, 58, 32), "bgm")
+func sbtn(r: Rect2, k: String) -> void: # 소리 켜고 끄기
+	var on: bool = snd.on[k]; btn(r, k); mid(r, {"sfx": "효과음", "bgm": "음악"}[k] + (" 켬" if on else " 끔"), INK if on else DIM, 9)
 func d_mode() -> void:
 	backdrop(); var st: bool = mode == "story"; logo(UL + 34, 60)
 	if st and md.intro:

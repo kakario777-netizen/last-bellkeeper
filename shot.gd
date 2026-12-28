@@ -77,6 +77,7 @@ func news() -> void: # 새 몬스터·함정·물건
 	m.s.p.buff = {}; m.s.haz = {}; m.s.p.tr = "fang"; m.s.p.wep = 3; m.s.p.arm = 2; m.s.p.scr = ["bomb", "smoke", "bread", "map"]; m.pop = "info"; await snap("56_info"); m.info_tab = 1; m.s.p.buff = {"hide": 6}; await snap("57_info2"); m.info_tab = 0; m.pop = ""
 	m.s.pend = {k="trinket", s="boots"}; await snap("58_trinket")
 	for e in ["cat", "mirror", "anvil", "grave"]: m.s.pend = {k="event", s=e, c=0}; await snap("59_" + e)
+	m.pop = "menu"; m.s.pend = {}; await snap("61_menu"); m.pop = ""; m.scr = "title"; await snap("62_title")
 	m.scr = "help"; m.hpage = 1; await snap("60_help2")
 func run() -> void:
 	m = load("res://main.tscn").instantiate(); root.add_child(m)

@@ -22,7 +22,7 @@ func next() -> void:
 	if c.has("bg"): bg = c.bg; bt = 0; a = {}; o = []; li = []
 	if c.has("o"): o = c.o
 	if c.has("li"): li = c.li
-	if c.has("fx"): fx = c.fx; ft = 0
+	if c.has("fx"): fx = c.fx; ft = 0; m.snd.play({"shake": "thud", "red": "slash", "violet": "ring", "fall": "whoosh"}.get(fx, ""))
 	for n in c.get("a", {}):
 		var v: Array = c.a[n]; var f: String = v[3] if v.size() > 3 else ""
 		if not a.has(n): a[n] = {x=float(v[0]), y=float(v[1]), mv=false}
@@ -35,6 +35,7 @@ func step(dt: float) -> void:
 	for n in a:
 		var q: Dictionary = a[n]; var v := Vector2(q.tx - q.x, q.ty - q.y); q.at += dt
 		q.mv = v.length() > .5
+		if q.mv and full() and int(total * 3.2) != int((total - dt) * 3.2): m.snd.play("step", -4)
 		if q.mv: var s := v.limit_length(dt * (70.0 if q.f == "X" else 42.0)); q.x += s.x; q.y += s.y
 	if t > dur(): next()
 func tap() -> void:

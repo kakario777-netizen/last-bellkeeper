@@ -30,6 +30,8 @@ func acts(l: Array) -> void: # 0~3 이동, 4 대기, "s0" 가방, "b" 알아서
 	await fr(16)
 func go() -> void:
 	m = load("res://main.tscn").instantiate(); root.add_child(m); await process_frame; m.set_mode("free")
+	m.scr = "title"; await fr(50); m.tap("mode", "free"); await fr(30)
+	await stage([["slime", 3, 0], ["bat", 4, 1]], [[1, 0, {k="coin", v=5}], [0, 1, {k="chest", rich=false}]], {x=-1, atk=6, w=2, d=1}); await acts([3, 3, 3, 3, "b", "b", "b", "b", "b", "b"])
 	await stage([["frog", 3, 0]], [], {atk=14}); await acts([4, 4, 3, 3, 3, 3, 3])
 	await stage([["acorn", 2, 0], ["rat", 3, 0]], [], {}); await acts([4, 4, 2, 2, 4])
 	await stage([["wisp", 2, 0]], [], {atk=9}); await acts(["b", "b", "b", "b", "b", "b", "b", "b"])

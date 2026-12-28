@@ -1,0 +1,6 @@
+효과음은 모두 CC0(출처 표기 없이 상업용까지 자유롭게 사용 가능)
+- Kenney (kenney.nl): RPG Audio, Impact Sounds, Music Jingles
+- rubberduck (opengameart.org): 80 CC0 creature SFX 1·2, 80 CC0 RPG SFX, 100 CC0 SFX, 100 CC0 wood/metal SFX, 40 CC0 water/splash/slime SFX, 75 CC0 breaking/falling/hit SFX, 50 CC0 retro/synth SFX
+- lavenderdotpet: Micro Pack Organic Wooshes / Red Eclipse ambience (CC0)
+받은 곳: github.com/Robj1925/free-sfx-library
+다듬기: tools/make_sfx.py
