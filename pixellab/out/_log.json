@@ -1,305 +1,71 @@
 {
- "time": "2026-12-28 06:05 UTC",
+ "time": "2026-12-28 06:08 UTC",
  "tasks": [
   [
-   "floor_58",
-   "실패",
-   0
+   "tl_bf88d64c",
+   16,
+   "{'id': 'bf88d64c-6cff-4225-a3c7-870569cb0021', 'name': 'Cute Japanese RPG dungeon pixel art, 24x24 tiles, ', 'description': 'Cute Japanese RPG dungeon pixel art",
+   [
+    "usage",
+    "storage_urls",
+    "kind",
+    "tile_rules"
+   ]
   ],
   [
-   "floor_21",
-   "실패",
-   0
+   "tl_2a7fe3ca",
+   16,
+   "{'id': '2a7fe3ca-5562-44db-b474-78bc23cf7efd', 'name': 'Cute Japanese RPG dungeon pixel art, 24x24 tiles, ', 'description': 'Cute Japanese RPG dungeon pixel art",
+   [
+    "usage",
+    "storage_urls",
+    "kind",
+    "tile_rules"
+   ]
   ],
   [
-   "wall_21",
-   "실패",
-   0
+   "tl_223c5e09",
+   16,
+   "{'id': '223c5e09-0027-4877-b0af-24763ce44b38', 'name': 'Cute Japanese RPG dungeon pixel art, 24x24 tiles, ', 'description': 'Cute Japanese RPG dungeon pixel art",
+   [
+    "usage",
+    "storage_urls",
+    "kind",
+    "tile_rules"
+   ]
   ],
   [
-   "floor_7",
-   "실패",
-   0
+   "tl_d239013d",
+   16,
+   "{'id': 'd239013d-9734-4686-adb0-e0907f977a7d', 'name': 'Cute Japanese RPG dungeon pixel art, 24x24 tiles, ', 'description': 'Cute Japanese RPG dungeon pixel art",
+   [
+    "usage",
+    "storage_urls",
+    "kind",
+    "tile_rules"
+   ]
   ],
   [
-   "wall_7",
-   "실패",
-   0
+   "tl_23b8a542",
+   16,
+   "{'id': '23b8a542-af11-4bf2-8a82-0d5df5e56241', 'name': 'Cute Japanese RPG dungeon pixel art, 24x24 tiles, ', 'description': 'Cute Japanese RPG dungeon pixel art",
+   [
+    "usage",
+    "storage_urls",
+    "kind",
+    "tile_rules"
+   ]
   ],
   [
-   "f_chest_1",
-   "완료",
-   1
-  ],
-  [
-   "f_chest_2",
-   "완료",
-   1
-  ],
-  [
-   "f_chest_3",
-   "완료",
-   1
-  ],
-  [
-   "f_chest_open_1",
-   "완료",
-   1
-  ],
-  [
-   "f_chest_open_2",
-   "완료",
-   1
-  ],
-  [
-   "f_chest_open_3",
-   "완료",
-   1
-  ],
-  [
-   "f_barrel_3",
-   "완료",
-   1
-  ],
-  [
-   "f_barrel_2",
-   "완료",
-   1
-  ],
-  [
-   "f_barrel_1",
-   "완료",
-   1
-  ],
-  [
-   "f_pot_1",
-   "완료",
-   1
-  ],
-  [
-   "f_pot_2",
-   "완료",
-   1
-  ],
-  [
-   "f_pot_3",
-   "완료",
-   1
-  ],
-  [
-   "f_crate_1",
-   "완료",
-   1
-  ],
-  [
-   "f_crate_3",
-   "완료",
-   1
-  ],
-  [
-   "f_crate_2",
-   "완료",
-   1
-  ],
-  [
-   "f_bones_2",
-   "완료",
-   1
-  ],
-  [
-   "f_bones_1",
-   "완료",
-   1
-  ],
-  [
-   "f_bones_3",
-   "완료",
-   1
-  ],
-  [
-   "f_grass_2",
-   "완료",
-   1
-  ],
-  [
-   "f_grass_1",
-   "완료",
-   1
-  ],
-  [
-   "f_grass_3",
-   "완료",
-   1
-  ],
-  [
-   "f_shroomlet_1",
-   "완료",
-   1
-  ],
-  [
-   "f_shroomlet_2",
-   "완료",
-   1
-  ],
-  [
-   "f_fire0_1",
-   "완료",
-   1
-  ],
-  [
-   "f_shroomlet_3",
-   "완료",
-   1
-  ],
-  [
-   "f_fire0_2",
-   "완료",
-   1
-  ],
-  [
-   "f_shrine_1",
-   "완료",
-   1
-  ],
-  [
-   "f_fire0_3",
-   "완료",
-   1
-  ],
-  [
-   "f_shrine_3",
-   "완료",
-   1
-  ],
-  [
-   "f_coin_1",
-   "완료",
-   1
-  ],
-  [
-   "f_shrine_2",
-   "완료",
-   1
-  ],
-  [
-   "f_coin_2",
-   "완료",
-   1
-  ],
-  [
-   "f_coin_3",
-   "완료",
-   1
-  ],
-  [
-   "f_potion_2",
-   "완료",
-   1
-  ],
-  [
-   "f_potion_3",
-   "완료",
-   1
-  ],
-  [
-   "f_potion_1",
-   "완료",
-   1
-  ],
-  [
-   "f_scroll_1",
-   "완료",
-   1
-  ],
-  [
-   "f_scroll_2",
-   "완료",
-   1
-  ],
-  [
-   "f_scroll_3",
-   "완료",
-   1
-  ],
-  [
-   "wall_58",
-   "실패",
-   0
-  ],
-  [
-   "f_bookshelf_1",
-   "완료",
-   1
-  ],
-  [
-   "f_bookshelf_2",
-   "완료",
-   1
-  ],
-  [
-   "f_table_1",
-   "완료",
-   1
-  ],
-  [
-   "f_table_2",
-   "완료",
-   1
-  ],
-  [
-   "f_bookshelf_3",
-   "완료",
-   1
-  ],
-  [
-   "f_key_1",
-   "완료",
-   1
-  ],
-  [
-   "f_key_2",
-   "완료",
-   1
-  ],
-  [
-   "f_table_3",
-   "완료",
-   1
-  ],
-  [
-   "f_key_3",
-   "완료",
-   1
-  ],
-  [
-   "f_shop_3",
-   "완료",
-   1
-  ],
-  [
-   "f_shop_1",
-   "완료",
-   1
-  ],
-  [
-   "f_shop_2",
-   "완료",
-   1
-  ],
-  [
-   "f_spike_1",
-   "완료",
-   1
-  ],
-  [
-   "f_spike_3",
-   "완료",
-   1
-  ],
-  [
-   "f_spike_2",
-   "완료",
-   1
+   "tl_3fe6ecdc",
+   16,
+   "{'id': '3fe6ecdc-bfb2-455f-bddb-5e31ae016499', 'name': 'Cute Japanese RPG dungeon pixel art, 24x24 tiles, ', 'description': 'Cute Japanese RPG dungeon pixel art",
+   [
+    "usage",
+    "storage_urls",
+    "kind",
+    "tile_rules"
+   ]
   ]
  ],
  "balance_raw": {
@@ -311,12 +77,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 18622.0,
+   "generations": 18608.0,
    "total": 20000.0
   }
  },
- "before": 18757.0,
- "after": 18622.0,
- "used": 135.0,
- "result": "끝. 남은 횟수 18622.0, 사용 135.0"
+ "before": 18611.0,
+ "after": 18608.0,
+ "used": 3.0,
+ "result": "끝. 남은 횟수 18608.0, 사용 3.0"
 }
