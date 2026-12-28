@@ -1,3 +1,4 @@
+import os
 # 픽셀랩 주문서 만들기 -> pixellab/plan.json , 요약 출력
 import json
 OLK="1px near-black outline #0b0910"
@@ -228,6 +229,26 @@ t_clover="four-leaf green clover",t_fang="one white curved fang on a red string 
 cat="small orange tabby cat sitting, facing the viewer",mirror="tall standing oval mirror with a cracked glass and a dark wooden frame",anvil="black iron blacksmith anvil on a tree stump with a small hammer on top",grave="small mossy grey round-top gravestone with a tiny flower in front")
 for n,d in IC2.items():
     for sd in (1,2): add("U_새물건",f"f_{n}_{sd}","img","/create-image-pixen",dict(description="tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no face unless it is an animal, no background, no text: "+d,image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*43),1)
+# --- 새 몬스터 동작(정지 그림을 고른 뒤) + 다시 뽑기
+CL2=dict(
+wisp=("a small round blue ghost flame with two dark eyes","floating in the air",dict(walk="floats and bobs up and down in place, the flame tip flickers and sways. Seamless loop.",atk="shrinks back, then darts forward flaring its flame bigger, then returns to its starting shape.")),
+frog=("a chubby olive green frog with big round eyes","sitting on four legs",dict(walk="hops in place: crouches low, then jumps up a little, then lands. Seamless loop.",atk="leans back, then opens its wide mouth and shoots its pink tongue forward, then pulls it back and returns.")),
+snail=("a small tan snail with a big grey spiral rock shell","resting on the ground",dict(walk="crawls slowly in place, the soft body stretches and shrinks, the eye stalks sway. Seamless loop.",atk="pulls its head back into the shell, then rams the heavy shell forward, then returns to the starting pose.")),
+acorn=("a round walking acorn with a brown cap and a burning fuse on top","standing on two tiny feet",dict(walk="marches in place angrily, tiny feet stepping left and right, the fuse spark flickers. Seamless loop.",atk="puffs up round and trembles, the fuse spark grows brighter, then returns to the starting pose.")),
+ghost=("a small white bedsheet ghost with two dark eyes","floating in the air",dict(walk="floats in place, the wavy sheet hem ripples from side to side. Seamless loop.",atk="rises up and spreads the sheet wide, then swoops forward, then returns to the starting pose.")),
+mimic=("a small wooden treasure chest monster with two eyes and two tiny feet","standing with the lid slightly open",dict(walk="waddles in place on tiny feet, the lid clacks open and shut. Seamless loop.",atk="opens the lid wide, then lunges forward and snaps the lid shut, then returns to the starting pose.")),
+shaman=("a tiny creature in a violet hooded robe with a white round mask, holding a staff with golden bells","standing still holding the staff",dict(walk="walking in place with small steps, robe swaying, the bells swing. Seamless loop.",atk="lifts the staff high and shakes the bells, then points it forward, then returns to the starting pose. No magic effects drawn.")),
+knight=("a small stubby hollow suit of steel armor with a bucket helmet and a red plume","standing still holding a short sword",dict(walk="walking in place with heavy clanking steps. Seamless loop.",atk="raises the short sword, then slashes it down forward, holds, then returns to the starting pose.")))
+for n,(su,po,A) in CL2.items():
+    for a,x in A.items():
+        for d in ("south","north","west"):
+            if os.path.exists(f"pixellab/start/{n}_{d}.png"): clip("V_동작2" if n not in ("shaman","knight") else "X_동작3",n,d,a,su+(", seen from behind, back view, face not visible" if d=="north" else ""),po,("Seen strictly from behind during the whole motion, the face is never shown. " if d=="north" else "")+x+STAY)
+M3=[("shaman","tiny goblin child in a deep violet hooded robe that covers the whole body, wearing a plain smooth round white mask with two black dot eyes and one red dot on the forehead, holding a short wooden staff with three small golden bells"),
+("knight","small stubby hollow suit of dull steel armor walking by itself, big round bucket helmet that is completely closed, only one wide black slit with two small glowing yellow eyes inside the black, no face, no skin, tiny red plume, holding a short wide sword down at its side")]
+for n,d in M3:
+    for sd in (4,5,6): v3("W_다시",f"p_{n}_{sd}",d,32); T[-1]["body"]["description"]=MOB+d+". Standing still facing the viewer. Exactly one creature, centered."; T[-1]["body"]["seed"]=sd*151
+for n,d in dict(i_smoke="small brown cloth pouch tied with a string, one round puff of light grey smoke coming out of the top",t_thorn="one sleeveless brown leather vest with a row of white thorns on the shoulders, clothing item, no eyes, no face",cat="small orange tabby kitten sitting, facing the viewer, round face, two big round black eyes, cute and a little sad").items():
+    for sd in (3,4,5): add("W_다시",f"f_{n}_{sd}","img","/create-image-pixen",dict(description="tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: "+d,image_size=dict(width=24,height=24),outline="single color black outline",detail="low detail",no_background=True,seed=sd*43),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict

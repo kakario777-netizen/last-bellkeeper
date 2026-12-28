@@ -183,6 +183,10 @@ func reach(s: Vector2i, secret := false) -> Dictionary: # 걸어서 갈 수 있�
 			if (walk(t) or (secret and t == SECRET)) and not o.has(a + d): o[a + d] = o[a] + 1; q.append(a + d)
 	return o
 
+var _ok := {}
+func reach_ok(c: Vector2i) -> bool: # 입구에서 걸어갈 수 있는 칸인가(순간이동으로 숨은 방에 안 갇히게)
+	if _ok.is_empty(): _ok = reach(start)
+	return _ok.has(ix(c))
 # ------------------------------------------------ 검사: "" 이면 합격
 func check() -> String:
 	for i in W: if g[i] != WALL or g[W + i] != WALL or g[(W - 1) * W + i] != WALL or g[i * W] != WALL or g[i * W + W - 1] != WALL: return "바깥벽이 뚫림"

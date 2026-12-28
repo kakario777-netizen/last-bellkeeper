@@ -9533,6 +9533,1008 @@
     "no_background": true,
     "seed": 86
    }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_wisp_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/wisp_south.png"
+    },
+    "description": "floats and bobs up and down in place, the flame tip flickers and sways. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small round blue ghost flame with two dark eyes",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_wisp_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/wisp_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. floats and bobs up and down in place, the flame tip flickers and sways. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small round blue ghost flame with two dark eyes, seen from behind, back view, face not visible",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_wisp_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/wisp_west.png"
+    },
+    "description": "floats and bobs up and down in place, the flame tip flickers and sways. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small round blue ghost flame with two dark eyes",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_wisp_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/wisp_south.png"
+    },
+    "description": "shrinks back, then darts forward flaring its flame bigger, then returns to its starting shape. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small round blue ghost flame with two dark eyes",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_wisp_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/wisp_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. shrinks back, then darts forward flaring its flame bigger, then returns to its starting shape. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small round blue ghost flame with two dark eyes, seen from behind, back view, face not visible",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_wisp_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/wisp_west.png"
+    },
+    "description": "shrinks back, then darts forward flaring its flame bigger, then returns to its starting shape. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small round blue ghost flame with two dark eyes",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_frog_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/frog_south.png"
+    },
+    "description": "hops in place: crouches low, then jumps up a little, then lands. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chubby olive green frog with big round eyes",
+    "initial_pose": "sitting on four legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_frog_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/frog_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. hops in place: crouches low, then jumps up a little, then lands. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chubby olive green frog with big round eyes, seen from behind, back view, face not visible",
+    "initial_pose": "sitting on four legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_frog_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/frog_west.png"
+    },
+    "description": "hops in place: crouches low, then jumps up a little, then lands. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chubby olive green frog with big round eyes",
+    "initial_pose": "sitting on four legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_frog_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/frog_south.png"
+    },
+    "description": "leans back, then opens its wide mouth and shoots its pink tongue forward, then pulls it back and returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chubby olive green frog with big round eyes",
+    "initial_pose": "sitting on four legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_frog_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/frog_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. leans back, then opens its wide mouth and shoots its pink tongue forward, then pulls it back and returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chubby olive green frog with big round eyes, seen from behind, back view, face not visible",
+    "initial_pose": "sitting on four legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_frog_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/frog_west.png"
+    },
+    "description": "leans back, then opens its wide mouth and shoots its pink tongue forward, then pulls it back and returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chubby olive green frog with big round eyes",
+    "initial_pose": "sitting on four legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_snail_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/snail_south.png"
+    },
+    "description": "crawls slowly in place, the soft body stretches and shrinks, the eye stalks sway. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small tan snail with a big grey spiral rock shell",
+    "initial_pose": "resting on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_snail_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/snail_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. crawls slowly in place, the soft body stretches and shrinks, the eye stalks sway. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small tan snail with a big grey spiral rock shell, seen from behind, back view, face not visible",
+    "initial_pose": "resting on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_snail_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/snail_west.png"
+    },
+    "description": "crawls slowly in place, the soft body stretches and shrinks, the eye stalks sway. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small tan snail with a big grey spiral rock shell",
+    "initial_pose": "resting on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_snail_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/snail_south.png"
+    },
+    "description": "pulls its head back into the shell, then rams the heavy shell forward, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small tan snail with a big grey spiral rock shell",
+    "initial_pose": "resting on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_snail_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/snail_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. pulls its head back into the shell, then rams the heavy shell forward, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small tan snail with a big grey spiral rock shell, seen from behind, back view, face not visible",
+    "initial_pose": "resting on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_snail_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/snail_west.png"
+    },
+    "description": "pulls its head back into the shell, then rams the heavy shell forward, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small tan snail with a big grey spiral rock shell",
+    "initial_pose": "resting on the ground",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_acorn_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/acorn_south.png"
+    },
+    "description": "marches in place angrily, tiny feet stepping left and right, the fuse spark flickers. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a round walking acorn with a brown cap and a burning fuse on top",
+    "initial_pose": "standing on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_acorn_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/acorn_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. marches in place angrily, tiny feet stepping left and right, the fuse spark flickers. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a round walking acorn with a brown cap and a burning fuse on top, seen from behind, back view, face not visible",
+    "initial_pose": "standing on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_acorn_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/acorn_west.png"
+    },
+    "description": "marches in place angrily, tiny feet stepping left and right, the fuse spark flickers. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round walking acorn with a brown cap and a burning fuse on top",
+    "initial_pose": "standing on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_acorn_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/acorn_south.png"
+    },
+    "description": "puffs up round and trembles, the fuse spark grows brighter, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a round walking acorn with a brown cap and a burning fuse on top",
+    "initial_pose": "standing on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_acorn_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/acorn_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. puffs up round and trembles, the fuse spark grows brighter, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a round walking acorn with a brown cap and a burning fuse on top, seen from behind, back view, face not visible",
+    "initial_pose": "standing on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_acorn_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/acorn_west.png"
+    },
+    "description": "puffs up round and trembles, the fuse spark grows brighter, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round walking acorn with a brown cap and a burning fuse on top",
+    "initial_pose": "standing on two tiny feet",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_ghost_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/ghost_south.png"
+    },
+    "description": "floats in place, the wavy sheet hem ripples from side to side. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small white bedsheet ghost with two dark eyes",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_ghost_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/ghost_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. floats in place, the wavy sheet hem ripples from side to side. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small white bedsheet ghost with two dark eyes, seen from behind, back view, face not visible",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_ghost_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/ghost_west.png"
+    },
+    "description": "floats in place, the wavy sheet hem ripples from side to side. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small white bedsheet ghost with two dark eyes",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_ghost_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/ghost_south.png"
+    },
+    "description": "rises up and spreads the sheet wide, then swoops forward, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small white bedsheet ghost with two dark eyes",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_ghost_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/ghost_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. rises up and spreads the sheet wide, then swoops forward, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small white bedsheet ghost with two dark eyes, seen from behind, back view, face not visible",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_ghost_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/ghost_west.png"
+    },
+    "description": "rises up and spreads the sheet wide, then swoops forward, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small white bedsheet ghost with two dark eyes",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_mimic_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mimic_south.png"
+    },
+    "description": "waddles in place on tiny feet, the lid clacks open and shut. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small wooden treasure chest monster with two eyes and two tiny feet",
+    "initial_pose": "standing with the lid slightly open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_mimic_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mimic_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. waddles in place on tiny feet, the lid clacks open and shut. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small wooden treasure chest monster with two eyes and two tiny feet, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the lid slightly open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_mimic_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mimic_west.png"
+    },
+    "description": "waddles in place on tiny feet, the lid clacks open and shut. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small wooden treasure chest monster with two eyes and two tiny feet",
+    "initial_pose": "standing with the lid slightly open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_mimic_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mimic_south.png"
+    },
+    "description": "opens the lid wide, then lunges forward and snaps the lid shut, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small wooden treasure chest monster with two eyes and two tiny feet",
+    "initial_pose": "standing with the lid slightly open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_mimic_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mimic_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. opens the lid wide, then lunges forward and snaps the lid shut, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small wooden treasure chest monster with two eyes and two tiny feet, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the lid slightly open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "V_동작2",
+   "name": "c_mimic_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mimic_west.png"
+    },
+    "description": "opens the lid wide, then lunges forward and snaps the lid shut, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small wooden treasure chest monster with two eyes and two tiny feet",
+    "initial_pose": "standing with the lid slightly open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "p_shaman_4",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. tiny goblin child in a deep violet hooded robe that covers the whole body, wearing a plain smooth round white mask with two black dot eyes and one red dot on the forehead, holding a short wooden staff with three small golden bells. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_shaman_4",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 604
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "p_shaman_5",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. tiny goblin child in a deep violet hooded robe that covers the whole body, wearing a plain smooth round white mask with two black dot eyes and one red dot on the forehead, holding a short wooden staff with three small golden bells. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_shaman_5",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 755
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "p_shaman_6",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. tiny goblin child in a deep violet hooded robe that covers the whole body, wearing a plain smooth round white mask with two black dot eyes and one red dot on the forehead, holding a short wooden staff with three small golden bells. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_shaman_6",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 906
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "p_knight_4",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small stubby hollow suit of dull steel armor walking by itself, big round bucket helmet that is completely closed, only one wide black slit with two small glowing yellow eyes inside the black, no face, no skin, tiny red plume, holding a short wide sword down at its side. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_knight_4",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 604
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "p_knight_5",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small stubby hollow suit of dull steel armor walking by itself, big round bucket helmet that is completely closed, only one wide black slit with two small glowing yellow eyes inside the black, no face, no skin, tiny red plume, holding a short wide sword down at its side. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_knight_5",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 755
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "p_knight_6",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small stubby hollow suit of dull steel armor walking by itself, big round bucket helmet that is completely closed, only one wide black slit with two small glowing yellow eyes inside the black, no face, no skin, tiny red plume, holding a short wide sword down at its side. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_knight_6",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 906
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "f_i_smoke_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small brown cloth pouch tied with a string, one round puff of light grey smoke coming out of the top",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 129
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "f_i_smoke_4",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small brown cloth pouch tied with a string, one round puff of light grey smoke coming out of the top",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 172
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "f_i_smoke_5",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small brown cloth pouch tied with a string, one round puff of light grey smoke coming out of the top",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 215
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "f_t_thorn_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: one sleeveless brown leather vest with a row of white thorns on the shoulders, clothing item, no eyes, no face",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 129
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "f_t_thorn_4",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: one sleeveless brown leather vest with a row of white thorns on the shoulders, clothing item, no eyes, no face",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 172
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "f_t_thorn_5",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: one sleeveless brown leather vest with a row of white thorns on the shoulders, clothing item, no eyes, no face",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 215
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "f_cat_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small orange tabby kitten sitting, facing the viewer, round face, two big round black eyes, cute and a little sad",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 129
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "f_cat_4",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small orange tabby kitten sitting, facing the viewer, round face, two big round black eyes, cute and a little sad",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 172
+   }
+  },
+  {
+   "batch": "W_다시",
+   "name": "f_cat_5",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small orange tabby kitten sitting, facing the viewer, round face, two big round black eyes, cute and a little sad",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 215
+   }
   }
  ]
 }

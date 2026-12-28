@@ -25,16 +25,16 @@ static func step(s) -> void:
 	if not s.pend.is_empty():
 		match s.pend.k:
 			"level": s.choose(s.rng.randi() % 3)
-			"stairs", "scene": s.choose(0)
+			"stairs", "scene", "trinket": s.choose(0)
 			"event": s.choose(0 if s.can(0) and s.p.hp > s.p.mhp * .5 or s.pend.s == "fire" else s.Dlast())
 			"shop":
 				for i in s.pend.items.size(): s.choose(i)
 				s.choose(-1)
 		return
-	if not s.zone.is_empty() and s.ix(s.p.x, s.p.y) in s.zone.c: # 예고된 자리에서 비킨다
+	if s.danger(s.ix(s.p.x, s.p.y)) and not s.p.buff.has("bind"): # 예고된 자리에서 비킨다
 		for k in 4:
 			var q: Vector2i = s.pv() + s.DIRS[k]
-			if s.open(q) and s.mon_at(q).is_empty() and not s.ix(q.x, q.y) in s.zone.c: s.move(k); return
+			if s.open(q) and s.mon_at(q).is_empty() and not s.danger(s.ix(q.x, q.y)): s.move(k); return
 	var adj := -1
 	for k in 4: if not s.mon_at(s.pv() + s.DIRS[k]).is_empty(): adj = k
 	var near: Array = s.seen_mons(7)
@@ -46,6 +46,14 @@ static func step(s) -> void:
 		if b >= 0 and near.size() and s.scroll(b): return
 		var bl: int = s.p.scr.find("blink")
 		if bl >= 0 and near.size() and s.scroll(bl): return
+		var sm: int = s.p.scr.find("smoke")
+		if sm >= 0 and near.size() and s.scroll(sm): return
+	var mp: int = s.p.scr.find("map")
+	if mp >= 0 and near.is_empty() and s.scroll(mp): return
+	var br: int = s.p.scr.find("bread")
+	if br >= 0 and s.p.hp < s.p.mhp * .6 and s.scroll(br): return
+	var bo: int = s.p.scr.find("bomb")
+	if bo >= 0 and near.any(func(q): return q.st == "hunt" and (q.hp > 25 or near.size() > 1)) and s.scroll(bo): return
 	if adj >= 0:
 		s.p.dir = adj
 		if s.p.skill.has("smash") and s.p.cd == 0 and s.skill("smash"): return
@@ -58,7 +66,7 @@ static func step(s) -> void:
 	if k < 0: s.wait(); return
 	var c: Vector2i = s.pv() + s.DIRS[k]
 	var o: Dictionary = s.objs.get(s.ix(c.x, c.y), {})
-	if o.get("k", "") == "trap" and o.s == "spike" and s.spike_up(o, s.turn + 1): s.wait(); return
+	if (o.get("k", "") == "trap" and o.s == "spike" and s.spike_up(o, s.turn + 1)) or s.danger(s.ix(c.x, c.y)): s.wait(); return
 	s.move(k)
 static func goal(s) -> int: # 보이는 물건 → 안 가 본 곳 → 계단
 	var w: int = s.W; var st: int = s.ix(s.p.x, s.p.y)
@@ -72,6 +80,9 @@ static func goal(s) -> int: # 보이는 물건 → 안 가 본 곳 → 계단
 			if s.grid[a] == 6: ex = a; continue
 		for d: int in [w, -w, -1, 1]:
 			var t: int = s.grid[a + d]
+			var oo: Dictionary = s.objs.get(a + d, {})
+			if oo.get("k", "") == "ice": continue
+			if oo.get("k", "") == "trap" and oo.seen and oo.s != "spike" and not oo.get("done", false): continue
 			if (s.Du.walk(t) or t == 3) and not from.has(a + d): from[a + d] = a; q.append(a + d)
 	var g := tgt if tgt >= 0 else (fr if fr >= 0 else ex)
 	if g < 0: return -1
