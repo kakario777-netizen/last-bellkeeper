@@ -204,6 +204,11 @@ leader=("a chibi pixel art swordsman with crimson hair, black armor, red cape an
 for n,(su,po,A) in CL.items():
     for a,x in A.items():
         for d in ("south","north","west"): clip("Q_동작",n,d,a,su,po,x+STAY)
+BK=dict(hero="pulls one arm back, then punches straight up and away from the viewer, short hop forward, then returns",thief="lifts the dagger beside the hood, then stabs straight up and away from the viewer, then returns",archer="raises the bow in front of herself above her head, both elbows spread wide, releases, then lowers it. No arrow",
+guard="raises the round shield above his head, then bashes it up and away from the viewer, then returns",mage="lifts the staff straight up above his head, holds it high, then lowers it",leader="raises the long sword straight up above his head, then swings it down in front of himself away from the viewer, cape flaring, then returns")
+for n,x in BK.items():
+    for sd in (3,11): add("R_뒤공격",f"c_{n}_atk_north_{sd}","clip","/animate-pixminimax",dict(first_frame=dict(file=f"pixellab/start/{n}_north.png"),last_frame=dict(file=f"pixellab/start/{n}_north.png"),
+        description="Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character "+x+"."+STAY,frame_count=8,no_background=True,direction="north",view="low top-down",subject_description=CL[n][0]+", seen from behind, back view, face not visible",initial_pose="standing with the back to the viewer",seed=sd),1)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict

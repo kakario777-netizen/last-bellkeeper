@@ -8147,6 +8147,282 @@
     "initial_pose": "standing still holding a long sword",
     "seed": 7
    }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_hero_atk_north_3",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/hero_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character pulls one arm back, then punches straight up and away from the viewer, short hop forward, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 3
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_hero_atk_north_11",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/hero_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character pulls one arm back, then punches straight up and away from the viewer, short hop forward, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf and orange backpack, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 11
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_thief_atk_north_3",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/thief_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character lifts the dagger beside the hood, then stabs straight up and away from the viewer, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 3
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_thief_atk_north_11",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/thief_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/thief_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character lifts the dagger beside the hood, then stabs straight up and away from the viewer, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art thief in a dark navy hood holding a dagger, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 11
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_archer_atk_north_3",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/archer_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character raises the bow in front of herself above her head, both elbows spread wide, releases, then lowers it. No arrow. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 3
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_archer_atk_north_11",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/archer_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/archer_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character raises the bow in front of herself above her head, both elbows spread wide, releases, then lowers it. No arrow. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art woman archer with a long green ponytail holding a small wooden bow, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 11
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_guard_atk_north_3",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/guard_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character raises the round shield above his head, then bashes it up and away from the viewer, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 3
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_guard_atk_north_11",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/guard_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/guard_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character raises the round shield above his head, then bashes it up and away from the viewer, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art knight with short blond hair, grey steel armor and a big round shield, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 11
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_mage_atk_north_3",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/mage_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character lifts the staff straight up above his head, holds it high, then lowers it. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 3
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_mage_atk_north_11",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mage_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/mage_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character lifts the staff straight up above his head, holds it high, then lowers it. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art mage with silver hair, purple robe and a wooden staff with a red gem, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 11
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_leader_atk_north_3",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/leader_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character raises the long sword straight up above his head, then swings it down in front of himself away from the viewer, cape flaring, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 3
+   }
+  },
+  {
+   "batch": "R_뒤공격",
+   "name": "c_leader_atk_north_11",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/leader_north.png"
+    },
+    "last_frame": {
+     "file": "pixellab/start/leader_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion. Only the back of the head and the back are visible, the face is never shown, the body never turns sideways. The character raises the long sword straight up above his head, then swings it down in front of himself away from the viewer, cape flaring, then returns. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chibi pixel art swordsman with crimson hair, black armor, red cape and a long silver sword, seen from behind, back view, face not visible",
+    "initial_pose": "standing with the back to the viewer",
+    "seed": 11
+   }
   }
  ]
 }
