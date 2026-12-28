@@ -69,6 +69,13 @@ if not T: finish("키가 없습니다. PIXELLAB_API_KEY 를 등록하세요.")
 run = json.load(open(f"{HERE}/run.json")); plan = json.load(open(f"{HERE}/plan.json"))
 start = left(); log["before"] = start; print("남은 횟수:", start)
 if start is None: finish("키가 맞지 않거나 접속이 안 됩니다.")
+if run.get("schema"):   # 요청 규격만 받아 둔다(횟수 안 씀)
+    D = req("GET", "/openapi.json"); C = D["components"]["schemas"]; o = {}
+    def ref(x):
+        for m in __import__("re").findall(r'schemas/([A-Za-z0-9_]+)', json.dumps(x)):
+            if m not in o: o[m] = C[m]; ref(C[m])
+    for p in run["schema"]: v = D["paths"][p]["post"]; o[p] = v.get("description"); ref(v["requestBody"])
+    json.dump(o, open(f"{OUT}/_schema.json", "w"), ensure_ascii=False, indent=1)
 if not run["batches"]: finish("확인만 했습니다. 생성 없음.")
 if run.get("fetch_tiles"):   # 이미 만든 타일을 다시 받기(횟수 안 씀)
     L = req("GET", "/tiles-pro?limit=30"); json.dump(L, open(f"{OUT}/_tiles_list.json", "w"), ensure_ascii=False, indent=1)
