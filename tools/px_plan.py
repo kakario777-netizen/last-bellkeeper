@@ -79,6 +79,22 @@ for n,d in O: add("8_물건","o_"+n,"img","/map-objects",dict(description=ST+d+"
 I=[("i_fire","fireball"),("i_frost","ice snowflake crystal"),("i_smash","heavy iron war hammer"),("i_bolt","yellow lightning bolt"),("i_heal","red heart"),("i_time","brass hourglass"),("i_blink","violet swirling portal"),
 ("i_atk","iron sword, diagonal"),("i_def","blue steel shield with a gold emblem"),("i_poison","green skull"),("i_weak","violet broken sword"),("i_dark","pale eye wrapped in darkness"),("i_soul","pale blue soul flame")]
 for n,d in I: add("9_아이콘","o_"+n,"img","/map-objects",dict(description=ST+f"game skill icon: {d}. Simple bold shape that fills most of the canvas, readable at tiny size.",image_size=dict(width=32,height=32),view="side",outline="single color outline",shading="basic shading",detail="low detail"),1)
+# --- 새 방향(12-28): 귀여운 아시아 게임풍, 살아남는 모험가, 24~32점 작은 도트
+CUTE=("cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, "
+ "crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. ")
+HERO2=("young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round friendly face, slightly worried but brave look, "
+ "worn cream shirt with rolled sleeves, faded teal scarf, brown short trousers, small brown shoes, tiny leather backpack. Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.")
+MON5=[("slime","round squishy mint-green slime, glossy highlight on top, two big dot eyes, tiny smile, water-drop shape","cat"),
+("rat","chubby little grey-brown dungeon mouse, huge round pink ears, big front teeth, thin curly tail, grumpy eyebrows, sitting low on four short legs","cat"),
+("bat","fluffy round violet bat, small ball body with little spread wings, big yellow eyes, one tiny fang, floating","mannequin"),
+("skel","small cute skeleton, oversized round white skull with big black eye holes, tiny bone body, wearing a dented little pot as a helmet","mannequin"),
+("shroom","walking mushroom creature, big red cap with cream dots, chubby cream stem body with sleepy face, two tiny feet","mannequin")]
+def flash(b,n,desc,sz,tpl="mannequin"): add(b,n,"char","/create-character-pro-flash",dict(description=CUTE+desc,name=n,view="low top-down",image_size=dict(width=sz,height=sz),template_id=tpl),25)
+def v3(b,n,desc,sz,tpl="mannequin"): add(b,n,"char","/create-character-v3",dict(description=CUTE+desc,name=n,view="low top-down",image_size=dict(width=sz,height=sz),template_id=tpl,outline="single color black outline",detail="low detail"),4)
+flash("A_주인공후보","try_f24",HERO2,24); flash("A_주인공후보","try_f32",HERO2,32); v3("A_주인공후보","try_v32",HERO2,32)
+add("A_주인공후보","try_s24","char","/create-character-with-4-directions",dict(description=CUTE+HERO2,image_size=dict(width=24,height=24),view="low top-down",outline="single color black outline",shading="basic shading",detail="low detail",proportions=dict(type="preset",name="chibi")),1)
+for n,d,tp in MON5: flash("B_몬스터5","mf_"+n,d+". Standing still facing the viewer. Exactly one creature, centered.",32,tp)
+for n,d,tp in MON5: v3("C_몬스터5v3","mv_"+n,d+". Standing still facing the viewer. Exactly one creature, centered.",32,tp)
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict

@@ -2225,6 +2225,261 @@
     "shading": "basic shading",
     "detail": "low detail"
    }
+  },
+  {
+   "batch": "A_주인공후보",
+   "name": "try_f24",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 25,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round friendly face, slightly worried but brave look, worn cream shirt with rolled sleeves, faded teal scarf, brown short trousers, small brown shoes, tiny leather backpack. Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.",
+    "name": "try_f24",
+    "view": "low top-down",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "template_id": "mannequin"
+   }
+  },
+  {
+   "batch": "A_주인공후보",
+   "name": "try_f32",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 25,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round friendly face, slightly worried but brave look, worn cream shirt with rolled sleeves, faded teal scarf, brown short trousers, small brown shoes, tiny leather backpack. Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.",
+    "name": "try_f32",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin"
+   }
+  },
+  {
+   "batch": "A_주인공후보",
+   "name": "try_v32",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round friendly face, slightly worried but brave look, worn cream shirt with rolled sleeves, faded teal scarf, brown short trousers, small brown shoes, tiny leather backpack. Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.",
+    "name": "try_v32",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "A_주인공후보",
+   "name": "try_s24",
+   "kind": "char",
+   "path": "/create-character-with-4-directions",
+   "est": 1,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. young man, an ordinary novice adventurer who is barely surviving in a dungeon, not a hero. Soft fluffy chestnut hair, round friendly face, slightly worried but brave look, worn cream shirt with rolled sleeves, faded teal scarf, brown short trousers, small brown shoes, tiny leather backpack. Empty hands, no armor, no weapon, no cape. Standing still facing the viewer, symmetrical relaxed stance. Exactly one character, centered.",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "view": "low top-down",
+    "outline": "single color black outline",
+    "shading": "basic shading",
+    "detail": "low detail",
+    "proportions": {
+     "type": "preset",
+     "name": "chibi"
+    }
+   }
+  },
+  {
+   "batch": "B_몬스터5",
+   "name": "mf_slime",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 25,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. round squishy mint-green slime, glossy highlight on top, two big dot eyes, tiny smile, water-drop shape. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mf_slime",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat"
+   }
+  },
+  {
+   "batch": "B_몬스터5",
+   "name": "mf_rat",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 25,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. chubby little grey-brown dungeon mouse, huge round pink ears, big front teeth, thin curly tail, grumpy eyebrows, sitting low on four short legs. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mf_rat",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat"
+   }
+  },
+  {
+   "batch": "B_몬스터5",
+   "name": "mf_bat",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 25,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. fluffy round violet bat, small ball body with little spread wings, big yellow eyes, one tiny fang, floating. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mf_bat",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin"
+   }
+  },
+  {
+   "batch": "B_몬스터5",
+   "name": "mf_skel",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 25,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. small cute skeleton, oversized round white skull with big black eye holes, tiny bone body, wearing a dented little pot as a helmet. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mf_skel",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin"
+   }
+  },
+  {
+   "batch": "B_몬스터5",
+   "name": "mf_shroom",
+   "kind": "char",
+   "path": "/create-character-pro-flash",
+   "est": 25,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. walking mushroom creature, big red cap with cream dots, chubby cream stem body with sleepy face, two tiny feet. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mf_shroom",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin"
+   }
+  },
+  {
+   "batch": "C_몬스터5v3",
+   "name": "mv_slime",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. round squishy mint-green slime, glossy highlight on top, two big dot eyes, tiny smile, water-drop shape. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mv_slime",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat",
+    "outline": "single color black outline",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "C_몬스터5v3",
+   "name": "mv_rat",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. chubby little grey-brown dungeon mouse, huge round pink ears, big front teeth, thin curly tail, grumpy eyebrows, sitting low on four short legs. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mv_rat",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat",
+    "outline": "single color black outline",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "C_몬스터5v3",
+   "name": "mv_bat",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. fluffy round violet bat, small ball body with little spread wings, big yellow eyes, one tiny fang, floating. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mv_bat",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "C_몬스터5v3",
+   "name": "mv_skel",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. small cute skeleton, oversized round white skull with big black eye holes, tiny bone body, wearing a dented little pot as a helmet. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mv_skel",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail"
+   }
+  },
+  {
+   "batch": "C_몬스터5v3",
+   "name": "mv_shroom",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art, super-deformed chibi with a big round head and tiny body (two heads tall), big simple dark eyes, crisp readable silhouette, bold 1px near-black outline, few flat colors with one shadow tone, bright character colors that stand out on a dark dungeon floor, no dithering, no gore, no background, no shadow. walking mushroom creature, big red cap with cream dots, chubby cream stem body with sleepy face, two tiny feet. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "mv_shroom",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail"
+   }
   }
  ]
 }
