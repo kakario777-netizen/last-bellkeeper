@@ -1,65 +1,20 @@
 {
- "time": "2026-12-28 09:17 UTC",
+ "time": "2026-12-28 09:44 UTC",
  "tasks": [
   [
-   "c_archer_atk_north_3",
+   "f_i_fist_2",
    "완료",
-   9
+   1
   ],
   [
-   "c_thief_atk_north_11",
+   "f_i_fist_1",
    "완료",
-   9
+   1
   ],
   [
-   "c_hero_atk_north_11",
+   "f_i_fist_3",
    "완료",
-   9
-  ],
-  [
-   "c_thief_atk_north_3",
-   "완료",
-   9
-  ],
-  [
-   "c_hero_atk_north_3",
-   "완료",
-   9
-  ],
-  [
-   "c_archer_atk_north_11",
-   "완료",
-   9
-  ],
-  [
-   "c_mage_atk_north_3",
-   "완료",
-   9
-  ],
-  [
-   "c_guard_atk_north_11",
-   "완료",
-   9
-  ],
-  [
-   "c_guard_atk_north_3",
-   "완료",
-   9
-  ],
-  [
-   "c_mage_atk_north_11",
-   "완료",
-   9
-  ],
-  [
-   "c_leader_atk_north_11",
-   "완료",
-   9
-  ],
-  [
-   "c_leader_atk_north_3",
-   "완료",
-   9
+   1
   ]
  ],
  "balance_raw": {
@@ -71,12 +26,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 17395.0,
+   "generations": 17323.0,
    "total": 20000.0
   }
  },
- "before": 17408.0,
- "after": 17395.0,
- "used": 13.0,
- "result": "끝. 남은 횟수 17395.0, 사용 13.0"
+ "before": 17326.0,
+ "after": 17323.0,
+ "used": 3.0,
+ "result": "끝. 남은 횟수 17323.0, 사용 3.0"
 }
