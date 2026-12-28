@@ -1,0 +1,3 @@
+extends RefCounted
+const OBJ := {"chest": 0, "chest_open": 1, "spike0": 2, "spike1": 3, "trap": 4, "trap_on": 5, "shrine": 6, "shrine_off": 7, "coin": 8, "potion": 9, "scroll": 10, "altar": 11, "corpse": 12, "well": 13, "crow": 14, "coffin": 15, "fire0": 16, "fire1": 17, "mush": 18, "gamble": 19, "shop": 20, "cage": 21, "gate": 22, "crack": 23, "drop": 24, "i_fire": 25, "i_frost": 26, "i_smash": 27, "i_bolt": 28, "i_heal": 29, "i_time": 30, "i_blink": 31, "i_atk": 32, "i_def": 33, "i_poison": 34, "i_weak": 35, "i_dark": 36, "i_foot": 37, "i_soul": 38}
+const MON := ["rat", "skel", "bat", "zomb", "wolf", "spid", "wraith", "knight", "priest", "imp"]
