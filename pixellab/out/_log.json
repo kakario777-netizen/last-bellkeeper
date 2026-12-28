@@ -1,328 +1,73 @@
 {
- "time": "2026-12-28 19:14 UTC",
+ "time": "2026-12-28 19:22 UTC",
  "tasks": [
   [
-   "bg3_town2_2",
+   "f_dummy2_5",
    "완료",
    1
   ],
   [
-   "bg3_town2_1",
+   "f_dummy2_2",
    "완료",
    1
   ],
   [
-   "bg3_guild_1",
+   "f_dummy2_4",
    "완료",
    1
   ],
   [
-   "bg3_guild_2",
+   "f_dummy2_3",
    "완료",
    1
   ],
   [
-   "bg3_market_1",
+   "f_dummy2_1",
    "완료",
    1
   ],
   [
-   "bg3_smith_2",
+   "f_dummy2_6",
    "완료",
    1
   ],
   [
-   "bg3_shallow_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_market_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_smith_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_shallow_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_inn_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_rain_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_rain_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_inn_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_shrine_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_shrine_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_tavern_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_tavern_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_campnight_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_campnight_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_gate_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_gate_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_deep_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_deep_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_cliff_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_cliff_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_tomb_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_dawn_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_tomb_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_dawn_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_store_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_bridge_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_bridge_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_store_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_shields_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_shields_2",
-   "완료",
-   1
-  ],
-  [
-   "bg3_ritual_1",
-   "완료",
-   1
-  ],
-  [
-   "bg3_exit_1",
-   "완료",
-   1
-  ],
-  [
-   "c_punch_5",
+   "c_toast_hero_17",
    "완료",
    9
   ],
   [
-   "bg3_ritual_2",
-   "완료",
-   1
-  ],
-  [
-   "c_punch_17",
+   "c_toast_thief_5",
    "완료",
    9
   ],
   [
-   "bg3_exit_2",
-   "완료",
-   1
-  ],
-  [
-   "c_punch_29",
+   "c_toast_thief_17",
    "완료",
    9
   ],
   [
-   "c_run_5",
+   "c_toast_hero_5",
    "완료",
    9
   ],
   [
-   "c_run_17",
+   "c_toast_guard_5",
    "완료",
    9
   ],
   [
-   "c_run_29",
+   "c_toast_archer_17",
    "완료",
    9
   ],
   [
-   "c_pant_5",
+   "c_toast_guard_17",
    "완료",
    9
   ],
   [
-   "c_pant_29",
-   "완료",
-   9
-  ],
-  [
-   "c_pant_17",
-   "완료",
-   9
-  ],
-  [
-   "c_limpfall_5",
-   "완료",
-   9
-  ],
-  [
-   "c_limpfall_17",
-   "완료",
-   9
-  ],
-  [
-   "c_limpfall_29",
-   "완료",
-   9
-  ],
-  [
-   "c_topple_5",
-   "완료",
-   9
-  ],
-  [
-   "c_topple_17",
-   "완료",
-   9
-  ],
-  [
-   "c_slimehit_5",
-   "완료",
-   9
-  ],
-  [
-   "c_slimehit_17",
-   "완료",
-   9
-  ],
-  [
-   "c_topple_29",
-   "완료",
-   9
-  ],
-  [
-   "c_slimehit_29",
-   "완료",
-   9
-  ],
-  [
-   "f_dummy_1",
-   "완료",
-   1
-  ],
-  [
-   "f_dummy_2",
-   "완료",
-   1
-  ],
-  [
-   "c_slimejump_5",
-   "완료",
-   9
-  ],
-  [
-   "f_dummy_3",
-   "완료",
-   1
-  ],
-  [
-   "c_slimejump_17",
-   "완료",
-   9
-  ],
-  [
-   "f_dummy_4",
-   "완료",
-   1
-  ],
-  [
-   "c_slimejump_29",
+   "c_toast_archer_5",
    "완료",
    9
   ]
@@ -336,12 +81,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 15007.0,
+   "generations": 14994.0,
    "total": 20000.0
   }
  },
- "before": 15432.0,
- "after": 15007.0,
- "used": 425.0,
- "result": "끝. 남은 횟수 15007.0, 사용 425.0"
+ "before": 15007.0,
+ "after": 14994.0,
+ "used": 13.0,
+ "result": "끝. 남은 횟수 14994.0, 사용 13.0"
 }
