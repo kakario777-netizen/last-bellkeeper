@@ -70,17 +70,16 @@ run = json.load(open(f"{HERE}/run.json")); plan = json.load(open(f"{HERE}/plan.j
 start = left(); log["before"] = start; print("남은 횟수:", start)
 if start is None: finish("키가 맞지 않거나 접속이 안 됩니다.")
 if not run["batches"]: finish("확인만 했습니다. 생성 없음.")
-for t in [t for t in plan["tasks"] if t["batch"] in run["batches"]]:
+todo = [t for t in plan["tasks"] if t["batch"] in run["batches"] and (t["name"] in run.get("redo", []) or not os.path.exists(f"{OUT}/{t['name']}/done.json"))]
+if sum(t["est"] for t in todo) > run["max_spend"]: finish(f"예상 {sum(t['est'] for t in todo)}회가 한도 {run['max_spend']}회를 넘어 시작하지 않음")
+def one(t):
     n = t["name"]; done = f"{OUT}/{n}/done.json"
-    if os.path.exists(done) and n not in run.get("redo", []): continue
-    now = left(); used = (start - now) if now is not None else None
-    if used is None or used + t["est"] > run["max_spend"]: finish(f"한도에 닿아 멈춤: {n} 앞 (사용 {used})")
     body = fill(t["body"])
     if t.get("char"):
         body["character_id"] = cid(t["char"])
-        if not body["character_id"]: log["tasks"].append([n, "먼저 만들 캐릭터가 없음"]); continue
+        if not body["character_id"]: log["tasks"].append([n, "먼저 만들 캐릭터가 없음"]); return
     print("==", n); r = req("POST", t["path"], body)
-    if "_error" in r: log["tasks"].append([n, r]); continue
+    if "_error" in r: log["tasks"].append([n, r]); return
     ok, last = wait(r); saved = 0
     if t["kind"] in ("char", "state"):
         c = r.get("character_id") or (last or {}).get("character_id") or ((last or {}).get("last_response") or {}).get("character_id")
@@ -100,5 +99,11 @@ for t in [t for t in plan["tasks"] if t["batch"] in run["batches"]]:
     else: saved += png(find(last) or find(r), f"{OUT}/{n}/img.png")
     log["tasks"].append([n, "완료" if ok and saved else "실패", saved])
     if ok and saved: os.makedirs(f"{OUT}/{n}", exist_ok=True); json.dump({"saved": saved}, open(done, "w"))
+from concurrent.futures import ThreadPoolExecutor
+def safe(t):
+    try: one(t)
+    except Exception as e: log["tasks"].append([t["name"], "오류 " + repr(e)[:200]])
+for dep in (False, True):   # 캐릭터를 먼저, 그 캐릭터를 쓰는 동작은 다음에
+    with ThreadPoolExecutor(5) as ex: list(ex.map(safe, [t for t in todo if bool(t.get("char")) == dep]))
 end = left(); log["after"] = end; log["used"] = start - end if end is not None else None
 finish(f"끝. 남은 횟수 {end}, 사용 {log['used']}")

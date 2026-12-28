@@ -111,6 +111,13 @@ for n,d,tp in [("slime3","a slime: one single dome-shaped blob of mint-green jel
  ("bat3","a small round violet bat hovering in the air, wide leathery wings fully spread to both sides, pointed ears, big yellow eyes, one tiny fang.","mannequin")]:
     for sz in (24,32):
         add("F_작은몬스터",f"mf_{n}_{sz}","char","/create-character-pro-flash",dict(description=BEAST+d+" Exactly one creature, centered, facing the viewer.",name=n,view="low top-down",image_size=dict(width=sz,height=sz),template_id=tp),8)
+LOOK=" Every view must be easy to read. Exactly one creature, centered, facing the viewer."
+G2=[("rat4","a small brown-grey mouse standing on all four short legs, long low horizontal body, two medium round pink ears, short pink tail, one little front tooth, grumpy eyebrows. Not sitting, not standing upright.","cat"),
+("bat4","a small round violet bat hovering in the air, one ball-shaped fluffy body without a separate belly, two short pointed ears, two wide dark violet wings always spread open, big yellow eyes, one tiny white fang. No legs, no feet, no tail.","mannequin"),
+("skel4","a small cute skeleton, big round white skull with two black eye holes, wearing a dented round grey iron pot as a hat. Simple readable body: short white spine with two ribs, two thick white arm bones, two thick white leg bones standing clearly apart.","mannequin")]
+for n,d,tp in G2:
+    for sd in range(1,7):
+        v3("G_다시고르기",f"g_{n}_{sd}",d+LOOK,32,tp); T[-1]["body"]["description"]=BEAST+d+LOOK; T[-1]["body"]["seed"]=sd*101
 json.dump({"tasks":T},open("pixellab/plan.json","w"),ensure_ascii=False,indent=1)
 if __name__=="__main__":
     from collections import OrderedDict

@@ -2733,6 +2733,366 @@
     },
     "template_id": "mannequin"
    }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_rat4_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small brown-grey mouse standing on all four short legs, long low horizontal body, two medium round pink ears, short pink tail, one little front tooth, grumpy eyebrows. Not sitting, not standing upright. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_rat4_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 101
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_rat4_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small brown-grey mouse standing on all four short legs, long low horizontal body, two medium round pink ears, short pink tail, one little front tooth, grumpy eyebrows. Not sitting, not standing upright. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_rat4_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 202
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_rat4_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small brown-grey mouse standing on all four short legs, long low horizontal body, two medium round pink ears, short pink tail, one little front tooth, grumpy eyebrows. Not sitting, not standing upright. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_rat4_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 303
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_rat4_4",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small brown-grey mouse standing on all four short legs, long low horizontal body, two medium round pink ears, short pink tail, one little front tooth, grumpy eyebrows. Not sitting, not standing upright. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_rat4_4",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 404
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_rat4_5",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small brown-grey mouse standing on all four short legs, long low horizontal body, two medium round pink ears, short pink tail, one little front tooth, grumpy eyebrows. Not sitting, not standing upright. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_rat4_5",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 505
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_rat4_6",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small brown-grey mouse standing on all four short legs, long low horizontal body, two medium round pink ears, short pink tail, one little front tooth, grumpy eyebrows. Not sitting, not standing upright. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_rat4_6",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "cat",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 606
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_bat4_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round violet bat hovering in the air, one ball-shaped fluffy body without a separate belly, two short pointed ears, two wide dark violet wings always spread open, big yellow eyes, one tiny white fang. No legs, no feet, no tail. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_bat4_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 101
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_bat4_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round violet bat hovering in the air, one ball-shaped fluffy body without a separate belly, two short pointed ears, two wide dark violet wings always spread open, big yellow eyes, one tiny white fang. No legs, no feet, no tail. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_bat4_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 202
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_bat4_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round violet bat hovering in the air, one ball-shaped fluffy body without a separate belly, two short pointed ears, two wide dark violet wings always spread open, big yellow eyes, one tiny white fang. No legs, no feet, no tail. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_bat4_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 303
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_bat4_4",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round violet bat hovering in the air, one ball-shaped fluffy body without a separate belly, two short pointed ears, two wide dark violet wings always spread open, big yellow eyes, one tiny white fang. No legs, no feet, no tail. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_bat4_4",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 404
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_bat4_5",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round violet bat hovering in the air, one ball-shaped fluffy body without a separate belly, two short pointed ears, two wide dark violet wings always spread open, big yellow eyes, one tiny white fang. No legs, no feet, no tail. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_bat4_5",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 505
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_bat4_6",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small round violet bat hovering in the air, one ball-shaped fluffy body without a separate belly, two short pointed ears, two wide dark violet wings always spread open, big yellow eyes, one tiny white fang. No legs, no feet, no tail. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_bat4_6",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 606
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_skel4_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small cute skeleton, big round white skull with two black eye holes, wearing a dented round grey iron pot as a hat. Simple readable body: short white spine with two ribs, two thick white arm bones, two thick white leg bones standing clearly apart. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_skel4_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 101
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_skel4_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small cute skeleton, big round white skull with two black eye holes, wearing a dented round grey iron pot as a hat. Simple readable body: short white spine with two ribs, two thick white arm bones, two thick white leg bones standing clearly apart. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_skel4_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 202
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_skel4_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small cute skeleton, big round white skull with two black eye holes, wearing a dented round grey iron pot as a hat. Simple readable body: short white spine with two ribs, two thick white arm bones, two thick white leg bones standing clearly apart. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_skel4_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 303
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_skel4_4",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small cute skeleton, big round white skull with two black eye holes, wearing a dented round grey iron pot as a hat. Simple readable body: short white spine with two ribs, two thick white arm bones, two thick white leg bones standing clearly apart. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_skel4_4",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 404
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_skel4_5",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small cute skeleton, big round white skull with two black eye holes, wearing a dented round grey iron pot as a hat. Simple readable body: short white spine with two ribs, two thick white arm bones, two thick white leg bones standing clearly apart. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_skel4_5",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 505
+   }
+  },
+  {
+   "batch": "G_다시고르기",
+   "name": "g_skel4_6",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese RPG monster pixel art, very simple shape, crisp readable silhouette, solid 1px black outline all around, few flat bright colors with one shadow tone, big dark eyes, no dithering, no gore, no background, no shadow. a small cute skeleton, big round white skull with two black eye holes, wearing a dented round grey iron pot as a hat. Simple readable body: short white spine with two ribs, two thick white arm bones, two thick white leg bones standing clearly apart. Every view must be easy to read. Exactly one creature, centered, facing the viewer.",
+    "name": "g_skel4_6",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 606
+   }
   }
  ]
 }
