@@ -5,6 +5,7 @@ func _init() -> void:
 	var n := 60
 	var a := OS.get_cmdline_user_args()
 	if a.size(): n = int(a[0])
+	if a.size() > 1 and a[1] == "story": story(n); quit(); return
 	var metas := {"처음": {}, "강화 중간": {pas={hp=3, atk=1, def=1, mp=2, luck=1}, start="wep"}, "강화 끝": {pas={hp=5, atk=3, def=2, mp=4, luck=3}, start="fire"}}
 	for name in metas:
 		var ts := []; var fs := []; var cs := []; var lv := []; var ks := {}
@@ -24,12 +25,16 @@ static func step(s) -> void:
 	if not s.pend.is_empty():
 		match s.pend.k:
 			"level": s.choose(s.rng.randi() % 3)
-			"stairs": s.choose(0)
+			"stairs", "scene": s.choose(0)
 			"event": s.choose(0 if s.can(0) and s.p.hp > s.p.mhp * .5 or s.pend.s == "fire" else s.Dlast())
 			"shop":
 				for i in s.pend.items.size(): s.choose(i)
 				s.choose(-1)
 		return
+	if not s.zone.is_empty() and s.ix(s.p.x, s.p.y) in s.zone.c: # 예고된 자리에서 비킨다
+		for k in 4:
+			var q: Vector2i = s.pv() + s.DIRS[k]
+			if s.open(q) and s.mon_at(q).is_empty() and not s.ix(q.x, q.y) in s.zone.c: s.move(k); return
 	var adj := -1
 	for k in 4: if not s.mon_at(s.pv() + s.DIRS[k]).is_empty(): adj = k
 	var near: Array = s.seen_mons(7)
@@ -47,6 +52,7 @@ static func step(s) -> void:
 		if s.p.skill.has("fire") and s.p.mp >= 4 and s.skill("fire"): return
 		if s.p.skill.has("frost") and s.p.mp >= 5 and s.skill("frost"): return
 		s.move(adj); return
+	if s.foe_key() != "" and s.grid[s.ix(s.p.x, s.p.y)] == 6 and near.is_empty(): s.wait(); return
 	if near.is_empty() and s.p.hp < s.p.mhp * .45 and s.turn % 80 < 60: s.wait(); return
 	var k := goal(s)
 	if k < 0: s.wait(); return
@@ -71,3 +77,25 @@ static func goal(s) -> int: # 보이는 물건 → 안 가 본 곳 → 계단
 	if g < 0: return -1
 	while from[g] != st: g = from[g]
 	return s.DIRS.find(s.pos(g) - s.pv())
+
+static func story(n: int) -> void: # 한 사람이 처음부터 끝까지: 몇 번 죽고 나가는가
+	var D := preload("res://data.gd"); var ds := []; var tot := []; var log := {}
+	for i in n:
+		var meta := {mode="story", pas={}, start="", slain=[], met=[], cred=0}; var die := 0; var tt := 0
+		while die < 120:
+			var s := Sim.new(); s.new_run(i * 1000 + die, meta); play(s); tt += s.turn
+			if OS.has_environment("DBG"): print(die, " 턴 ", s.turn, " 층 ", s.depth, " ", s.killer, " 동료 ", s.slain, " 만남 ", s.met, " ", s.won)
+			for k in s.slain: if not k in meta.slain: log[k] = log.get(k, []) + [die]
+			meta.slain = s.slain; meta.met = s.met; meta.start = ""
+			if s.won: break
+			die += 1; meta.cred += s.credit()
+			for t in 9: # 가장 싼 능력부터 산다
+				var b := ""; var c := 999
+				for k in D.PASSIVE:
+					var l: int = meta.pas.get(k, 0)
+					if k != "luck" and l < D.PASSIVE[k].c.size() and D.PASSIVE[k].c[l] < c: c = D.PASSIVE[k].c[l]; b = k
+				if b != "" and c <= meta.cred: meta.cred -= c; meta.pas[b] = int(meta.pas.get(b, 0)) + 1
+				else: break
+		ds.append(die); tot.append(tt)
+	ds.sort(); tot.sort(); print("나가기까지 죽은 횟수 ", ds, " 전체 턴 ", tot)
+	for k in log: log[k].sort(); print(D.MON[k].n, " 를 넘긴 때 ", log[k])

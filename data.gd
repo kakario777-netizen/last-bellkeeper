@@ -8,6 +8,12 @@ const MON := {
 	"bat": {n="박쥐", hp=12, atk=4, def=0, xp=9, tr="drain"},
 	"shroom": {n="독버섯", hp=19, atk=5, def=0, xp=11, tr="poison"},
 	"skel": {n="해골 병사", hp=19, atk=7, def=1, xp=13, tr=""},
+	# 스토리 모드의 옛 동료
+	"thief": {n="하루", hp=42, atk=5, def=0, xp=40, tr="fast"},
+	"archer": {n="시아", hp=44, atk=6, def=0, xp=50, tr="range"},
+	"guard": {n="태오", hp=54, atk=7, def=2, xp=60, tr=""},
+	"mage": {n="리안", hp=54, atk=7, def=0, xp=70, tr=""},
+	"leader": {n="가온", hp=84, atk=8, def=2, xp=90, tr=""},
 }
 const POOL := [["slime", 1], ["rat", 1], ["bat", 2], ["shroom", 3], ["skel", 4]] # 이름, 나오기 시작하는 층
 const WEP := [["맨손",0],["녹슨 단검",2],["낡은 검",4],["벌목 도끼",6],["쇠망치",8],["축복받은 검",11]]

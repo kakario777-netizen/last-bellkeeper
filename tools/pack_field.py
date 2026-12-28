@@ -17,6 +17,29 @@ for n,out in(('hero','hero_a0w0'),('slime','m_slime'),('rat','m_rat'),('bat','m_
             S.paste(c,(k*32,r*32))
     b=rd(f'pixellab/fix/{n}/south.png').getbbox()
     S.save(DST+out+'.png'); chars[out]=dict(w=32,h=32,foot=b[3],cx=(b[0]+b[2])//2,top=b[1],a=dict(idle=[0,3]))
+# 스토리 사람들: 고른 후보를 그대로 쓴다(몸 가운데 = 16)
+for out,src in(('thief','p_thief_2'),('archer','p_archer_3'),('guard','p_guard_2'),('mage','p_mage_2'),('leader','p_leader_3'),('recep','p_recep_1'),('smithy','p_smithy_2'),('vet','p_vet_2')):
+    S=Image.new('RGBA',(96,96)); B=None
+    for r,d in enumerate(('south','north','west')):
+        im=rd(f'{O}{src}/{d}.png'); b=im.getbbox(); h=b[3]-b[1]; B=B or b
+        for k,cut in enumerate((None,b[1]+int(h*.72),b[1]+int(h*.55))):
+            c=im
+            if cut is not None:
+                c=Image.new('RGBA',(32,32)); c.paste(im.crop((0,cut+1,32,32)),(0,cut+1)); c.paste(im.crop((0,0,32,cut)),(0,1))
+            S.paste(c,(k*32,r*32))
+    S.save(DST+'m_'+out+'.png'); chars['m_'+out]=dict(w=32,h=32,foot=B[3],cx=16,top=B[1],a=dict(idle=[0,3]))
+    if any(0<a<255 for a in S.getchannel('A').getdata()): print('반투명',out)
+os.makedirs('art/bg',exist_ok=True)
+for k,n in dict(town=2,guild=1,tavern=2,inn=1,market=1,smith=2,train=1,shrine=2,forest=1,gate=2,shallow=1,campnight=1,deep=2,cliff=2,tomb=2,rain=1).items():
+    im=rd(f'{O}bg_{n and k}_{n}/img.png').convert('RGB'); px=im.load()
+    g=im.convert('L'); w,h=im.size  # 위아래에 딸려 온 검은 띠를 잘라 낸다
+    rows=[y for y in range(h) if max(g.crop((0,y,w,y+1)).getdata())>34]
+    im=im.crop((0,rows[0],w,rows[-1]+1))
+    if k=='forest':  # 팻말의 엉터리 글자를 지운다
+        d=ImageDraw.Draw(im); c=im.getpixel((226,59)); d.rectangle((225,58,254,66),fill=c); d.rectangle((225,68,254,74),fill=c)
+        for x in(230,241,249): d.line((x,61,x+4,61),fill=(112,72,66)); d.line((x-3,71,x+2,71),fill=(112,72,66))
+    im.save(f'art/bg/{k}.png'); print(k,im.size)
+Image.open(O+'dawn_1/img.png').convert('RGB').save('art/bg/dawn.png')
 def put(name,im,crop=True):
     if crop: im=im.crop(im.getbbox())
     im.save(DST+name+'.png'); img[name]=[im.width,im.height]
@@ -26,6 +49,7 @@ P=dict(chest='chest2_1',chest_open='chest2_open_2',crate='crate2_3',barrel='barr
 for k,v in P.items():
     f=f'{O}f_{v}/img.png'
     if os.path.exists(f): put('o_'+k,rd(f))
+put('o_idol',rd(O+'f_idol_1/img.png')); put('o_ring',rd(O+'f_ring_3/img.png'))
 sh=rd(DST+'o_shrine.png'); g=sh.copy()   # 다 쓴 석상: 눈빛이 꺼짐
 for y in range(g.height):
     for x in range(g.width):
