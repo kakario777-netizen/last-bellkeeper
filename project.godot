@@ -10,14 +10,14 @@ boot_splash/bg_color=Color(0.03, 0.03, 0.05, 1)
 boot_splash/show_image=false
 
 [display]
-window/size/viewport_width=180
-window/size/viewport_height=360
-window/size/window_width_override=360
-window/size/window_height_override=780
+window/size/viewport_width=390
+window/size/viewport_height=180
+window/size/window_width_override=1170
+window/size/window_height_override=540
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
-window/handheld/orientation=1
+window/handheld/orientation=4
 
 [rendering]
 renderer/rendering_method="gl_compatibility"

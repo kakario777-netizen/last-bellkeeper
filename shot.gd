@@ -7,7 +7,7 @@ func _init() -> void:
 	run()
 func snap(name: String) -> void:
 	RenderingServer.render_loop_enabled = true  # --fixed-fps 필요
-	await process_frame; await process_frame
+	for i in (3 if name.begins_with("anim") else 16): await process_frame # 안개가 걷힐 때까지
 	root.get_texture().get_image().save_png("res://shots/%s.png" % name)
 	RenderingServer.render_loop_enabled = false
 func until(seedn: int, cond: Callable, lim := 3000) -> bool:
