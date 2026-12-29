@@ -72,7 +72,8 @@ func st(dep: int, foes: Array) -> void:
 	print("방 못 찾음")
 func news() -> void: # 새 몬스터·함정·물건
 	m.meta.note = {"rat": 2, "skel": 1, "spike": 1, "acorn": 3, "explore": 1, "edge": 1, "slime": 1}; m.meta.pick = ["rat", "skel"]
-	m.scr = "note"; await snap("70_note"); m.npage = 3; await snap("71_note3"); m.npage = 0
+	m.meta.trace = {"tae": 3, "so": 5}; m.meta.relic = {"r_bell": true, "r_diary": true, "r_shoe": true}; m.meta.story.merge({hint={"thief": 3, "archer": 1}, boon={"thief": "wep"}, lose={"archer": 2}, slain=["thief"], met=["thief", "archer"], deaths=9}, true)
+	m.scr = "note"; m.npage = 4; await snap("83_relic"); m.nread = "r_diary"; await snap("84_relic2"); m.nread = ""; m.npage = 5; await snap("85_people"); m.npage = 0; await snap("70_note"); m.npage = 3; await snap("71_note3"); m.npage = 0
 	for w in ["free", "story"]:
 		m.set_mode(w); m.s = m.Sim.new(); m.s.new_run(12, {mode=w, note=m.meta.note, pick=m.meta.pick})
 		if w == "story": m.md.merge({intro=true, revived=true}, true)
@@ -87,6 +88,8 @@ func news() -> void: # 새 몬스터·함정·물건
 	m.s.p.tt = {"back": true, "chip": true, "grudge": true, "five": true}; m.s.p.scr = ["bomb", "bread", "bolt", "map", "smoke"]; m.s.p.w = 7; await snap("78_water"); m.pop = "info"; m.info_tab = 1; await snap("79_traits"); m.info_tab = 0; m.pop = ""
 	m.s.pend = {k="level", o=["fist", "attic", "grudge"]}; await snap("80_level"); m.s.pend = {k="level", o=["fire", "heart", "payback"]}; await snap("81_level")
 	for e in ["scale", "doors", "notes", "party", "hurtman", "ringroom", "fire"]: m.s.pend = {k="event", s=e, c=0}; await snap("82_" + e)
+	st(6, [["skel", V.call(2, 0)]]); m.s.p.skill = {"fire": 1, "frost": 1, "smash": 1, "steal": 1, "shot": 1, "brace": 1, "circle": 1}; m.s.p.scr = ["r_bell", "bomb"]; m.s.objs[m.s.ix(m.s.p.x - 2, m.s.p.y)] = {k="relic", s="r_shoe"}; m.s.objs[m.s.ix(m.s.p.x - 2, m.s.p.y + 1)] = {k="trace", s="tae"}; m.s.objs[m.s.ix(m.s.p.x - 1, m.s.p.y + 1)] = {k="hint", s="thief"}; m.s.skill("circle"); m.s.ev.clear(); m.sync(); await snap("86_skills")
+	m.s.pend = {k="spoil", s="archer"}; await snap("87_spoil"); m.s.pend = {}; m.s.objs[m.s.ix(m.s.p.x, m.s.p.y)] = {k="trace", s="do"}; m.s.trace = {"do": 4}; m.s._step(); m.s.ev.clear(); await snap("88_trace"); m.s.pend = {}; m.s._effect(["relic", 1]); m.s.ev.clear(); await snap("89_story"); m.s.pend = {k="level", o=["shield", "hp", "blood"]}; await snap("90_name"); m.s.pend = {}
 	st(6, []); m.s.ft = 205; await snap("77_hunter")
 	st(4, [["acorn", V.call(1, 0)], ["rat", V.call(2, 0)]]); m.s.wait(); m.play_events(); await snap("52_fuse")
 	st(4, [["slime", V.call(-2, 0)]]); var i := 0
@@ -104,7 +107,7 @@ func run() -> void:
 	m = load("res://main.tscn").instantiate(); root.add_child(m)
 	for a in OS.get_cmdline_user_args(): if a.begins_with("skin="): m.SK = a.substr(5)
 	await process_frame
-	m.meta = {note={}, pick=[], mix={"gasfire": true, "icepush": true}, weight=0, gift={}, cred=9, pas={hp=2, atk=1}, start="", best=512, deep=4, runs=4, story=m.STORY0.duplicate(true)}
+	m.meta.merge({note={}, pick=[], mix={"gasfire": true, "icepush": true}, weight=0, gift={}, cred=9, pas={hp=2, atk=1}, start="", best=512, deep=4, runs=4, story=m.STORY0.duplicate(true)}, true)
 	m.md = m.meta
 	if "stouch" in OS.get_cmdline_user_args(): await story_touch(); await ending(); quit(); return
 	if "new" in OS.get_cmdline_user_args(): await news(); quit(); return

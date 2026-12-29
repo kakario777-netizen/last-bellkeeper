@@ -81,6 +81,15 @@ func _init() -> void:
 	ok("달아나는 상자가 사라짐", s.mons.is_empty())
 	s = prep([]); s._trait("heart"); s.p.hp = 5; s._harm(50, "생쥐"); ok("두 번째 심장", not s.dead and s.p.hp > 5); s._harm(999, "생쥐"); ok("심장은 한 번뿐", s.dead)
 	for g0 in ["item", "map"]: s = S.new(); s.new_run(5, {gift={k=g0, depth=1, who="rat"}}); ok("다음의 나 " + g0, s.gift.is_empty() and s.ev.any(func(e): return e.t == "say" and "지난번" in e.s))
+	# 유품·흔적·동료의 기술
+	for k in D.SCROLL: if D.SCROLL[k].has("relic"): s = prep([]); s.p.scr = [k]; s.p.w = 5; s.objs[s.ix(s.p.x, s.p.y)] = {k="event", s="fire"}; s.pend = {k="event", s="fire", c=s.ix(s.p.x, s.p.y)}; var cn: bool = s.can(2); s.choose(2); ok("유품 " + k, cn and s.gave.has(k) and s.p.w < 5 and not k in s.p.scr and s.pend.get("k", "") in ["read", "level", "trinket"])
+	s = prep([]); for i in 5: s.pend = {}; s.objs[s.ix(s.p.x, s.p.y)] = {k="trace", s="tae"}; s._step()
+	ok("짐꾼 흔적", s.trace.tae == 5 and s.p.def == 1)
+	s = prep([["skel", Vector2i(1, 0)]]); s.p.dir = 3; for k in ["steal", "shot", "brace", "circle"]: s.p.skill[k] = 1
+	hp = s.mons[0].hp; ok("슬쩍", s.skill("steal") and s.cdl("steal") == 12 and s.mons[0].hp < hp); hp = s.mons[0].hp; ok("비껴 쏘기", s.skill("shot") and s.mons[0].hp < hp); hp = s.mons[0].hp; s.p.hp = 200; s.skill("brace"); ok("버티기", s.mons[0].hp < hp and s.p.hp > 196)
+	hp = s.mons[0].hp; s.skill("circle"); s.wait(); ok("마법진", s.mons[0].hp < hp - 10 and s.mine.is_empty())
+	for f in ["thief", "archer", "guard", "mage"]: for c in 2: s = prep([["rat", Vector2i(1, 0)]]); s.pend = {k="scene", s="fall_" + f}; s.choose(0); var sp: bool = s.pend.get("k", "") == "spoil"; s.choose(c); ok("동료에게서 " + f, sp and s.boon.has(f)); s.p.hp = 20; s.wait(); s.wait()
+	for dp in range(1, 16): for sd in 4: s = S.new(); s.new_run(sd * 7 + dp, {mode="story", deaths=50, weight=12, hint={thief=3}, trace={do=5}, lose={mage=7}}); s.depth = dp; s.enter_floor(); if s.objs.keys().any(func(i): return s.grid[i] != 1): ok("물건이 벽에 %d" % dp, false)
 	for k in D.TRAIT: for sd in 3: # 특성 하나씩 넣고 돌려 본다
 		s = S.new(); s.new_run(70 + sd, {pas={hp=5, atk=2}, weight=12}); s._trait(k); for i in 80: Bot.step(s)
 	for k in D.NOTE: for lv in [1, 2]: # 모든 줄을 넣고 오류 없이 돌아가나

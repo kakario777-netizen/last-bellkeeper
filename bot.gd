@@ -25,7 +25,9 @@ static func step(s) -> void:
 	if not s.pend.is_empty():
 		match s.pend.k:
 			"level": s.choose(s.rng.randi() % 3)
-			"stairs", "scene", "trinket": s.choose(0)
+			"stairs", "scene", "trinket", "read": s.choose(0)
+			"spoil": s.choose(s.rng.randi() % 2)
+			"event" when s.pend.s == "fire" and s.relics().size(): s.choose(2)
 			"event": s.choose(0 if s.can(0) and s.p.hp > s.p.mhp * .5 or s.pend.s == "fire" else s.Dlast())
 			"shop":
 				for i in s.pend.items.size(): s.choose(i)
@@ -60,6 +62,7 @@ static func step(s) -> void:
 	if adj >= 0:
 		s.p.dir = adj
 		if s.p.skill.has("smash") and s.p.cd == 0 and s.skill("smash"): return
+		for sk in ["steal", "circle", "shot", "brace"]: if s.p.skill.has(sk) and s.cdl(sk) == 0 and s.skill(sk): return
 		if s.p.skill.has("fire") and s.p.mp >= 4 and s.skill("fire"): return
 		if s.p.skill.has("frost") and s.p.mp >= 5 and s.skill("frost"): return
 		s.move(adj); return
@@ -84,7 +87,7 @@ static func _goal(s, safe: bool) -> int:
 		var a: int = q[h]; h += 1
 		var o: Dictionary = s.objs.get(a, {})
 		if a != st and not fl.has_point(s.pos(a)):
-			if tgt < 0 and s.seen[a] and (o.get("k", "") in ["coin", "potion", "scroll", "event", "shop"] or (o.get("k", "") in ["chest", "shrine"] and not o.get("open", false) and not o.get("done", false))): tgt = a; break
+			if tgt < 0 and s.seen[a] and ((o.get("k", "") == "relic" and s.p.scr.size() < s.cap()) or o.get("k", "") in ["coin", "potion", "scroll", "event", "shop", "trace", "hint"] or (o.get("k", "") in ["chest", "shrine"] and not o.get("open", false) and not o.get("done", false))): tgt = a; break
 			if fr < 0 and not s.seen[a]: fr = a
 			if s.grid[a] == 6: ex = a; continue
 		for d: int in [w, -w, -1, 1]:
@@ -106,7 +109,7 @@ static func story(n: int, base := 0) -> void: # 한 사람이 처음부터 끝�
 			var s := Sim.new(); s.new_run((i + base) * 1000 + die, meta); play(s); tt += s.turn
 			if OS.has_environment("DBG"): print(die, " 턴 ", s.turn, " 층 ", s.depth, " ", s.killer, " 동료 ", s.slain, " 만남 ", s.met, " ", s.won)
 			for k in s.slain: if not k in meta.slain: log[k] = log.get(k, []) + [die]
-			meta.weight = int(s.p.w * .6); for k in s.learn: meta.note[k] = int(meta.note.get(k, 0)) + 1
+			meta.weight = int(s.p.w * .6); meta.trace = s.trace; meta.hint = s.hint; meta.boon = s.boon; meta.lose = s.lose; meta.relic = s.gave; meta.deaths = die; for k in s.learn: meta.note[k] = int(meta.note.get(k, 0)) + 1
 			var nk: Array = meta.note.keys(); nk.sort_custom(func(a, b): return meta.note[a] > meta.note[b]); meta.pick = nk.slice(0, 3); fl.append(float(s.turn) / s.depth)
 			meta.slain = s.slain; meta.met = s.met; meta.start = ""
 			if s.won: break
