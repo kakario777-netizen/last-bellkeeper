@@ -24,7 +24,7 @@ def save(name,x,q=4): subprocess.run(['ffmpeg','-v','error','-y','-f','s16le','-
 P=dict(
  punch=(-21,170,6500,.3,['punch2+claw~1.1*.45','cloth+punch2~.85*.45','punch2~.88+claw*.6','punch1']), blade=(-20,170,6500,.35,['blade1','blade2','blade1~.9+blade2*.4']),
  bone=(-20,170,6500,.35,['bone','bone~.9+cloth*.4']), clink=(-21,250,5500,.4,['clink','clink~.9']), squish=(-20,150,6000,.45,['jelly','slimecut','jelly~.88']),
- heavy=(-18,120,6000,.5,['power~.85+claw~.75*.7','power~.92+cloth~.75*.7','mallet','axe']), crit=(-17,120,6500,.5,['crit+power~.9*.6','power+bone*.6']),
+ heavy=(-18,120,6000,.5,['power~.85+claw~.75*.7','power~.92+cloth~.75*.7']), crit=(-17,120,6500,.5,['crit+power~.9*.6','power+bone*.6']),
  soft=(-24,120,5000,.35,['pat','cloth~.85']), hurt=(-19,150,5500,.35,['claw','cloth~.8+claw~1.1*.6','claw~.88']), dummy=(-23,150,5000,.45,['straw~.85+pat*.8']),
  swing=(-28,250,5000,.35,['swing1','swing2']), miss=(-28,200,5000,.4,['dodge','dodge~1.12']),
  step=(-29,120,4000,.3,['step1','step2','step1~.92','step2~1.1']), step_wood=(-29,120,3500,.3,['stepwood','stepwood~1.1','stepwood~.92']), grass=(-31,200,4500,.45,['grass','grass~.88']), slide=(-26,150,4500,.9,['drag']),
