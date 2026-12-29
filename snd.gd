@@ -3,7 +3,8 @@ extends Node
 const N := preload("res://sfx_index.gd").N
 const JIT := {"step": .10, "grass": .08, "swing": .08, "punch": .07, "blade": .07, "hurt": .06, "coin": .05, "tap": .04} # 칠 때마다 조금씩 다른 높이
 const GAP := {"boom": .5, "bolt": .3, "soft": .09, "alert": .25, "good": .3, "bad": .3, "equip": .3} # 한꺼번에 여럿이 나도 한 번만
-const VOICE := {"thief": "man", "archer": "man", "guard": "man", "mage": "man", "leader": "man"}
+const VOICE := {"thief": "man", "archer": "woman", "guard": "man", "mage": "man", "leader": "man"}
+const FALL := {"stab": "slash", "mug": "block", "collapse": "thud", "v_woman": "v_man", "d_woman": "d_man"} # 새 소리가 아직 없으면 대신 내는 것
 var on := {sfx=true, bgm=true}
 var st := {}; var pool := []; var k := 0; var lastv := {}; var at := {}; var clock := 0.0
 var lay := {} # 겹쳐 흐르는 소리: 이름 -> [재생기, 목표 크기, 지금 크기]
@@ -14,6 +15,7 @@ func _ready() -> void:
 	for n in N: for i in N[n]: st["%s_%d" % [n, i]] = load("res://sfx/%s_%d.ogg" % [n, i])
 	for i in 14: var p := AudioStreamPlayer.new(); add_child(p); pool.append(p)
 func play(n: String, db := 0.0, pit := 1.0) -> void:
+	if not N.has(n): n = FALL.get(n, n)
 	log.append(n)
 	if log.size() > 400: log = log.slice(200)
 	if not on.sfx or not N.has(n) or clock - at.get(n, -9.0) < GAP.get(n, .045): return
@@ -26,7 +28,7 @@ func play(n: String, db := 0.0, pit := 1.0) -> void:
 func voice(kind: String, die := false, boss := false) -> void:
 	var g: String = ("d_" if die else "v_") + VOICE.get(kind, kind)
 	if boss: play("d_boss" if die else "v_boss")
-	if N.has(g): play(g, 0.0, .8 if boss else 1.0)
+	if N.has(g) or FALL.has(g): play(g, 0.0, .8 if boss else 1.0)
 var mouth: AudioStreamPlayer; var ring := false; var duck := 1.0 # 말하는 동안 배경 소리와 음악을 살짝 낮춘다
 func speak(n: String) -> float: # 대사 읽기. 돌려주는 값은 길이(초)
 	if mouth: # 다음 줄로 넘어가도 남은 울림은 뚝 끊지 않고 스르르
@@ -43,7 +45,7 @@ func speak(n: String) -> float: # 대사 읽기. 돌려주는 값은 길이(초)
 	return 0.0
 func bed(want: Dictionary) -> void: # {a_wind: 1.0, ...} 만 남기고 스르르 바꾼다
 	for n in want:
-		if lay.has(n) or not on.sfx: continue
+		if lay.has(n) or not on.sfx or not ResourceLoader.exists("res://sfx/%s.ogg" % n): continue
 		var s = load("res://sfx/%s.ogg" % n); s.loop = true
 		var p := AudioStreamPlayer.new(); add_child(p); p.stream = s; p.volume_db = -60; p.play(randf() * s.get_length() * .5); lay[n] = [p, 0.0, 0.0]
 	for n in lay: if n.begins_with("a_"): lay[n][1] = want.get(n, 0.0) if on.sfx else 0.0

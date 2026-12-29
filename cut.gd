@@ -65,7 +65,7 @@ func _do(c: Dictionary) -> void:
 	if c.has("li"): li = c.li
 	if c.has("hb"): hb = c.hb; hbt = 0
 	if c.get("fx", "") == "violet": blood = false
-	if c.get("fx", "") == "rage": hb = .52; hbt = 0; m.snd.play("boom", -7)
+	if c.get("fx", "") == "rage": hb = .52; hbt = 0; m.snd.play("rage", -3)
 	if c.get("fx", "") == "shake": sk = .45
 	m.snd.play({"shake": "thud", "violet": "ring", "fall": "whoosh"}.get(c.get("fx", ""), ""), -6.0 if vl > 0 else 0.0)
 	for n in c.get("a", {}):
@@ -95,8 +95,8 @@ func step(dt: float) -> void:
 		return
 	bt += dt; wob += dt; var f0 := ft; ft += dt; _cue()
 	for q in hits: q[1] += dt
-	if fx == "stab" and f0 < 1.0 and ft >= 1.0: sk = .5; blood = true; m.snd.play("slash"); m.snd.play("hurt", -4)
-	if fx == "slam" and f0 < 1.0 and ft >= 1.0: sk = .9; m.snd.play("boom", 2); m.snd.play("thud", 2)
+	if fx == "stab" and f0 < 1.0 and ft >= 1.0: sk = .5; blood = true; m.snd.play("stab")
+	if fx == "slam" and f0 < 1.0 and ft >= 1.0: sk = .9; m.snd.play("slam", 1)
 	for n in a:
 		var q: Dictionary = a[n]; var v := Vector2(q.tx - q.x, q.ty - q.y); q.at += dt
 		q.mv = v.length() > .5
@@ -104,8 +104,8 @@ func step(dt: float) -> void:
 			var u0 := fmod(q.at - dt, 1.3); var u1 := fmod(q.at, 1.3)
 			if (u0 < .2 and u1 >= .2) or (q.f == "P" and u0 < .74 and u1 >= .74): _hit(Vector2(q.x + (21 if q.d == 3 else -21), q.y - 11))
 		var slow: bool = q.f in ["W", "R", "E"]
-		if q.mv and full() and not slow and int(total * (6.0 if q.f in ["F", "Q"] else 3.2)) != int((total - dt) * (6.0 if q.f in ["F", "Q"] else 3.2)): m.snd.play("step", -4)
-		if q.mv and slow and int(total * .9) != int((total - dt) * .9): m.snd.play("slide" if q.f == "R" else "step", -6)
+		if q.mv and full() and not slow and int(total * (6.0 if q.f in ["F", "Q"] else 3.2)) != int((total - dt) * (6.0 if q.f in ["F", "Q"] else 3.2)): m.snd.play(foot(), -4)
+		if q.mv and slow and int(total * .9) != int((total - dt) * .9): m.snd.play("slide" if q.f == "R" else foot(), -6)
 		if q.mv:
 			var s := v.limit_length(dt * {"X": 58.0, "F": 86.0, "Q": 78.0, "Y": 130.0, "Z": 60.0, "W": 12.0, "E": 13.0, "R": 7.0}.get(q.f, 38.0)); q.x += s.x; q.y += s.y
 			if slow and blood and (drip.is_empty() or absf(drip[-1].x - q.x) > 7): drip.append(Vector2(q.x + (drip.size() * 5) % 4 - 2, q.y + (drip.size() * 3) % 3 - 1))
@@ -119,7 +119,8 @@ func step(dt: float) -> void:
 		return
 	t += dt
 	if t > dur() and id in AUTO and not busy(): next()
-func _hit(p: Vector2) -> void: hits.append([p, 0.0]); wob = 0; sk = maxf(sk, .12); m.snd.play("punch", -1)
+func _hit(p: Vector2) -> void: hits.append([p, 0.0]); wob = 0; sk = maxf(sk, .12); m.snd.play({"train": "dummy", "shallow": "squish"}.get(bg, "punch"), -1); m.snd.play("punch", -4)
+func foot() -> String: return "step_wood" if bg in ["guild", "tavern", "inn", "smith", "store", "bridge"] else ("grass" if bg in ["forest", "campnight", "train", "shrine", "dawn"] else "step") # 바닥에 맞는 발소리
 func tap() -> void:
 	if tr > 0: quick = true; return
 	if wait > 0 or t < .25: return

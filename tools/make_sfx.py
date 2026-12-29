@@ -1,6 +1,6 @@
-# 무료(CC0) 효과음 고르기·다듬기 -> sfx/*.ogg + sfx_index.gd
-# 원본: github.com/Robj1925/free-sfx-library (Kenney, rubberduck, Micro Pack 등 모두 CC0). 인자 = 받은 폴더의 sounds 경로
-import sys,os,glob,subprocess,wave,numpy as np
+# [지금은 안 씀 -> tools/sfx_eleven.py] # 무료(CC0) 효과음 고르기·다듬기 -> sfx/*.ogg + sfx_index.gd
+# [지금은 안 씀 -> tools/sfx_eleven.py] # 원본: github.com/Robj1925/free-sfx-library (Kenney, rubberduck, Micro Pack 등 모두 CC0). 인자 = 받은 폴더의 sounds 경로
+# [지금은 안 씀 -> tools/sfx_eleven.py] import sys,os,glob,subprocess,wave,numpy as np
 from scipy.signal import butter,sosfilt
 R=sys.argv[1].rstrip('/')+'/'; L=R+'lavender-cc0-sounds/'; SR=44100
 D=dict(c='80-CC0-creature-SFX/',C='80-CC0-creature-sfx-2/',R='80-CC0-RPG-SFX/',W='40-cc0-water-splash-slime-sfx/',S='100-CC0-SFX/',B='75-cc0-breaking-falling-hit-sfx/',K='kenney_rpgaudio/',I='kenney_impactsounds/',J='kenney_musicjingles/',O='Micro Pack - Organic Wooshes/',T='50-CC0-retro-synth-SFX/',M='100-CC0-wood-metal-SFX/')

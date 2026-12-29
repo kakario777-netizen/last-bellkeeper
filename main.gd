@@ -170,6 +170,7 @@ func play_events() -> void:
 	tend = maxf(base, par)
 	s.ev.clear()
 	for m in s.mons: if not act.has(m.id): var a := mact(m); a.hide = true; act[m.id] = a
+const HIDE := {"skel": "bone", "acorn": "bone", "snail": "bone", "mimic": "bone", "knight": "clink", "slime": "squish", "frog": "squish", "shroom": "squish"}
 var swing := -9.0; var swing_big := false; var crits := false
 func sound(e: Dictionary, a: Dictionary) -> void: # 연출마다 어울리는 소리
 	var me: bool = e.get("who", 0) == 0
@@ -183,6 +184,8 @@ func sound(e: Dictionary, a: Dictionary) -> void: # 연출마다 어울리는 �
 			if me: snd.play("hurt")
 			elif clock - swing < .3:
 				var w: int = s.p.wep; snd.play("crit" if e.crit else ("heavy" if swing_big or w in [3, 4] else ("punch" if w == 0 else "blade")))
+				var body: String = HIDE.get(a.get("k", ""), "") # 단단한 적은 딱·챙, 물컹한 적은 철퍽
+				if body != "" and (body == "squish" or w > 0): snd.play(body, -5.0 if e.crit or swing_big else -2.0)
 			else: snd.play("soft")
 		"miss": snd.play("miss")
 		"heal": if e.v >= 5: snd.play("heal")
@@ -201,7 +204,7 @@ func sound(e: Dictionary, a: Dictionary) -> void: # 연출마다 어울리는 �
 func ambience() -> void: # 지금 화면에 맞는 바닥 소리와 음악
 	var b := {}; var g := ""
 	if cutx.on() and cutx.full():
-		var c: String = cutx.bg; b = {"rain": {"a_rain": 1.0}, "campnight": {"a_fire": 1.0, "a_wind": .4}, "cliff": {"a_wind": 1.0}, "tomb": {"a_drops": .9}, "deep": {"a_deep": .8}, "gate": {"a_wind": .8}, "void": {"a_deep": 1.0}, "tavern": {"a_fire": .5}, "store": {"a_drops": .6, "a_wind": .4}, "bridge": {"a_wind": 1.0}, "shields": {"a_fire": .3, "a_deep": .5}, "ritual": {"a_deep": .8}, "exit": {"a_wind": .9}, "smith": {"a_fire": .8}}.get(c, {})
+		var c: String = cutx.bg; b = {"rain": {"a_rain": 1.0}, "campnight": {"a_fire": 1.0, "a_wind": .4}, "cliff": {"a_wind": 1.0}, "tomb": {"a_drops": .9}, "deep": {"a_deep": .8}, "gate": {"a_wind": .8}, "void": {"a_deep": 1.0}, "tavern": {"a_fire": .5, "a_tavern": 1.0}, "store": {"a_drops": .6, "a_wind": .4}, "bridge": {"a_wind": 1.0}, "shields": {"a_fire": .3, "a_deep": .5}, "ritual": {"a_deep": .8}, "exit": {"a_wind": .9}, "smith": {"a_fire": .8}, "town": {"a_night": .8}, "market": {"a_market": 1.0}, "guild": {"a_tavern": .7}, "train": {"a_night": 1.0}, "shallow": {"a_drops": .8, "a_wind": .5}, "inn": {"a_night": .6}, "shrine": {"a_forest": .9}, "forest": {"a_forest": 1.0}, "dawn": {"a_forest": .7, "a_wind": .4}}.get(c, {})
 		g = {"town": "town", "guild": "town", "market": "town", "smith": "town", "train": "town", "shallow": "town", "forest": "town", "inn": "lonely", "rain": "lonely", "shrine": "lonely", "tavern": "tavern", "campnight": "tavern", "gate": "betray", "deep": "betray", "cliff": "betray", "tomb": "ring", "void": "ring", "dawn": "ending", "store": "betray", "bridge": "betray", "shields": "betray", "ritual": "betray", "exit": "betray"}.get(c, snd.song)
 	elif scr == "play":
 		var dp: int = s.floor_no(); b = {"a_wind": .8, "a_drops": .7} if dp <= 4 else {"a_deep": .8, "a_drops": .5}
