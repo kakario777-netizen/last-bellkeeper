@@ -9,10 +9,10 @@ func room(foes: Array, dep := 6) -> Variant: # 텅 빈 넓은 방
 	for sd in range(1, 300):
 		var s = S.new(); s.new_run(sd, {}); s.depth = dep; s.enter_floor()
 		for r in s.du.rooms:
-			if r.r.size.x < 7 or r.r.size.y < 5: continue
-			var c: Vector2i = r.r.get_center(); var fine := true
-			for y in range(-2, 3): for x in range(-3, 4): if s.grid[s.ix(c.x + x, c.y + y)] != 1: fine = false
-			if not fine: continue
+			if r.k in ["start", "exit", "shop"]: continue
+			var c: Vector2i = r.r.get_center()
+			if c.x < 7 or c.y < 7 or c.x > 40 or c.y > 40 or maxi(absi(c.x - s.du.start.x), absi(c.y - s.du.start.y)) < 7: continue
+			for y in range(-2, 3): for x in range(-3, 4): s.grid[s.ix(c.x + x, c.y + y)] = 1; s.du.g[s.ix(c.x + x, c.y + y)] = 1
 			s.objs.clear(); s.mons.clear(); s.p.x = c.x; s.p.y = c.y; s.p.mhp = 200; s.p.hp = 200; s.p.mp = 6; s.haz = {}
 			for f in foes: var m: Dictionary = s._mon(f[0], c + f[1], true); m.st = "hunt"; m.met = true; m.aw = true
 			s.look(); s.ev.clear(); return s
@@ -33,7 +33,7 @@ func _init() -> void:
 	ok("깡통 기사: 방패 들기", g)
 	s = room([["ghost", Vector2i(2, 0)]]); var q: Dictionary = s.mons[0]; q.x = s.p.x; var y := 0 # 벽 속에서 다가오나
 	for k in range(1, 40): if s.p.y - k > 1 and s.grid[s.ix(s.p.x, s.p.y - k)] == 0: y = k; break
-	q.y = s.p.y - y; for i in 12: s.wait()
+	q.y = s.p.y - y; q.st = "hunt"; for i in 20: s.wait()
 	ok("유령: 벽을 지나옴", s.p.hp < 200)
 	s = room([["wisp", Vector2i(1, 0)]]); q = s.mons[0]; q.hp = 90; q.mhp = 90; var hop := false; 
 	for i in 20:
@@ -55,6 +55,18 @@ func _init() -> void:
 	s = room([["rat", Vector2i(3, 0)], ["rat", Vector2i(3, 1)]]); s.mons[0].hp = 60; s.mons[1].hp = 60; s.p.scr = ["bomb", "smoke", "bread", "map"]; s.scroll(0); ok("폭탄: 둘 다 피해", s.mons.all(func(m): return m.hp < 60)); s.scroll(0); ok("연막: 놓침", s.mons.all(func(m): return m.st != "hunt"))
 	s.p.hp = 50; s.scroll(0); ok("빵", s.p.hp >= 95); s.scroll(0); ok("지도", s.seen[s.ix(s.du.start.x, s.du.start.y)] == 1 and s.p.scr.is_empty())
 	s = room([]); s.objs[s.ix(s.p.x + 1, s.p.y)] = {k="chest", rich=false, mimic=true}; s.move(3); ok("덥석 상자", s.mons.any(func(m): return m.k == "mimic"))
+	# 수첩과 깡
+	s = room([["slime", Vector2i(1, 0)]]); s.p.hp = 60; for i in 8: s.mons[0].hp = 90; s.move(3); s.p.hp = 60
+	ok("깡이 찬다", s.guts() >= 1); s.p.grit = 12.0; ok("이 악물기", s.gut(0) and s.guts() == 2); s.p.hp = 2; s._harm(50, "생쥐"); ok("1 남기고 버팀", s.p.hp == 1 and not s.dead)
+	hp = s.p.hp; s.p.hp = 60; ok("발버둥", s.gut(1) and s.guts() == 0); s.wait(); s.wait(); ok("두 번 더 움직임", s.p.hp == 60)
+	s.p.hp = 60; s.p.grit = 12.0; s.gut(2); s.mons[0].hp = 90; s.move(3); ok("악으로 깡으로", ev(s, "heal"))
+	s = room([["rat", Vector2i(1, 0)]]); s.p.hp = 1; s.wait(); s.wait(); ok("죽으면 수첩에 적힘", s.dead and s.learn == ["rat"] and s.rec.size() > 0 and s.rec[-1][3] == 0)
+	s = room([]); s.ft = s.hunt_at() - 1; s.wait(); ok("추격자", s.mons.size() == 1 and s.mname(s.mons[0]).begins_with("추격자")); s.p.hp = 1; s._harm(9, s.mname(s.mons[0])); ok("추격자 줄", s.learn == ["hunter"])
+	s = room([]); for i in s.du.rooms.size(): if s.du.rooms[i].k != "shop" and not s.du.rooms[i].r.has_point(s.pv()): s.been[i] = true
+	s.wait(); ok("다 살피면 상자", s.objs.values().any(func(o): return o.k == "chest") and "explore" in s.learn)
+	for k in D.NOTE: for lv in [1, 2]: # 모든 줄을 넣고 오류 없이 돌아가나
+		s = S.new(); s.new_run(77, {note={k: lv}, pick=[k], pas={hp=5, atk=2}}); for i in 60: Bot.step(s)
+		if s.nt != {k: lv}: ok("수첩 줄 " + k, false)
 	for kir in 18 * D.EVENT.size():
 		var k: String = D.EVENT.keys()[kir / 18]; var i: int = kir % 18 / 6; var r: int = kir % 6
 		if i >= D.EVENT[k].o.size(): continue

@@ -36,15 +36,13 @@ func _clear() -> void:
 # ------------------------------------------------ 방 놓기 → 잇기 → 꾸미기
 func _attempt(depth: int) -> bool:
 	_clear()
-	var nx := 3 if depth < 3 else rng.randi_range(3, 4)
-	var ny := 3 if depth < 6 else rng.randi_range(3, 4)
-	var sw := W / nx; var sh := W / ny
-	if nx == 3: sw = 14
-	if ny == 3: sh = 13
+	var nx := 3; var ny := 3; var sw := 12; var sh := 11 # 방 6~8개짜리 작은 층
+	var cells := range(9); var cut := 9 - (6 if depth == 1 else rng.randi_range(6, 8))
+	for i in cut: cells.erase(cells[rng.randi() % cells.size()])
 	for y in ny:
 		for x in nx:
-			if rng.randf() < .13: continue
-			var w := rng.randi_range(4, mini(8, sw - 5)); var h := rng.randi_range(4, mini(7, sh - 5))
+			if not y * nx + x in cells: continue
+			var w := rng.randi_range(4, mini(7, sw - 5)); var h := rng.randi_range(4, mini(6, sh - 5))
 			var px := x * sw + rng.randi_range(2, sw - w - 2); var py := y * sh + rng.randi_range(3, sh - h - 1)
 			rooms.append({r=Rect2i(px, py, w, h), k="", deg=0, doors=[]})
 	if rooms.size() < 6: return false

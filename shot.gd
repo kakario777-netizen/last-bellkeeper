@@ -41,7 +41,7 @@ func story() -> void: # 인트로 모든 줄을 한 장씩 + 스토리 화면들
 		print(n, " 길이 ", sum, "초"); c.id = ""
 	m.meta.story.merge({intro=true, deaths=12, slain=["thief", "archer"], met=["thief", "archer", "guard"], cred=4, best=1432}, true); m.md = m.meta.story
 	m.scr = "title"; await snap("40_modes"); m.scr = "mode"; await snap("41_story_menu")
-	for q in [["thief", 2], ["mage", 8], ["leader", 10]]:
+	for q in [["thief", 3], ["mage", 12], ["leader", 15]]:
 		for sd in range(1, 40):
 			m.s = m.Sim.new(); m.s.new_run(sd, {mode="story", pas={hp=5, atk=3, def=2, mp=4}, slain=["thief", "archer", "guard", "mage"].filter(func(f): return m.ST.FOES.find_key(f) < q[1]), met=[]}); m.s.depth = q[1]; m.s.p.skill = {"fire": 2, "frost": 1}; m.s.p.hp = 60; m.s.p.mhp = 60; m.s.enter_floor(); m.scr = "play"
 			for z in 1500:
@@ -71,9 +71,19 @@ func st(dep: int, foes: Array) -> void:
 	for sd in range(1, 80): if stage(sd, dep, foes): return
 	print("방 못 찾음")
 func news() -> void: # 새 몬스터·함정·물건
+	m.meta.note = {"rat": 2, "skel": 1, "spike": 1, "acorn": 3, "explore": 1, "edge": 1, "slime": 1}; m.meta.pick = ["rat", "skel"]
+	m.scr = "note"; await snap("70_note"); m.npage = 2; await snap("71_note3"); m.npage = 0
+	for w in ["free", "story"]:
+		m.set_mode(w); m.s = m.Sim.new(); m.s.new_run(12, {mode=w, note=m.meta.note, pick=m.meta.pick})
+		if w == "story": m.md.merge({intro=true, revived=true}, true)
+		while not m.s.dead: Bot.step(m.s)
+		m.finish(); await snap("72_dead_" + w); m.scr = "mode"; await snap("73_mode_" + w)
+	m.set_mode("free")
 	var V := func(x, y): return Vector2i(x, y)
 	st(5, [["wisp", V.call(-2, -1)], ["frog", V.call(0, -2)], ["acorn", V.call(2, -1)], ["snail", V.call(2, 1)]]); m.s.p.tr = "candle"; m.s.p.scr = ["bomb", "smoke", "bread", "map"]; await snap("50_mobs1")
 	st(7, [["shaman", V.call(-2, -1)], ["ghost", V.call(0, -2)], ["knight", V.call(1, 0)], ["mimic", V.call(2, 2)]]); m.s.p.tr = "thorn"; m.s.p.scr = ["bolt", "bomb"]; m.s.p.wep = 6; await snap("51_mobs2")
+	st(6, [["skel", V.call(1, 0)]]); m.s.p.hp = 12; m.s.p.grit = 9.5; m.s.p.skill = {"smash": 1}; m.s.p.scr = ["bomb"]; m.sync(); await snap("74_gutbtn"); m.pop = "gut"; await snap("75_gut"); m.pop = "info"; m.info_tab = 2; m.s.nt = {"rat": 2, "skel": 1}; await snap("76_info3"); m.info_tab = 0; m.pop = ""
+	st(6, []); m.s.ft = 205; await snap("77_hunter")
 	st(4, [["acorn", V.call(1, 0)], ["rat", V.call(2, 0)]]); m.s.wait(); m.play_events(); await snap("52_fuse")
 	st(4, [["slime", V.call(-2, 0)]]); var i := 0
 	for t in ["dart", "rock", "curse", "warp", "web", "alarm", "pit", "fire", "gas"]: var q: Vector2i = m.s.pv() + Vector2i(-3 + i % 5, -2 + i / 5); i += 1; m.s.objs[m.s.ix(q.x, q.y)] = {k="trap", s=t, seen=true}
@@ -90,7 +100,7 @@ func run() -> void:
 	m = load("res://main.tscn").instantiate(); root.add_child(m)
 	for a in OS.get_cmdline_user_args(): if a.begins_with("skin="): m.SK = a.substr(5)
 	await process_frame
-	m.meta = {cred=9, pas={hp=2, atk=1}, start="", best=512, deep=4, runs=4, story=m.STORY0.duplicate(true)}
+	m.meta = {note={}, pick=[], cred=9, pas={hp=2, atk=1}, start="", best=512, deep=4, runs=4, story=m.STORY0.duplicate(true)}
 	m.md = m.meta
 	if "stouch" in OS.get_cmdline_user_args(): await story_touch(); await ending(); quit(); return
 	if "new" in OS.get_cmdline_user_args(): await news(); quit(); return
@@ -184,11 +194,11 @@ func story_touch() -> void: # 손가락으로 스토리: 인트로 → 던전 �
 	await hit("pop", "menu"); await wait_f(3); await hit("title"); await wait_f(3); print("나가기 ", m.scr, " 이어하기 ", await hit("cont"), " ", m.scr, " ", m.s.mode)
 	m.save_run(); m.set_mode("free"); print("일반 기록은 그대로 ", m.md.runs, " ", m.has_run(), " 스토리 저장 ", m.has_run("story"))
 func ending() -> void: # 대장 층 저장·이어하기, 출구, 결말
-	m.set_mode("story"); m.s = m.Sim.new(); m.s.new_run(7, {mode="story", slain=["thief", "archer", "guard", "mage"], met=[]}); m.s.depth = 10; m.s.enter_floor(); m._enter()
+	m.set_mode("story"); m.s = m.Sim.new(); m.s.new_run(7, {mode="story", slain=["thief", "archer", "guard", "mage"], met=[]}); m.s.depth = 15; m.s.enter_floor(); m._enter()
 	var f = m.s.mons.filter(func(q): return q.foe); print("대장 ", f.size(), " ", f[0].k, " 막힘 ", m.s.foe_key()); var b4 := [m.s.pv(), m.s.mons.size(), m.s.grid]; m.save_run(); m.load_run(); print("대장 층 이어하기 ", b4 == [m.s.pv(), m.s.mons.size(), m.s.grid], " ", m.s.mode, " ", m.s.slain)
 	m.s.p.x = f[0].x; m.s.p.y = f[0].y; f = m.s.mons.filter(func(q): return q.foe)[0]; m.s._hurt(f, 9999, false); m.s.choose(0); m.s.pend = {k="stairs"}; m.s.choose(0); print("나감 ", m.s.won)
 	for z in 90: await wait_f(1)
 	print("결말 ", m.scr, " ", m.cutx.id); await hit("skip"); await wait_f(4); print(m.scr); await snap("45_end"); await hit("title"); await wait_f(3); await snap("46_clear"); print(m.scr, " 동료 ", m.md.slain, " 완주 ", m.md.clear)
-	for d in range(1, 11): for sd in 60: # 스토리 층마다 동료와 석상이 반드시 놓이는가
+	for d in range(1, 16): for sd in 40: # 스토리 층마다 동료와 석상이 반드시 놓이는가
 		var q = m.Sim.new(); q.new_run(sd * 31, {mode="story"}); q.depth = d; q.enter_floor()
-		if (d % 2 == 0) != q.mons.any(func(z): return z.foe) or (d == 1 and not "idol" in q.du.block.values()): print("빠짐 ", d, " ", sd)
+		if (d % 3 == 0) != q.mons.any(func(z): return z.foe) or (d == 1 and not "idol" in q.du.block.values()): print("빠짐 ", d, " ", sd)

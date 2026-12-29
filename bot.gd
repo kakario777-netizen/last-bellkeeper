@@ -5,7 +5,7 @@ func _init() -> void:
 	var n := 60
 	var a := OS.get_cmdline_user_args()
 	if a.size(): n = int(a[0])
-	if a.size() > 1 and a[1] == "story": story(n); quit(); return
+	if a.size() > 1 and a[1] == "story": story(n, int(a[2]) if a.size() > 2 else 0); quit(); return
 	var metas := {"처음": {}, "강화 중간": {pas={hp=3, atk=1, def=1, mp=2, luck=1}, start="wep"}, "강화 끝": {pas={hp=5, atk=3, def=2, mp=4, luck=3}, start="fire"}}
 	for name in metas:
 		var ts := []; var fs := []; var cs := []; var lv := []; var ks := {}
@@ -54,6 +54,9 @@ static func step(s) -> void:
 	if br >= 0 and s.p.hp < s.p.mhp * .6 and s.scroll(br): return
 	var bo: int = s.p.scr.find("bomb")
 	if bo >= 0 and near.any(func(q): return q.st == "hunt" and (q.hp > 25 or near.size() > 1)) and s.scroll(bo): return
+	if adj >= 0 and s.p.hp < s.p.mhp * .45 and s.guts() > 0: # 깡
+		if s.guts() >= 3: s.gut(2)
+		elif s.p.hp < s.p.mhp * .25 and not s.p.buff.has("grit"): s.gut(0)
 	if adj >= 0:
 		s.p.dir = adj
 		if s.p.skill.has("smash") and s.p.cd == 0 and s.skill("smash"): return
@@ -61,7 +64,7 @@ static func step(s) -> void:
 		if s.p.skill.has("frost") and s.p.mp >= 5 and s.skill("frost"): return
 		s.move(adj); return
 	if s.foe_key() != "" and s.grid[s.ix(s.p.x, s.p.y)] == 6 and near.is_empty(): s.wait(); return
-	if near.is_empty() and s.p.hp < s.p.mhp * .45 and s.turn % 80 < 60: s.wait(); return
+	if near.is_empty() and s.p.hp < s.p.mhp * .45 and s.ft < 140: s.wait(); return
 	var k := goal(s)
 	if k < 0: s.wait(); return
 	var c: Vector2i = s.pv() + s.DIRS[k]
@@ -92,14 +95,16 @@ static func _goal(s, safe: bool) -> int:
 	while from[g] != st: g = from[g]
 	return s.DIRS.find(s.pos(g) - s.pv())
 
-static func story(n: int) -> void: # 한 사람이 처음부터 끝까지: 몇 번 죽고 나가는가
-	var D := preload("res://data.gd"); var ds := []; var tot := []; var log := {}
+static func story(n: int, base := 0) -> void: # 한 사람이 처음부터 끝까지: 몇 번 죽고 나가는가
+	var D := preload("res://data.gd"); var fl := []; var ds := []; var tot := []; var log := {}
 	for i in n:
-		var meta := {mode="story", pas={}, start="", slain=[], met=[], cred=0}; var die := 0; var tt := 0
+		var meta := {mode="story", pas={}, start="", slain=[], met=[], cred=0, note={}, pick=[]}; var die := 0; var tt := 0
 		while die < 120:
-			var s := Sim.new(); s.new_run(i * 1000 + die, meta); play(s); tt += s.turn
+			var s := Sim.new(); s.new_run((i + base) * 1000 + die, meta); play(s); tt += s.turn
 			if OS.has_environment("DBG"): print(die, " 턴 ", s.turn, " 층 ", s.depth, " ", s.killer, " 동료 ", s.slain, " 만남 ", s.met, " ", s.won)
 			for k in s.slain: if not k in meta.slain: log[k] = log.get(k, []) + [die]
+			for k in s.learn: meta.note[k] = int(meta.note.get(k, 0)) + 1
+			var nk: Array = meta.note.keys(); nk.sort_custom(func(a, b): return meta.note[a] > meta.note[b]); meta.pick = nk.slice(0, 3); fl.append(float(s.turn) / s.depth)
 			meta.slain = s.slain; meta.met = s.met; meta.start = ""
 			if s.won: break
 			die += 1; meta.cred += s.credit()
@@ -111,5 +116,5 @@ static func story(n: int) -> void: # 한 사람이 처음부터 끝까지: 몇 �
 				if b != "" and c <= meta.cred: meta.cred -= c; meta.pas[b] = int(meta.pas.get(b, 0)) + 1
 				else: break
 		ds.append(die); tot.append(tt)
-	ds.sort(); tot.sort(); print("나가기까지 죽은 횟수 ", ds, " 전체 턴 ", tot)
+	ds.sort(); tot.sort(); print("나가기까지 죽은 횟수 ", ds, " 전체 턴 ", tot); fl.sort(); print("한 층에 머문 턴 ", fl[fl.size() / 2])
 	for k in log: log[k].sort(); print(D.MON[k].n, " 를 넘긴 때 ", log[k])

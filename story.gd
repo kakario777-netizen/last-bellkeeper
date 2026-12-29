@@ -3,8 +3,8 @@ extends RefCounted
 # 사람: "" 해설, "me" 나, "v" 목소리, 나머지는 NAME 참고
 # 연출: a 의 다섯째 값은 걸어 들어오기 시작하는 x / bg 배경 / li [x,y,반지름,어둠] / a {이름:[x,y,방향(0앞1뒤2왼3오),표시]} L 쓰러짐 U 일어남 J 내지르기 T 찌르기 S 찔림 W 절뚝걸음 R 기기 E 벼랑 끝에서 떨어짐 N 무릎 꿇고 집기 K 무릎 꿇음 H 앉아 있음 P 주먹질 P1 한 번 F 도망 B 헐떡임 Y 밀려남 Q 빠르게 Z 뛰어들기 V 녹아내림 M 건배 X 걸어가서 사라짐 / o [[물건,x,y]] / fx stab·violet·shake·fall·slam·rage / hb 심장 소리 간격(0 끔) / on [[낱말 또는 초, 연출]] 그 낱말을 말하는 순간 바꾸기 / s 소리 sk 흔들림 / pre 대사 앞에 동작만 보여 주는 초 / w 더 머무는 초
 const NAME := {"me": "나", "v": "???", "thief": "하루", "archer": "시아", "guard": "태오", "mage": "리안", "leader": "가온", "recep": "길드 접수원", "smithy": "대장장이", "vet": "늙은 모험가"}
-const FOES := {2: "thief", 4: "archer", 6: "guard", 8: "mage", 10: "leader"} # 몇 번째 층에서 만나는가
-const LAST := 10
+const FOES := {3: "thief", 6: "archer", 9: "guard", 12: "mage", 15: "leader"} # 몇 번째 층에서 만나는가
+const LAST := 15
 const SCENE := {
 "intro": [
 	["", "던전이 세상 곳곳에 입을 벌린 시대.", {bg="black"}],
@@ -71,7 +71,7 @@ const SCENE := {
 	["", "이름 없는 깊은 던전. 돌아온 사람이 거의 없다는 곳.", {bg="gate", a={leader=[24, 0, 1], mage=[52, 4, 1], archer=[-6, 4, 1], guard=[80, 0, 1], thief=[-36, 0, 1], hero=[-68, 6, 1]}, w=1}],
 	["me", "(무섭다. 하지만, 이제 혼자가 아니니까.)"],
 	["leader", "들어간다. 뒤처지지 마.", {a={leader=[8, -14, 1, "X"], mage=[12, -14, 1, "X"], archer=[-4, -14, 1, "X"], guard=[14, -14, 1, "X"], thief=[-10, -14, 1, "X"]}, on=[["뒤처", {a={hero=[-4, -14, 1, "X"]}}]], w=1.2}],
-	["", "지하 6층. 8층. 그리고 10층.", {bg="deep", li=[0, 0, 120, .8], a={leader=[50, 0, 3], mage=[24, 4, 3], archer=[-4, 0, 3], guard=[-60, 4, 3], thief=[78, 4, 3], hero=[-30, 4, 3]}}],
+	["", "지하 8층. 12층. 그리고 15층.", {bg="deep", li=[0, 0, 120, .8], a={leader=[50, 0, 3], mage=[24, 4, 3], archer=[-4, 0, 3], guard=[-60, 4, 3], thief=[78, 4, 3], hero=[-30, 4, 3]}}],
 	["", "그가 평생 와 본 적 없는 깊이였다."],
 	["guard", "대장! 뒤에서 몰려온다! 너무 많아!", {fx="shake", a={guard=[-60, 4, 2], leader=[50, 0, 2], mage=[24, 4, 2], archer=[-4, 0, 2], thief=[78, 4, 2], hero=[-30, 4, 2]}}],
 	["mage", "마나가 없어. 이대로면 전멸이야."],
