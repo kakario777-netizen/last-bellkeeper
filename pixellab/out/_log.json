@@ -1,550 +1,400 @@
 {
- "time": "2026-12-29 08:01 UTC",
+ "time": "2026-12-29 08:24 UTC",
  "tasks": [
   [
-   "wl_bridge_21",
+   "c_packrat_walk_west",
    "완료",
-   16
+   9
   ],
   [
-   "fl_bridge_7",
+   "c_packrat_atk_south",
    "완료",
-   16
+   9
   ],
   [
-   "fl_shields_7",
+   "c_packrat_atk_north",
    "완료",
-   16
+   9
   ],
   [
-   "fl_bridge_21",
+   "c_packrat_walk_south",
    "완료",
-   16
+   9
   ],
   [
-   "wl_bridge_7",
+   "c_packrat_walk_north",
    "완료",
-   16
+   9
   ],
   [
-   "fl_shields_21",
+   "c_packrat_atk_west",
    "완료",
-   16
+   9
   ],
   [
-   "fl_library_7",
+   "c_lampthief_walk_north",
    "완료",
-   16
+   9
   ],
   [
-   "wl_shields_21",
+   "c_lampthief_walk_south",
    "완료",
-   16
+   9
   ],
   [
-   "fl_library_21",
+   "c_lampthief_walk_west",
    "완료",
-   16
+   9
   ],
   [
-   "wl_shields_7",
+   "c_lampthief_atk_south",
    "완료",
-   16
+   9
   ],
   [
-   "wl_library_7",
+   "c_lampthief_atk_north",
    "완료",
-   16
+   9
   ],
   [
-   "fl_dawn_7",
+   "c_lampthief_atk_west",
    "완료",
-   16
+   9
   ],
   [
-   "wl_dawn_7",
+   "c_mask_walk_north",
    "완료",
-   16
+   9
   ],
   [
-   "p_packrat_1",
+   "c_mask_walk_west",
    "완료",
-   8
+   9
   ],
   [
-   "wl_dawn_21",
+   "c_mask_walk_south",
    "완료",
-   16
+   9
   ],
   [
-   "fl_dawn_21",
+   "c_mask_atk_south",
    "완료",
-   16
+   9
   ],
   [
-   "p_packrat_2",
+   "c_chain_walk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_packrat_3",
+   "c_mask_atk_west",
    "완료",
-   8
+   9
   ],
   [
-   "wl_library_21",
+   "c_mask_atk_north",
    "완료",
-   16
+   9
   ],
   [
-   "p_lampthief_1",
+   "c_chain_walk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_lampthief_2",
+   "c_chain_walk_west",
    "완료",
-   8
+   9
   ],
   [
-   "p_lampthief_3",
+   "c_chain_atk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_mask_1",
+   "c_chain_atk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_mask_2",
+   "c_bookworm_walk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_chain_1",
+   "c_chain_atk_west",
    "완료",
-   8
+   9
   ],
   [
-   "p_mask_3",
+   "c_bookworm_walk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_chain_2",
+   "c_bookworm_walk_west",
    "완료",
-   8
+   9
   ],
   [
-   "p_bookworm_3",
+   "c_bookworm_atk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_chain_3",
+   "c_bookworm_atk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_moth_1",
+   "c_bookworm_atk_west",
    "완료",
-   8
+   9
   ],
   [
-   "p_bookworm_2",
+   "c_moth_walk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_bookworm_1",
+   "c_moth_atk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_moth_3",
+   "c_moth_walk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_moth_2",
+   "c_moth_atk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_goblinking_1",
+   "c_goblinking_walk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_goblinking_3",
+   "c_goblinking_walk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_goblinking_2",
+   "c_goblinking_atk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_facestone_1",
+   "c_goblinking_atk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_facestone_3",
+   "c_goblinking_walk_west",
    "완료",
-   8
+   9
   ],
   [
-   "p_facestone_2",
+   "c_goblinking_atk_west",
    "완료",
-   8
+   9
   ],
   [
-   "p_threeshade_2",
+   "c_facestone_walk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_threeshade_1",
+   "c_facestone_walk_north",
    "완료",
-   8
+   9
   ],
   [
-   "f_i_bow_1",
+   "c_facestone_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_i_bow_2",
+   "c_facestone_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "p_threeshade_3",
+   "c_facestone_atk_north",
    "완료",
-   8
+   9
   ],
   [
-   "p_whisper_1",
+   "c_facestone_atk_west",
    "완료",
-   8
+   9
   ],
   [
-   "f_i_bow_3",
+   "c_whisper_walk_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_i_steal_1",
+   "c_whisper_walk_north",
    "완료",
-   1
+   9
   ],
   [
-   "f_i_steal_2",
+   "c_whisper_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_i_steal_3",
+   "c_whisper_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_i_brace_2",
+   "c_whisper_atk_north",
    "완료",
-   1
+   9
   ],
   [
-   "f_i_brace_1",
+   "c_whisper_atk_west",
    "완료",
-   1
+   9
   ],
   [
-   "p_whisper_2",
+   "c_hero_a0w1_walk_south",
    "완료",
-   8
+   9
   ],
   [
-   "p_whisper_3",
+   "c_hero_a0w1_walk_north",
    "완료",
-   8
+   9
   ],
   [
-   "f_i_brace_3",
+   "c_hero_a0w1_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_i_circle_1",
+   "c_hero_a0w1_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_i_circle_2",
+   "c_hero_a0w1_atk_north",
    "완료",
-   1
+   9
   ],
   [
-   "f_scale_1",
+   "c_hero_a0w1_atk_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_i_circle_3",
+   "c_hero_a0w1_cast_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_scale_3",
+   "c_hero_a0w1_cast_north",
    "완료",
-   1
+   9
   ],
   [
-   "f_doors_1",
+   "c_hero_a0w1_cast_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_scale_2",
+   "c_hero_a1w0_walk_north",
    "완료",
-   1
+   9
   ],
   [
-   "f_doors_2",
+   "c_hero_a1w0_walk_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_doors_3",
+   "c_hero_a1w0_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_notes_1",
+   "c_hero_a1w0_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_notes_3",
+   "c_hero_a1w0_atk_north",
    "완료",
-   1
+   9
   ],
   [
-   "f_notes_2",
+   "c_hero_a1w0_atk_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_party_1",
+   "c_hero_a1w0_cast_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_party_2",
+   "c_hero_a1w0_cast_north",
    "완료",
-   1
+   9
   ],
   [
-   "f_party_3",
+   "c_hero_a1w0_cast_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_hurtman_1",
+   "c_hero_a1w1_walk_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_hurtman_2",
+   "c_hero_a1w1_walk_north",
    "완료",
-   1
+   9
   ],
   [
-   "f_hunterman_1",
+   "c_hero_a1w1_walk_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_hunterman_2",
+   "c_hero_a1w1_atk_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_hurtman_3",
+   "c_hero_a1w1_atk_north",
    "완료",
-   1
+   9
   ],
   [
-   "f_hunterman_3",
+   "c_hero_a1w1_atk_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_trace_2",
+   "c_hero_a1w1_cast_south",
    "완료",
-   1
+   9
   ],
   [
-   "f_trace_3",
+   "c_hero_a1w1_cast_west",
    "완료",
-   1
+   9
   ],
   [
-   "f_trace_1",
+   "c_hero_a1w1_cast_north",
    "완료",
-   1
-  ],
-  [
-   "f_hint_2",
-   "완료",
-   1
-  ],
-  [
-   "f_hint_1",
-   "완료",
-   1
-  ],
-  [
-   "f_r_letter_1",
-   "완료",
-   1
-  ],
-  [
-   "f_hint_3",
-   "완료",
-   1
-  ],
-  [
-   "f_r_letter_3",
-   "완료",
-   1
-  ],
-  [
-   "f_r_letter_2",
-   "완료",
-   1
-  ],
-  [
-   "f_r_lunch_2",
-   "완료",
-   1
-  ],
-  [
-   "f_r_lunch_3",
-   "완료",
-   1
-  ],
-  [
-   "f_r_shoe_1",
-   "완료",
-   1
-  ],
-  [
-   "f_r_shoe_2",
-   "완료",
-   1
-  ],
-  [
-   "f_r_lunch_1",
-   "완료",
-   1
-  ],
-  [
-   "f_r_shoe_3",
-   "완료",
-   1
-  ],
-  [
-   "f_r_herb_1",
-   "완료",
-   1
-  ],
-  [
-   "f_r_herb_2",
-   "완료",
-   1
-  ],
-  [
-   "f_r_herb_3",
-   "완료",
-   1
-  ],
-  [
-   "f_r_knife_1",
-   "완료",
-   1
-  ],
-  [
-   "f_r_knife_2",
-   "완료",
-   1
-  ],
-  [
-   "f_r_knife_3",
-   "완료",
-   1
-  ],
-  [
-   "f_r_diary_1",
-   "완료",
-   1
-  ],
-  [
-   "f_r_diary_2",
-   "완료",
-   1
-  ],
-  [
-   "f_r_coin_1",
-   "완료",
-   1
-  ],
-  [
-   "f_r_diary_3",
-   "완료",
-   1
-  ],
-  [
-   "f_i_note_1",
-   "완료",
-   1
-  ],
-  [
-   "f_r_coin_2",
-   "완료",
-   1
-  ],
-  [
-   "f_r_coin_3",
-   "완료",
-   1
-  ],
-  [
-   "f_i_note_3",
-   "완료",
-   1
-  ],
-  [
-   "f_i_note_2",
-   "완료",
-   1
-  ],
-  [
-   "s_hero_a1w1",
-   "완료",
-   8
-  ],
-  [
-   "s_hero_a1w0",
-   "완료",
-   8
-  ],
-  [
-   "s_hero_a0w1",
-   "완료",
-   8
+   9
   ]
  ],
  "balance_raw": {
@@ -556,12 +406,12 @@
    "type": "generations",
    "status": "active",
    "plan": "Tier 3: Pixel Architect 2x",
-   "generations": 13804.0,
+   "generations": 13678.0,
    "total": 20000.0
   }
  },
- "before": 14211.0,
- "after": 13804.0,
- "used": 407.0,
- "result": "끝. 남은 횟수 13804.0, 사용 407.0"
+ "before": 13757.0,
+ "after": 13678.0,
+ "used": 79.0,
+ "result": "끝. 남은 횟수 13678.0, 사용 79.0"
 }
