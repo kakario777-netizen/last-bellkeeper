@@ -27,7 +27,7 @@ var lvq := 0
 var dead := false
 var won := false
 var killer := ""
-var mode := "free"      # free 일반 / story 스토리(지하 15층에서 위로)
+var mode := "free"      # free 일반 / story 스토리(지하 30층에서 위로)
 var slain := []         # 쓰러뜨린 옛 동료(부활해도 남는다)
 var met := []           # 말을 나눠 본 옛 동료
 var zone := []          # 다음 턴에 터질 자리들 [{c:[칸], v:피해, who:id, bomb}]
@@ -50,6 +50,7 @@ var gave := {}          # 돌려준 유품
 var mine := []          # 내가 그린 마법진 {c, v}
 var gift := {}          # 지난번의 내가 남긴 것 {k, depth, who}
 var found := []         # 이번 판에 처음 해 본 섞기
+var stone := {}         # 석상: 옛 동료를 쓰러뜨리고 올라선 층과 그때의 나 {d, p}
 var rnd := {}           # 잠깐 기억: hit 방금 맞음, wait 방금 대기, free 층에서 맞은 수, zz 잠든 적 처치, pot 물약
 func note(k: String) -> int: return nt.get(k, 0)
 func nv(k: String, a: float, b: float, o := 0.0) -> float: return [o, a, b][note(k)] # 수첩 줄에 따른 값
@@ -94,6 +95,8 @@ func new_run(s: int, meta: Dictionary) -> void:
 	if trace.get("so", 0) >= 5: p.pot += 1
 	for k in boon: if boon[k] == "wep": p.skill[D.SPOIL[k][1]] = 1
 	nt = {}; for k in meta.get("pick", []).slice(0, 3 + int(ps.get("note4", 0))): if D.NOTE.has(k): nt[k] = clampi(int(meta.get("note", {}).get(k, 1)), 1, 2)
+	p.pz = ps.duplicate(); stone = meta.get("stone", {}).duplicate(true) if mode == "story" else {}
+	if meta.get("from", "") == "stone" and stone.size(): _rise()
 	enter_floor()
 	if meta.get("friend", false): _near({k="chest", rich=true}); p.pot += 1; say("구해 준 모험가가 먼저 와 있었다. '이번엔 내 차례야.'", "y")
 
@@ -139,13 +142,13 @@ func _story_extra() -> void:
 	if boon.get("thief", "") == "name": p.coin += 4
 	if trace.get("do", 0) >= 5:
 		for a in du.rooms: if a.k == "shop": for y in range(a.r.position.y - 1, a.r.end.y + 1): for x in range(a.r.position.x - 1, a.r.end.x + 1): seen[ix(x, y)] = 1
-	if relics().is_empty() and depth >= 2 and rng.randf() < .4: # 유품
+	if relics().is_empty() and depth >= 2 and rng.randf() < (.4 if mode == "free" else .28): # 유품
 		var l: Array = D.SCROLL.keys().filter(func(k): return D.SCROLL[k].has("relic")); var nw: Array = l.filter(func(k): return not gave.has(k))
 		if nw.size() and rng.randf() < .8: l = nw
 		_any({k="relic", s=l[rng.randi() % l.size()]})
 	if relics().size() and not objs.values().any(func(o): return o.k == "event" and o.s == "fire") and rng.randf() < .55: _any({k="event", s="fire"})
 	var pl: Array = D.PORTER.keys().filter(func(k): return trace.get(k, 0) < 5)
-	if pl.size() and depth >= 2 and rng.randf() < .38: _any({k="trace", s=pl[rng.randi() % pl.size()]})
+	if pl.size() and depth >= 2 and rng.randf() < (.38 if mode == "free" else .2): _any({k="trace", s=pl[rng.randi() % pl.size()]})
 	if mode == "story":
 		for d in Story.FOES: # 만나기 두 층 전부터 흔적이 있다
 			var f: String = Story.FOES[d]
@@ -174,8 +177,8 @@ func zone_room(k: String) -> Dictionary: # 지금 서 있는 방이 그 방인�
 	for a in du.rooms: if a.k == k and a.r.has_point(pv()): return a
 	return {}
 func _build() -> void:
-	du = Du.new(); du.build(seed_, depth)
-	if mode != "story" or depth != 1: return
+	du = Du.new(); du.big = mode == "story"; du.build(seed_, depth)
+	if mode != "story" or depth != int(rnd.get("d0", 1)): return
 	for d in [Vector2i(0, -1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0)]: # 되살아나는 석상
 		var c: Vector2i = du.start + d; var i := ix(c.x, c.y)
 		if du.g[i] != 1: continue
@@ -263,11 +266,13 @@ func _populate() -> void:
 			var rd: Dictionary = du.reach(du.exit); var at := Vector2i(-1, -1)
 			for i in rd: if rd[i] >= 1 and grid[i] == 1 and not objs.has(i) and mon_at(pos(i)).is_empty(): at = pos(i); break
 			var m := _mon(k, at); m.foe = true; m.st = "stand"; m.hi = false; m.n = 0
-	elif depth % 5 == 0:
+	var bl: Array = Story.MID.get(depth, []) if mode == "story" else ([D.BOSS[(depth / 5 - 1) % 4]] if depth % 5 == 0 else [])
+	for b in bl:
 		var l2 := _spots(du.rooms.filter(func(a): return a.k == "exit")[0])
 		if l2.size():
-			var m := _mon(D.BOSS[(depth / 5 - 1) % 4], l2[rng.randi() % l2.size()], false)
+			var m := _mon(b, l2[rng.randi() % l2.size()], false)
 			m.boss = true; m.st = "roam"
+			if bl.size() > 1: m.hp = int(m.hp * .65); m.mhp = m.hp; m.atk *= .85
 func _zone_rule() -> void: # 구역마다 다른 규칙. 물건을 놓기 전에 부른다
 	var z := zone_no(); var lr: Array = du.rooms.filter(func(a): return not a.k in ["start", "exit", "shop", "flood", "armor"])
 	if lr.is_empty(): return
@@ -331,9 +336,10 @@ func _habit(m: Dictionary, h: String) -> void:
 		for d: Vector2i in DIRS:
 			var c := Vector2i(m.x, m.y) + d
 			if open(c) and grid[ix(c.x, c.y)] == 1 and mon_at(c).is_empty() and not objs.has(ix(c.x, c.y)) and c != pv(): var t := _mon(m.k, c, false); t.hb = h; t.hp = m.hp; t.mhp = m.hp; t.atk = m.atk; t.xp = m.xp; t.st = m.st; return
-func zone_no() -> int: return clampi((depth - 1) / 3, 0, 4) if mode == "story" else (depth - 1) / 4 % 5 # 다섯 구역
+func zone_no() -> int: return clampi((depth - 1) / 6, 0, 4) if mode == "story" else (depth - 1) / 4 % 5 # 다섯 구역
+func dd() -> int: return (depth + 1) / 2 if mode == "story" else depth # 이야기는 층이 두 배라 반으로 센다
 func _pick() -> String:
-	var l := D.POOL.filter(func(a): return depth >= a[1] and depth <= a[2]); var t := 0
+	var q := dd(); var l := D.POOL.filter(func(a): return q >= a[1] and q <= a[2]); var t := 0
 	for a in l: t += a[3]
 	var x := rng.randi() % t
 	for a in l:
@@ -377,11 +383,13 @@ func opaque(c: Vector2i) -> bool: # 벽과, 아무도 서 있지 않은 문은 �
 func sees(c: Vector2i) -> bool: return vis.has(ix(c.x, c.y))
 
 const HPF := .0072; const HPS := .0074; const ATF := .0050; const ATS := .0059
-func prog() -> int: return (depth - 1) * (95 if mode == "free" else 62)
+const DA := 68; const DB := 34 # 이야기 층마다 세지는 정도: 9층까지, 그 뒤
+func hard() -> int: return prog() if mode == "free" else int(mini(depth - 1, 8) * DA + maxi(0, depth - 9) * DB) # 이야기: 앞은 가파르고 뒤는 완만하게
+func prog() -> int: return (depth - 1) * (78 if mode == "free" else 31)
 func rooms_all() -> int: return du.rooms.filter(func(a): return a.k != "shop").size()
-func hunt_at() -> int: return (90 if p.vow == "hunt" else D.HUNT) + (70 if p.tr == "sand" else 0) + int(nv("hunter", 40, 80))
+func hunt_at() -> int: return (90 if p.vow == "hunt" else (D.HUNT if mode == "free" else D.HUNT + 130)) + (70 if p.tr == "sand" else 0) + int(nv("hunter", 40, 80))
 func _mon(k: String, at: Vector2i, awake := false) -> Dictionary:
-	var i := prog()
+	var i := hard()
 	var b: Dictionary = D.MON[k]
 	var f := 1.0 + i * (HPF if mode == "free" else HPS)
 	var m := {id=nid, k=k, x=at.x, y=at.y, hp=int(b.hp * f), foe=false, n=0, guard=false, atk=b.atk * (1.0 + i * (ATF if mode == "free" else ATS)), def=b.def + int(i / 260.0), xp=int(b.xp * (1 + i * .003)), aw=awake, met=false, fz=0, fl=false, boss=false, st="hunt" if awake else ("sleep" if rng.randf() < .6 else "roam"), to=-1, lost=0}
@@ -423,7 +431,7 @@ func danger(i: int) -> bool: # 곧 터지거나 타고 있는 칸
 	for z in zone: if i in z.c: return true
 	return haz.has(i) and haz[i].k != "water"
 func need() -> int: return 10 + p.lv * 9 + p.lv * p.lv
-func credit() -> int: return int(((0 if turn < 40 else 1) + turn / 250 + depth / 2 + bosses) * (1.5 if p.get("vow", "") != "" else 1.0))
+func credit() -> int: return int(((0 if turn < 40 else 1) + turn / 250 + (depth - int(rnd.get("d0", 1)) + 1) / 2 + bosses) * (1.5 if p.get("vow", "") != "" else 1.0))
 func pv() -> Vector2i: return Vector2i(p.x, p.y)
 func mon_at(c: Vector2i) -> Dictionary:
 	for m in mons: if m.x == c.x and m.y == c.y: return m
@@ -701,6 +709,11 @@ func _hurt(m: Dictionary, v: float, crit: bool) -> void:
 	if m.hp > p.hp: v *= 1 + nv("boss", .15, .25)
 	var z: bool = m.st == "sleep"
 	if m.get("guard", false): snd("block"); v *= .3; say(D.MON[m.k].n + "의 방패에 막혔다!", "w")
+	if pat(m) and m.st != "stand":
+		if m.get("open", 0) > 0: v *= 1.6
+		else:
+			v *= D.PAT[m.k].k; snd("clink")
+			if not rnd.has("tough"): rnd.tough = true; say("자세가 단단하다. 큰 공격을 피하고 빈틈을 노리자.", "y")
 	var d := maxi(1, int(round(v * (1.6 if crit and v > 0 else 1.0))))
 	if p.buff.has("rage"): _heal(int(ceil(mini(d, m.hp) * .5)))
 	m.hp -= d; m.aw = true; m.met = true; m.st = "hunt"; m.lost = 0
@@ -709,7 +722,7 @@ func _hurt(m: Dictionary, v: float, crit: bool) -> void:
 	if m.k == "threeshade" and m.hp > 0 and int(3.0 * (m.hp + d) / m.mhp) > int(3.0 * m.hp / m.mhp):
 		for dv: Vector2i in DIRS:
 			var q := Vector2i(m.x, m.y) + dv
-			if open(q) and mon_at(q).is_empty() and q != pv(): var h := _mon("shadow", q, true); h.hp = h.hp / 2; h.mhp = h.hp; h.xp = 5; ev.append({t="spawn", who=h.id, x=q.x, y=q.y}); say("그림자 하나가 떨어져 나왔다!", "r"); break
+			if open(q) and mon_at(q).is_empty() and q != pv(): var h := _mon("shadow", q, true); h.hp = h.hp / 2; h.mhp = h.hp; h.atk *= .6; h.xp = 5; ev.append({t="spawn", who=h.id, x=q.x, y=q.y}); say("그림자 하나가 떨어져 나왔다!", "r"); break
 	if m.k == "runner" and m.hp > 0: p.coin += 2 + depth / 3; ev.append({t="pick", k="coin", s="+%d" % (2 + depth / 3)})
 	if m.hp > 0 and m.k == "wisp" and m.fz <= 0 and rng.randf() < .55: # 맞으면 근처로 훌쩍 옮겨 간다
 		var l := []
@@ -738,7 +751,6 @@ func _hurt(m: Dictionary, v: float, crit: bool) -> void:
 			bosses += 1; slain.append(m.k); p.mhp += 5; p.atk += 1; _heal(int(p.mhp * .5)); ev.append({t="slain"}); zone = []
 			pend = {k="scene", s="fall_" + m.k}; lose.erase(m.k); mine = []
 		elif m.boss:
-			if m.k == "whisper" and mode == "free" and depth == 20: pend = {k="scene", s="free_end"}
 			bosses += 1; say(mname(m) + " 쓰러뜨렸다! 크레딧 +1", "y")
 			if not objs.has(c) and grid[c] == 1: objs[c] = {k="chest", rich=true}
 		elif m.k == "runner": say("상자를 붙잡았다! 안에 든 것이 쏟아졌다.", "y"); _gear(); _coin(6 + depth)
@@ -773,7 +785,7 @@ func _harm(v: int, why: String) -> void:
 		if p.scr.size() < cap(): p.scr.append("bread"); say("주머니에서 빵 하나가 나왔다.", "g")
 	ev.append({t="hit", who=0, v=v, crit=false, hp=maxi(0, p.hp), x=p.x, y=p.y})
 	if p.hp <= 0 and not dead:
-		dead = true; killer = why; _flush(); for fm in mons: if fm.foe and fm.st != "stand": lose[fm.k] = lose.get(fm.k, 0) + 1
+		dead = true; killer = why; _flush(); for fm in mons: if (fm.foe and fm.st != "stand") or (fm.boss and fm.st == "hunt"): lose[fm.k] = lose.get(fm.k, 0) + 1
 	if dead: var wk := why_key(why); if wk != "": _learn(wk)
 	if dead: ev.append({t="die", who=0, x=p.x, y=p.y})
 func buff(k: String, n: int) -> void:
@@ -928,14 +940,17 @@ func _item() -> String:
 		x -= D.SCROLL[k].w
 		if x < 0: return k
 	return "heal"
+func gcap(k: String) -> int: # 이야기에서는 깊이 갈수록 좋은 것이 나온다. 끝까지 바꿀 것이 남게
+	var l: Array = D.WEP if k == "wep" else D.ARM
+	return l.size() - 1 if mode == "free" else clampi(1 + (depth / 4 if k == "wep" else depth / 6), 1, l.size() - 1)
 func _gear() -> void:
 	var top := 1 + prog() / 120 + up
 	if rng.randf() < .55 and p.vow != "fist":
-		var w := clampi(rng.randi_range(maxi(1, top - 1), top + 1), 1, D.WEP.size() - 1)
+		var w := clampi(rng.randi_range(maxi(1, top - 1), top + 1), 1, gcap("wep"))
 		if w > p.wep: snd("equip"); p.wep = w; say("%s 장착! 공격 +%d%s" % [D.WEP[w][0], D.WEP[w][1], ". " + D.WEP[w][3] if D.WEP[w][3] != "" else ""], "y")
 		else: say("낡은 무기는 고철로 팔았다."); _coin(4 + w * 2)
 	else:
-		var a := clampi(rng.randi_range(maxi(1, top / 2), 1 + top / 2), 1, D.ARM.size() - 1)
+		var a := clampi(rng.randi_range(maxi(1, top / 2), 1 + top / 2), 1, gcap("arm"))
 		if a > p.arm: p.arm = a; say("%s 장착! 방어 +%d" % [D.ARM[a][0], D.ARM[a][1]], "y")
 		else: say("낡은 갑옷은 고철로 팔았다."); _coin(4 + a * 3)
 func _stock() -> Array:
@@ -945,8 +960,8 @@ func _stock() -> Array:
 	o.append(["s_" + s, D.SCROLL[s].n, D.SCROLL[s].i, int(15 * f)])
 	if p.tr == "" and rng.randf() < .5:
 		var t: String = D.TRINK.keys()[rng.randi() % D.TRINK.size()]; o.append(["t_" + t, D.TRINK[t].n + " (장신구)", D.TRINK[t].i, int(26 * f)])
-	elif p.wep < D.WEP.size() - 1 and p.vow != "fist": o.append(["wep", "%s (공격 +%d)" % D.WEP[p.wep + 1].slice(0, 2), "w_%d" % (p.wep + 1), int((16 + p.wep * 9) * f)])
-	elif p.arm < D.ARM.size() - 1: o.append(["arm", "%s (방어 +%d)" % D.ARM[p.arm + 1], "a_%d" % (p.arm + 1), int((18 + p.arm * 14) * f)])
+	elif p.wep < gcap("wep") and p.vow != "fist": o.append(["wep", "%s (공격 +%d)" % D.WEP[p.wep + 1].slice(0, 2), "w_%d" % (p.wep + 1), int((16 + p.wep * 9) * f)])
+	elif p.arm < gcap("arm"): o.append(["arm", "%s (방어 +%d)" % D.ARM[p.arm + 1], "a_%d" % (p.arm + 1), int((18 + p.arm * 14) * f)])
 	return o
 
 # ------------------------------------------------ 고르기 창
@@ -976,7 +991,7 @@ func choose(i: int) -> void:
 			if i == 0 and mode == "story" and depth >= Story.LAST: won = true; return
 			if i == 0 and has("thanks"): var c: int = mons.filter(func(m): return not m.foe and m.st != "hunt").size(); _xp(4 * c); if c: say("싸우지 않은 %d마리가 멀어진다. 고마웠어." % c, "g")
 			if i == 0 and has("home"): _heal(int(p.mhp * .15))
-			if i == 0: depth += 1; enter_floor(); ev.append({t="floor"}); say("지하 %d층으로 %s." % [floor_no(), "올라왔다" if mode == "story" else "내려왔다"], "y")
+			if i == 0: depth += 1; enter_floor(); ev.append({t="floor"}); say("지하 %d층으로 %s." % [floor_no(), "올라왔다" if mode == "story" else "내려왔다"], "y"); _stone()
 			else: _next()
 		"scene":
 			if pend.s.begins_with("meet_") or pend.s.begins_with("again"):
@@ -984,14 +999,9 @@ func choose(i: int) -> void:
 			var sc: String = pend.s
 			var f: String = pend.s.trim_prefix("fall_") if pend.s.begins_with("fall_") else ""
 			pend = {}
-			if sc == "free_end": pend = {k="finish"}; return
 			if D.SPOIL.has(f) and not boon.has(f): pend = {k="spoil", s=f}
 			_next()
 		"read": pend = {}; _next()
-		"finish":
-			pend = {}
-			if i == 0: won = true; return
-			say("이름 없는 어둠 속으로 더 내려간다.", "y"); _next()
 		"spoil":
 			var f: String = pend.s; pend = {}; boon[f] = "wep" if i == 0 else "name"
 			if i == 0: p.skill[D.SPOIL[f][1]] = 1; _weigh(1); say("%s: %s" % [D.SKILL[D.SPOIL[f][1]].n, D.SKILL[D.SPOIL[f][1]].d], "y")
@@ -1127,7 +1137,7 @@ func _end() -> void:
 	if not dead and stop_t <= 0: _mons_turn()
 	look()
 	if not dead:
-		if p.buff.has("poison"): _harm(1 + depth / 4, "독")
+		if p.buff.has("poison"): _harm(1 + dd() / 4, "독")
 		if p.buff.has("regen") and turn % 3 == 0: _heal(1 + p.mhp / 25)
 		_wind()
 		var lt: Dictionary = objs.get(ix(p.x, p.y), {})
@@ -1227,15 +1237,16 @@ func _burst() -> void: # 예고한 자리가 터진다
 		for m in mons: if m.id == z.who: o = m
 		if dead or (o.is_empty() and bm): continue # 터지기 전에 쓰러뜨렸다
 		if bm and o.fz > 0: zone.append(z); continue
-		if o.is_empty() or o.fz > 0: say("공격이 흐트러졌다!", "g"); continue
+		if z.get("n", 0) > 0 and not o.is_empty(): z.n -= 1; zone.append(z); continue
+		if o.is_empty() or (o.fz > 0 and not pat(o)): say("공격이 흐트러졌다!", "g"); continue
 		_blow(z, o)
 func _blow(z: Dictionary, o: Dictionary) -> void:
 	if z.get("bomb", false): mons.erase(o); ev.append({t="die", who=o.id, x=o.x, y=o.y}); _boom(Vector2i(o.x, o.y), z.v)
 	else: for i in z.c: ev.append({t="fx", k="boom", x=i % W, y=i / W})
-	if ix(p.x, p.y) in z.c and boon.get("mage", "") == "name" and not z.get("bomb", false): say("붉은 빛이 나를 비껴갔다.", "g")
-	elif ix(p.x, p.y) in z.c: _harm(int(round(maxf(z.v - dfn(), z.v * .4) * (.7 if p.buff.has("def") else 1.0) * nv("acorn", .5, .25, 1.0))), mname(o))
+	var hit: bool = ix(p.x, p.y) in z.c
+	if hit: _harm(int(round(maxf(z.v - dfn(), z.v * .4) * (.6 if boon.get("mage", "") == "name" and not z.get("bomb", false) else 1.0) * (.7 if p.buff.has("def") else 1.0) * nv("acorn", .5, .25, 1.0))), mname(o))
 	elif maxi(absi(o.x - p.x), absi(o.y - p.y)) <= 3: _guts(2) # 아슬아슬하게 피했다
-	o.rest = true
+	if pat(o) and not dead: _slip(o, z, hit)
 func _mark(m: Dictionary, at: Vector2i, l: Array, v: float) -> void:
 	var c := []
 	for d in l: var q: Vector2i = at + d; if open(q): c.append(ix(q.x, q.y))
@@ -1251,17 +1262,8 @@ func _trick(m: Dictionary, tr: String, d: int, line: bool) -> bool: # 새 괴물
 		tr = "run"
 	match tr:
 		"face": # 보고 있으면 멈추고, 등지면 움직인다
-			m.n += 1
-			if _marked(m): return true
-			if m.n % 4 == 0 and saw_(m): _mark(m, pv(), [Vector2i.ZERO] + DIRS, m.atk * 1.2); say("천장에서 돌이 떨어진다! 비켜야 한다.", "r"); return true
 			var f: Vector2i = DIRS[p.dir]; var v := Vector2i(m.x - p.x, m.y - p.y)
 			if f.x * v.x + f.y * v.y > 0 and saw_(m) and absi(v.x * f.y) + absi(v.y * f.x) <= absi(v.x * f.x + v.y * f.y): return true
-		"whisper":
-			m.n += 1
-			if _marked(m): return true
-			if d <= 6 and saw_(m) and m.n % (3 if m.hp * 2 < m.mhp else 4) == 0:
-				var a: Array = AROUND + [Vector2i.ZERO] if m.n % 2 else [Vector2i.ZERO] + DIRS + [Vector2i(2, 0), Vector2i(-2, 0), Vector2i(0, 2), Vector2i(0, -2)]
-				_mark(m, pv(), a, m.atk * 1.4); say(["'약한 자여, 어디로 가느냐.'", "'네가 고른 것이다.'", "'돌려받을 때가 되었다.'"][m.n % 3], "r"); return true
 		"chain":
 			if line and d >= 2 and d <= 5 and m.get("cd", 0) <= turn:
 				if not m.met: m.met = true; return true
@@ -1304,24 +1306,88 @@ func _trick(m: Dictionary, tr: String, d: int, line: bool) -> bool: # 새 괴물
 				return true
 	return false
 func saw_(m: Dictionary) -> bool: return sees(Vector2i(m.x, m.y))
-func _foe(m: Dictionary, d: int, saw: bool) -> bool: # 옛 동료의 싸움 방식. true 면 이번 턴은 이것으로 끝
+func _foe(m: Dictionary, d: int, saw: bool) -> bool: # 옛 동료. true 면 이번 턴은 이것으로 끝
 	if m.st == "stand": return true
-	if m.get("rest", false): m.rest = false; return true
-	if _marked(m): return true
-	m.guard = false
-	if d > 5 or not saw: return false
-	m.n += 1
-	var hp: bool = m.get("help", false)
-	if lose.get(m.k, 0) >= 3 and rng.randf() < .12: say(D.MON[m.k].n + _iga(D.MON[m.k].n) + " 머뭇거린다.", "g"); return true
-	match m.k:
-		"guard":
-			if m.n % (5 if hp else 3) == 0: m.guard = true; ev.append({t="alert", who=m.id}); say("태오가 방패를 들었다. 지금은 때려도 소용없다!", "w"); return true
-		"mage":
-			if m.n % (6 if hp else 4) == 2: _mark(m, pv(), [Vector2i.ZERO] + DIRS, m.atk * 1.7); say("발밑에 붉은 마법진이 그려진다. 피해야 한다!", "r"); return true
-		"leader":
-			if d <= 2 and m.n % (3 if m.hp * 2 < m.mhp and not hp else 5) == 0:
-				_mark(m, Vector2i(m.x, m.y), [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1)], m.atk * 1.9); say("가온이 검을 높이 들었다. 물러서야 한다!", "r"); return true
+	if saw and d <= 5 and lose.get(m.k, 0) >= 3 and rng.randf() < .08: say(D.MON[m.k].n + _iga(D.MON[m.k].n) + " 머뭇거린다.", "g"); return true
 	return false
+# ------------------------------------------------ 우두머리의 큰 공격: 예고 → 피하기 → 빈틈
+func pat(m: Dictionary) -> bool: return (m.foe or m.boss) and D.PAT.has(m.k)
+func _pattern(m: Dictionary, d: int, saw: bool) -> bool:
+	if m.get("open", 0) > 0:
+		m.open -= 1
+		if m.open == 0: say(D.MON[m.k].n + _iga(D.MON[m.k].n) + " 자세를 다시 잡았다.", "w")
+		return true
+	if _marked(m): return true
+	var sq: Array = m.get("sq", [])
+	if sq.is_empty():
+		if d > 5 or not saw: return false
+		m.n += 1; var pt: Dictionary = D.PAT[m.k]; var h: int = 1 if m.hp * 2 < m.mhp else 0
+		if h and not m.get("half", false): m.half = true; m.pi = 0; m.n = 9; say(D.MON[m.k].n + "의 눈빛이 바뀌었다!", "r")
+		if m.n < pt.cd[h] + (1 if m.get("help", false) else 0): return false
+		var l: Array = pt.b if h else pt.a; sq = l[m.get("pi", 0) % l.size()].duplicate()
+	if not _shape(m, sq[0]): # 피할 데가 없으면 다음 수로 넘긴다
+		if m.get("sq", []).size(): m.sq = []; m.n = 0
+		elif sq[0] != "dash" or rng.randf() < .3: m.pi = m.get("pi", 0) + 1
+		return false
+	if m.get("sq", []).is_empty(): m.pi = m.get("pi", 0) + 1
+	sq.pop_front(); m.sq = sq; m.n = 0; return true
+func _ray_(at: Vector2i, dv: Vector2i, n: int) -> Array:
+	var l := []; var q := at
+	for i in n:
+		q += dv
+		if not open(q): break
+		l.append(q)
+	return l
+func _shape(m: Dictionary, k: String) -> bool:
+	var at := Vector2i(m.x, m.y); var me := pv(); var v := me - at; var l := []; var n := 0
+	var ax := Vector2i(signi(v.x), 0) if absi(v.x) >= absi(v.y) else Vector2i(0, signi(v.y))
+	match k:
+		"dash":
+			if v.x != 0 and v.y != 0: return false
+			l = _ray_(at, ax, 6)
+			if not me in l: return false
+		"line": l = [me] + _ray_(me, ax, 6) + _ray_(me, -ax, 6)
+		"plus": n = 1; l = [me]; for dv in DIRS: l += _ray_(me, dv, 6)
+		"slam": l = AROUND.map(func(a): return at + a)
+		"slam2":
+			n = 1
+			for y in range(-2, 3): for x in range(-2, 3): if x != 0 or y != 0: l.append(at + Vector2i(x, y))
+		"cross": n = 1; l = [me]; for dv in DIRS: l += _ray_(me, dv, 2)
+		"ring": l = AROUND.map(func(a): return me + a)
+		"check": for y in range(-3, 4): for x in range(-3, 4): if (x + y) % 2 == 0: l.append(me + Vector2i(x, y))
+		"box": n = 1; l = [me] + AROUND.map(func(a): return me + a)
+		"three":
+			var sd := Vector2i(ax.y, ax.x)
+			for o in [-2, 0, 2]: var c: Vector2i = me + sd * o; if open(c): l += [c] + _ray_(c, ax, 5) + _ray_(c, -ax, 5)
+	var c := []
+	for q in l: if open(q) and q != at and not ix(q.x, q.y) in c: c.append(ix(q.x, q.y))
+	if not ix(p.x, p.y) in c and not k in ["ring", "slam", "slam2"]: return false
+	if not _dodge(c, n + 1): return false
+	zone.append({c=c, v=m.atk * D.BIG, who=m.id, bomb=false, n=n, dash=k == "dash"}); ev.append({t="alert", who=m.id}); snd("cast")
+	say(D.MON[m.k].n + _iga(D.MON[m.k].n) + " " + D.PATSAY[k], "r"); return true
+func _dodge(c: Array, n: int) -> bool: # n 걸음 안에 벗어날 칸이 있는가
+	var f := {ix(p.x, p.y): 0}; var q := [ix(p.x, p.y)]
+	while q.size():
+		var i: int = q.pop_front()
+		if not i in c: return true
+		if f[i] >= n: continue
+		for dv in DIRS:
+			var t: Vector2i = pos(i) + dv; var j := ix(t.x, t.y)
+			if not f.has(j) and Du.walk(grid[j]) and mon_at(t).is_empty(): f[j] = f[i] + 1; q.append(j)
+	return false
+func _slip(m: Dictionary, z: Dictionary, hit: bool) -> void: # 큰 공격이 끝난 자리
+	if z.get("dash", false):
+		var to := Vector2i(m.x, m.y)
+		for i in z.c:
+			var q := pos(i)
+			if q == pv() or not mon_at(q).is_empty(): break
+			to = q
+		if to != Vector2i(m.x, m.y): ev.append({t="move", who=m.id, fx=m.x, fy=m.y, x=to.x, y=to.y}); m.x = to.x; m.y = to.y
+	m.met = true
+	if hit: m.sq = []; return
+	if m.get("sq", []).size(): return
+	m.open = D.PAT[m.k].open + (1 if m.get("help", false) else 0); ev.append({t="open", who=m.id}); say("피했다! %s 휘청인다. 지금이다!" % (D.MON[m.k].n + _iga(D.MON[m.k].n)), "y")
+
 func _bite(m: Dictionary, b: Dictionary, d: int, rng_ok: bool) -> void: # 괴물의 한 방
 	m.chase = 0
 	var dir: int = DIRS.find(Vector2i(signi(p.x - m.x), signi(p.y - m.y)))
@@ -1329,7 +1395,7 @@ func _bite(m: Dictionary, b: Dictionary, d: int, rng_ok: bool) -> void: # 괴물
 	ev.append({t="atk", who=m.id, dir=dir})
 	if rng_ok: ev.append({t="shot", k="arrow" if b.tr == "range" else "dark", fx=m.x, fy=m.y, x=p.x, y=p.y})
 	var v: float = m.atk + rng.randi_range(-1, 1) - (0 if b.tr == "pierce" else dfn())
-	var big: bool = m.boss and turn % 4 == 0
+	var big: bool = m.boss and not pat(m) and turn % 4 == 0
 	if big: v *= 1.5
 	if m.k == "archer" and m.get("help", false) and rng.randf() < .4: ev.append({t="miss", who=0, x=p.x, y=p.y}); return
 	if has("shield") and not rnd.get("block", false): rnd.block = true; say("태윤의 방패가 막아 주었다.", "g"); snd("block"); return
@@ -1374,7 +1440,10 @@ func _mons_turn() -> void:
 		if dead: return
 		if not m in mons: continue
 		var c := ix(m.x, m.y)
-		if m.fz > 0: m.fz -= 1; continue
+		if m.fz > 0 and pat(m) and turn < m.get("fzr", 0): m.fz = 0 # 큰 놈은 거듭 얼지 않는다
+		if m.fz > 0:
+			m.fz -= 1; m.fzr = turn + 8
+			continue
 		if m.k == "hollow": continue
 		var b: Dictionary = D.MON[m.k]
 		var saw: bool = vis.has(c) and (m.foe or not p.buff.has("hide"))
@@ -1387,6 +1456,7 @@ func _mons_turn() -> void:
 		if m.foe:
 			m.lost = 0
 			if _foe(m, d, saw) or d == 99: continue
+		if pat(m) and (m.foe or m.st == "hunt") and _pattern(m, d, saw): continue
 		match m.st:
 			"sleep":
 				if saw and d <= 3 and note("sleep") == 0 and rng.randf() < .28 * (.35 if p.tr == "socks" else 1.0) * (.15 if has("lost") else 1.0) * (1.8 if p.scr.has("r_bell") or p.tr == "anklet" else 1.0): _wake(m)
@@ -1452,13 +1522,33 @@ func _roam(m: Dictionary) -> void: # 방과 방 사이를 어슬렁거린다
 	if best.x != m.x: m.fl = best.x > m.x
 	ev.append({t="move", who=m.id, fx=m.x, fy=m.y, x=best.x, y=best.y}); m.x = best.x; m.y = best.y
 
+func _rise() -> void: # 석상에서 깨어난다: 그때의 나로, 그 뒤에 산 능력을 더해서
+	var n := p; var o: Dictionary = stone.p.duplicate(true); depth = stone.d; rnd.d0 = depth
+	for k in ["hp", "atk", "def", "mp", "luck"]:
+		var c: int = int(n.pz.get(k, 0)) - int(o.pz.get(k, 0))
+		match k:
+			"hp": o.mhp += c * 3
+			"mp": o.mmp += c * 2
+			_: o[k] += c
+	for k in ["pz", "w", "rum", "bagx", "vow", "friend"]: o[k] = n[k]
+	for k in n.skill: if not o.skill.has(k): o.skill[k] = n.skill[k]
+	if n.tr != "" and o.tr == "": o.tr = n.tr
+	stone.n = int(stone.get("n", 0)) + 1; var g: int = mini(12, stone.n - 1); o.mhp += g * 2; o.atk += g / 3 # 거듭 일어날수록 몸이 기억한다
+	o.hp = o.mhp; o.mp = o.mmp; o.pot = maxi(o.pot, n.pot + 1); o.buff = {}; o.grit = 0.0; o.edge = false; o.cd = 0; o.cds = {}
+	p = o; say("석상 앞에서 눈을 떴다. 지하 %d층이다." % floor_no(), "y")
+	if g > 0: say("몸이 지난 죽음을 기억한다. 생명력 +%d%s" % [g * 2, ", 공격 +%d" % (g / 3) if g > 2 else ""], "g")
+func _stone() -> void: # 옛 동료를 쓰러뜨리고 다음 층에 올라서면 석상이 선다
+	var f: String = Story.FOES.get(depth - 1, "")
+	if mode != "story" or not f in slain or depth < stone.get("d", 0) or (depth == stone.get("d", 0) and p.lv <= stone.p.lv): return
+	stone = {d=depth, p=p.duplicate(true)}; ev.append({t="slain"}); say("석상이 눈을 떴다. 이제 죽어도 여기서 일어난다.", "y")
+
 # ------------------------------------------------ 저장
 func dump() -> Dictionary:
 	for m in mons: m.erase("tm")
-	return {mode=mode, slain=slain, met=met, zone=zone, haz=haz, v=7, trace=trace, hint=hint, boon=boon, lose=lose, gave=gave, mine=mine, ft=ft, gift=gift, found=found, been=been, nt=nt, learn=learn, rec=rec, rnd=rnd, seed=seed_, depth=depth, rs=str(rng.state), g=grid, seen=seen, p=p, objs=objs, mons=mons, turn=turn, kills=kills, bosses=bosses, nid=nid, stop=stop_t, pend=pend, lvq=lvq}
+	return {mode=mode, slain=slain, met=met, zone=zone, haz=haz, v=8, stone=stone, trace=trace, hint=hint, boon=boon, lose=lose, gave=gave, mine=mine, ft=ft, gift=gift, found=found, been=been, nt=nt, learn=learn, rec=rec, rnd=rnd, seed=seed_, depth=depth, rs=str(rng.state), g=grid, seen=seen, p=p, objs=objs, mons=mons, turn=turn, kills=kills, bosses=bosses, nid=nid, stop=stop_t, pend=pend, lvq=lvq}
 func restore(d: Dictionary) -> bool:
-	if d.get("v", 0) != 7: return false
-	seed_ = d.seed; depth = d.depth; mode = d.get("mode", "free"); slain = d.get("slain", []); met = d.get("met", []); _build()
+	if d.get("v", 0) != 8: return false
+	rnd = d.rnd; stone = d.stone; seed_ = d.seed; depth = d.depth; mode = d.get("mode", "free"); slain = d.get("slain", []); met = d.get("met", []); _build()
 	rng.seed = 1; rng.state = int(d.rs); grid = d.g; seen = d.seen
 	for i in W * W: if grid[i] == Du.HOLE: du.g[i] = Du.HOLE
 	p = d.p; objs = d.objs; mons = d.mons; turn = d.turn; kills = d.kills; bosses = d.bosses; nid = d.nid; stop_t = d.stop; pend = d.pend; lvq = d.lvq

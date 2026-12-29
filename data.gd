@@ -121,7 +121,7 @@ const SPOIL := {
 	"thief": ["하루의 단검을 줍는다", "steal", "이름을 묻는다", "층마다 주머니에 동전 4개가 들어 있다"],
 	"archer": ["시아의 활을 줍는다", "shot", "이름을 묻는다", "위험할 때 한 판에 한 번 화살비가 내린다"],
 	"guard": ["태오의 방패를 줍는다", "brace", "이름을 묻는다", "문턱에 서면 받는 피해 -25%"],
-	"mage": ["리안의 책을 줍는다", "circle", "이름을 묻는다", "붉은 칸이 나를 해치지 않는다"],
+	"mage": ["리안의 책을 줍는다", "circle", "이름을 묻는다", "붉은 칸에 받는 피해 -40%"],
 }
 const RUMOR := [[3, "꼬마 주술사들이 나를 알아본다"], [7, "상인이 값을 깎아 준다"], [12, "겁먹고 달아나는 괴물이 생긴다"], [18, "반지를 노리는 사냥꾼이 찾아온다"], [25, "구경꾼 괴물이 함정을 알려 준다"], [40, "벽의 내 낙서 앞에 누가 상자를 두고 간다"]]
 # 각오(일반 모드): 조건을 걸고 시작한다. 크레딧 1.5배, 기록이 따로 남는다
@@ -140,6 +140,7 @@ const VOW := {
 # 구역 규칙: 들어설 때 하는 말
 const ZRULE := ["던전에 버려진 물건이 많다. 짐 진 쥐를 조심하자.", "바람이 부는 다리다. 낭떠러지로 밀리면 떨어진다. 적도 마찬가지다.", "방패가 늘어선 곳이다. 벽을 등지면 덜 아프다. 방패 든 적은 첫 공격을 막는다.", "바닥에 마법진이 있다. 같은 색을 이어 밟으면 터지고, 다른 색을 밟으면 힘이 된다.", "빛이 새어 든다. 밝은 칸에 서면 상처가 아문다."]
 const SENSE := {"treasure": "금속 냄새", "camp": "따뜻한 바람", "snore": "코 고는 소리", "runner": "달그락 소리", "flood": "물소리", "shrine": "웅웅거림", "event": "인기척", "library": "종이 냄새", "echo": "메아리", "armor": "쇠 부딪는 소리"}
+const BIG := 2.2 # 우두머리의 큰 공격이 보통 공격의 몇 배인가
 const HUNT := 200 # 한 층에 이만큼 머물면 추격자가 온다
 # hp, 공격, 방어, 경험치, 특징
 const MON := {
@@ -161,9 +162,9 @@ const MON := {
 	"chain": {n="매달린 사슬", hp=20, atk=6, def=2, xp=17, tr="chain"},
 	"bookworm": {n="책벌레", hp=17, atk=5, def=0, xp=17, tr="book"},
 	"moth": {n="새벽 나방", hp=14, atk=5, def=0, xp=15, tr="flit"},
-	"goblinking": {n="짐 도깨비", hp=35, atk=6, def=1, xp=80, tr="king"},
+	"goblinking": {n="짐 도깨비", hp=30, atk=6, def=1, xp=80, tr="king"},
 	"facestone": {n="얼굴 없는 석상", hp=46, atk=7, def=2, xp=110, tr="face"},
-	"threeshade": {n="앞선 세 사람", hp=44, atk=7, def=0, xp=140, tr="three"},
+	"threeshade": {n="앞선 세 사람", hp=44, atk=6, def=0, xp=140, tr="three"},
 	"whisper": {n="약한 자여", hp=56, atk=7, def=1, xp=200, tr="whisper"},
 	"hollow": {n="빈 갑옷", hp=99, atk=0, def=0, xp=0, tr=""},
 	"runner": {n="달아나는 상자", hp=30, atk=3, def=0, xp=14, tr="run"},
@@ -172,14 +173,27 @@ const MON := {
 	# 스토리 모드의 옛 동료
 	"thief": {n="하루", hp=42, atk=5, def=0, xp=40, tr="fast"},
 	"archer": {n="시아", hp=44, atk=6, def=0, xp=50, tr="range"},
-	"guard": {n="태오", hp=54, atk=7, def=2, xp=60, tr=""},
+	"guard": {n="태오", hp=46, atk=6, def=2, xp=60, tr=""},
 	"mage": {n="리안", hp=54, atk=7, def=0, xp=70, tr=""},
-	"leader": {n="가온", hp=78, atk=8, def=2, xp=90, tr=""},
+	"leader": {n="가온", hp=60, atk=7, def=2, xp=90, tr=""},
 }
 # 이름, 나오는 층(처음, 끝), 흔한 정도
 const POOL := [["slime", 1, 6, 4], ["rat", 1, 8, 4], ["bat", 2, 12, 3], ["wisp", 2, 99, 2], ["shroom", 3, 99, 3], ["frog", 3, 99, 3], ["acorn", 3, 99, 2],
 	["skel", 4, 99, 3], ["snail", 4, 99, 2], ["shaman", 5, 99, 2], ["ghost", 5, 99, 3], ["knight", 7, 99, 3],
 	["packrat", 2, 6, 3], ["lampthief", 4, 99, 2], ["chain", 5, 99, 3], ["mask", 7, 99, 2], ["bookworm", 9, 99, 3], ["moth", 11, 99, 3]]
+# 우두머리의 싸움 방식. cd 몇 턴마다(생명력 절반 앞, 뒤) / a, b 절반 앞과 뒤의 공격 차례 / open 피했을 때 드러나는 빈틈(턴) / k 빈틈이 아닐 때 들어가는 피해
+const PAT := {
+	"thief": {cd=[4, 3], a=[["dash"]], b=[["dash", "dash"]], open=2, k=.4, tip="하루는 곧게만 달려든다. 옆으로 비키면 넘어진다."},
+	"archer": {cd=[4, 3], a=[["line"]], b=[["line"], ["plus"]], open=3, k=.45, tip="시아가 겨누면 그 줄에서 벗어나라. 쏘고 나면 활이 빈다."},
+	"guard": {cd=[4, 4], a=[["dash"], ["slam"]], b=[["slam", "dash"], ["slam2"]], open=3, k=.2, tip="태오의 방패는 못 뚫는다. 달려들게 하고 비켜서 등을 쳐라."},
+	"mage": {cd=[4, 3], a=[["cross"], ["ring"]], b=[["cross", "ring"], ["check"]], open=2, k=.45, tip="리안의 고리 안에서는 움직이지 마라. 발밑이 붉을 때만 움직여라."},
+	"leader": {cd=[4, 3], a=[["slam"], ["line"], ["dash"]], b=[["slam2"], ["line", "check"], ["dash", "ring"]], open=2, k=.35, tip="가온은 셋의 수를 모두 쓴다. 이어지는 두 번째까지 피해야 틈이 난다."},
+	"goblinking": {cd=[5, 4], a=[["box"]], b=[["box"], ["dash"]], open=3, k=.4, tip="짐 도깨비가 자루를 들면 두 칸 물러나라. 줍는 동안이 기회다."},
+	"facestone": {cd=[5, 4], a=[["cross"]], b=[["cross"], ["slam2"]], open=3, k=.3, tip="석상은 돌을 떨어뜨린 뒤에만 금이 간다. 십자를 비스듬히 벗어나라."},
+	"threeshade": {cd=[4, 4], a=[["three"]], b=[["three"], ["ring"]], open=3, k=.45, tip="세 사람은 한 줄씩 띄워 선다. 그 사이 줄로 들어가라."},
+	"whisper": {cd=[4, 3], a=[["check"], ["box"]], b=[["ring", "check"], ["plus"]], open=2, k=.4, tip="바둑판 무늬는 한 걸음이면 벗어난다. 허둥대지 마라."},
+}
+const PATSAY := {"dash": "몸을 낮췄다.", "line": "한 줄을 겨눈다.", "plus": "가로세로를 모두 겨눈다.", "slam": "크게 휘두르려 한다.", "slam2": "온 힘을 모은다.", "cross": "발밑에 십자를 그렸다.", "ring": "둘레에 고리를 그렸다.", "check": "바닥을 바둑판으로 물들였다.", "box": "큰 것을 머리 위로 들었다.", "three": "세 줄을 겨눈다."}
 const BOSS := ["goblinking", "facestone", "threeshade", "whisper"] # 일반 모드 5층마다
 # 보통 괴물에 가끔 붙는 버릇: [이름, 생명력, 공격, 경험]
 const HABIT := {"hungry": ["굶주린", .8, 1.25, 1.2], "tough": ["끈질긴", 1.4, 1.0, 1.4], "full": ["배부른", 1.1, .9, 1.0], "sleepy": ["졸린", 1.0, 1.0, 1.0], "scared": ["겁먹은", .9, 1.0, 1.0], "twin": ["쌍둥이", .7, .85, .8], "grudge": ["원망하는", 1.0, 1.0, 1.3], "famous": ["소문난", 1.3, 1.1, 2.0]}

@@ -106,7 +106,10 @@ func _init() -> void:
 	for v in D.VOW: s = S.new(); s.new_run(92, {vow=v, mode="free"}); ok("각오 " + v, s.p.vow == v and s.p.hp == s.p.mhp); for i in 200: Bot.step(s)
 	for dp in range(1, 24): for sd in 6:
 		s = S.new(); s.new_run(sd * 13 + dp, {}); s.depth = dp; s.enter_floor(); if not s.du.reach(s.du.start).has(s.ix(s.du.exit.x, s.du.exit.y)): ok("길이 끊김 %d" % dp, false)
-	s = room([["whisper", Vector2i(1, 0)]], 6); s.depth = 20; s.mons[0].boss = true; s._hurt(s.mons[0], 9999, false); var se: String = s.pend.get("s", ""); s.choose(0); var fi: bool = s.pend.get("k", "") == "finish"; s.choose(0); ok("20층 마무리", se == "free_end" and fi and s.won)
+	s = room([["whisper", Vector2i(1, 0)]], 6); s.depth = 20; s.mons[0].boss = true; s._hurt(s.mons[0], 9999, false); ok("20층 뒤에도 이어진다", not s.won and s.pend.get("k", "") != "scene")
+	s = S.new(); s.new_run(5, {mode="story", slain=["thief"]}); s.depth = 6; s.p.lv = 9; s.p.mhp = 90; s.pend = {k="stairs"}; s.choose(0); ok("석상이 선다", s.stone.get("d", 0) == 7 and s.floor_no() == 24)
+	var s9 = S.new(); s9.new_run(8, {mode="story", slain=["thief"], stone=s.stone, from="stone", pas={hp=2, atk=1}}); ok("석상에서 일어난다", s9.depth == 7 and s9.p.lv == 9 and s9.p.mhp == 96 and s9.p.hp == 96 and s9.p.atk == s.p.atk + 1 and s9.credit() == 0)
+	var s8 = S.new(); ok("석상 저장", s8.restore(bytes_to_var(var_to_bytes(s9.dump()))) and s8.depth == 7 and s8.du.g == s9.du.g and s8.stone.d == 7); for i in 200: Bot.step(s9)
 	# 유품·흔적·동료의 기술
 	for k in D.SCROLL: if D.SCROLL[k].has("relic"): s = prep([]); s.p.scr = [k]; s.p.w = 5; s.objs[s.ix(s.p.x, s.p.y)] = {k="event", s="fire"}; s.pend = {k="event", s="fire", c=s.ix(s.p.x, s.p.y)}; var cn: bool = s.can(2); s.choose(2); ok("유품 " + k, cn and s.gave.has(k) and s.p.w < 5 and not k in s.p.scr and s.pend.get("k", "") in ["read", "level", "trinket"])
 	s = prep([]); for i in 5: s.pend = {}; s.objs[s.ix(s.p.x, s.p.y)] = {k="trace", s="tae"}; s._step()
@@ -115,7 +118,7 @@ func _init() -> void:
 	hp = s.mons[0].hp; ok("슬쩍", s.skill("steal") and s.cdl("steal") == 12 and s.mons[0].hp < hp); hp = s.mons[0].hp; ok("비껴 쏘기", s.skill("shot") and s.mons[0].hp < hp); hp = s.mons[0].hp; s.p.hp = 200; s.skill("brace"); ok("버티기", s.mons[0].hp < hp and s.p.hp > 196)
 	hp = s.mons[0].hp; s.skill("circle"); s.wait(); ok("마법진", s.mons[0].hp < hp - 10 and s.mine.is_empty())
 	for f in ["thief", "archer", "guard", "mage"]: for c in 2: s = prep([["rat", Vector2i(1, 0)]]); s.pend = {k="scene", s="fall_" + f}; s.choose(0); var sp: bool = s.pend.get("k", "") == "spoil"; s.choose(c); ok("동료에게서 " + f, sp and s.boon.has(f)); s.p.hp = 20; s.wait(); s.wait()
-	for dp in range(1, 16): for sd in 4: s = S.new(); s.new_run(sd * 7 + dp, {mode="story", deaths=50, weight=12, hint={thief=3}, trace={do=5}, lose={mage=7}}); s.depth = dp; s.enter_floor(); if s.objs.keys().any(func(i): return s.grid[i] != 1): ok("물건이 벽에 %d" % dp, false)
+	for dp in range(1, 31): for sd in 4: s = S.new(); s.new_run(sd * 7 + dp, {mode="story", deaths=50, weight=12, hint={thief=3}, trace={do=5}, lose={mage=7}}); s.depth = dp; s.enter_floor(); if s.objs.keys().any(func(i): return s.grid[i] != 1): ok("물건이 벽에 %d" % dp, false)
 	for k in D.TRAIT: for sd in 3: # 특성 하나씩 넣고 돌려 본다
 		s = S.new(); s.new_run(70 + sd, {pas={hp=5, atk=2}, weight=12}); s._trait(k); for i in 80: Bot.step(s)
 	for k in D.NOTE: for lv in [1, 2]: # 모든 줄을 넣고 오류 없이 돌아가나

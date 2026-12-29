@@ -24,6 +24,7 @@ static func pos(i: int) -> Vector2i: return Vector2i(i % W, i / W)
 static func walk(t: int) -> bool: return t in [FLOOR, DOOR, UP, DOWN]
 func at(c: Vector2i) -> int: return g[c.y * W + c.x] if c.x >= 0 and c.y >= 0 and c.x < W and c.y < W else WALL
 
+var big := false        # 이야기 모드의 넓은 층
 func build(sd: int, depth: int) -> void:
 	for t in 40:
 		tries = t + 1
@@ -38,7 +39,9 @@ func _clear() -> void:
 func _attempt(depth: int) -> bool:
 	_clear()
 	var nx := 3; var ny := 3; var sw := 12; var sh := 11 # 방 6~8개짜리 작은 층
-	var cells := range(9); var cut := 9 - (6 if depth == 1 else rng.randi_range(6, 8))
+	var many := 6 if depth == 1 else rng.randi_range(6, 8)
+	if big: nx = 4; ny = 4 if depth > 12 else 3; many = rng.randi_range(8, 10) if depth <= 6 else (rng.randi_range(9, 11) if depth <= 18 else rng.randi_range(10, 12)) # 깊이 갈수록 방이 는다
+	var cells := range(nx * ny); var cut := nx * ny - many
 	for i in cut: cells.erase(cells[rng.randi() % cells.size()])
 	for y in ny:
 		for x in nx:

@@ -108,7 +108,6 @@ func news() -> void: # 새 몬스터·함정·물건
 		for i in hl: for d in [1, -1, m.s.W, -m.s.W]: if m.s.grid[i + d] == 1 and m.s.mon_at(m.s.pos(i + d)).is_empty(): m.s.p.x = (i + d) % m.s.W; m.s.p.y = (i + d) / m.s.W
 		m.s.look(); m.s.ev.clear(); m._enter(); break
 	await snap("97_hole"); m.pop = "map"; await snap("98_sense"); m.pop = ""
-	st(6, []); m.s.pend = {k="finish"}; await snap("99_finish"); m.s.pend = {}
 	st(6, []); m.s.ft = 205; await snap("77_hunter")
 	st(4, [["acorn", V.call(1, 0)], ["rat", V.call(2, 0)]]); m.s.wait(); m.play_events(); await snap("52_fuse")
 	st(4, [["slime", V.call(-2, 0)]]); var i := 0
@@ -129,11 +128,12 @@ func run() -> void:
 	m.meta.merge({note={}, pick=[], mix={"gasfire": true, "icepush": true}, weight=0, gift={}, cred=9, pas={hp=2, atk=1}, start="", best=512, deep=4, runs=4, story=m.STORY0.duplicate(true)}, true)
 	m.md = m.meta
 	if "stouch" in OS.get_cmdline_user_args(): await story_touch(); await ending(); quit(); return
+	if "pats" in OS.get_cmdline_user_args(): await pats(); quit(); return
 	if "new" in OS.get_cmdline_user_args(): await news(); quit(); return
 	if "bgs" in OS.get_cmdline_user_args(): await bgs(); quit(); return
 	if "ends" in OS.get_cmdline_user_args():
 		var c = m.cutx; m.set_mode("story")
-		for n0 in ["ending_dark", "ending_true", "free_end"]:
+		for n0 in ["ending_dark", "ending_true"]:
 			c.start(n0, func(): pass); m.scr = "scene"
 			for k in c.l.size():
 				RenderingServer.render_loop_enabled = false
@@ -232,11 +232,21 @@ func story_touch() -> void: # 손가락으로 스토리: 인트로 → 던전 �
 	await hit("pop", "menu"); await wait_f(3); await hit("title"); await wait_f(3); print("나가기 ", m.scr, " 이어하기 ", await hit("cont"), " ", m.scr, " ", m.s.mode)
 	m.save_run(); m.set_mode("free"); print("일반 기록은 그대로 ", m.md.runs, " ", m.has_run(), " 스토리 저장 ", m.has_run("story"))
 func ending() -> void: # 대장 층 저장·이어하기, 출구, 결말
-	m.set_mode("story"); m.s = m.Sim.new(); m.s.new_run(7, {mode="story", slain=["thief", "archer", "guard", "mage"], met=[]}); m.s.depth = 15; m.s.enter_floor(); m._enter()
+	m.set_mode("story"); m.s = m.Sim.new(); m.s.new_run(7, {mode="story", slain=["thief", "archer", "guard", "mage"], met=[]}); m.s.depth = 30; m.s.enter_floor(); m._enter()
 	var f = m.s.mons.filter(func(q): return q.foe); print("대장 ", f.size(), " ", f[0].k, " 막힘 ", m.s.foe_key()); var b4 := [m.s.pv(), m.s.mons.size(), m.s.grid]; m.save_run(); m.load_run(); print("대장 층 이어하기 ", b4 == [m.s.pv(), m.s.mons.size(), m.s.grid], " ", m.s.mode, " ", m.s.slain)
 	m.s.p.x = f[0].x; m.s.p.y = f[0].y; f = m.s.mons.filter(func(q): return q.foe)[0]; m.s._hurt(f, 9999, false); m.s.choose(0); m.s.pend = {k="stairs"}; m.s.choose(0); print("나감 ", m.s.won)
 	for z in 90: await wait_f(1)
 	print("결말 ", m.scr, " ", m.cutx.id); await hit("skip"); await wait_f(4); print(m.scr); await snap("45_end"); await hit("title"); await wait_f(3); await snap("46_clear"); print(m.scr, " 동료 ", m.md.slain, " 완주 ", m.md.clear)
-	for d in range(1, 16): for sd in 40: # 스토리 층마다 동료와 석상이 반드시 놓이는가
+	for d in range(1, 31): for sd in 20: # 스토리 층마다 동료와 석상이 반드시 놓이는가
 		var q = m.Sim.new(); q.new_run(sd * 31, {mode="story"}); q.depth = d; q.enter_floor()
-		if (d % 3 == 0) != q.mons.any(func(z): return z.foe) or (d == 1 and not "idol" in q.du.block.values()): print("빠짐 ", d, " ", sd)
+		if (d % 6 == 0) != q.mons.any(func(z): return z.foe) or (d % 6 == 3) != q.mons.any(func(z): return z.boss) or (d == 1 and not "idol" in q.du.block.values()): print("빠짐 ", d, " ", sd)
+func pats() -> void: # 우두머리의 큰 공격과 석상
+	var ks := {"thief": "dash", "archer": "line", "mage": "ring", "leader": "check", "threeshade": "three", "whisper": "plus"}
+	for k in ks:
+		st(6, []); var ok := false
+		for rm in m.s.du.rooms:
+			if rm.r.size.x >= 6 and rm.r.size.y >= 5: m.s.p.x = rm.r.position.x + 2; m.s.p.y = rm.r.position.y + 2; ok = true; break
+		m.s.mons = []; m.s.objs = {}; var b: Dictionary = m.s._mon(k, m.s.pv() + Vector2i(2, 0), true); b.met = true; b.foe = k in ["thief", "archer", "mage", "leader"]; b.boss = not b.foe; b.st = "hunt"; b.hp = int(b.hp * .7)
+		m.s.look(); print(k, " ", m.s._shape(b, ks[k])); m.sync(); m.play_events(); await snap("p_" + k)
+		if k == "thief": m.s.zone = []; b.open = 2; await snap("p_open")
+	m.set_mode("story"); m.md.intro = true; m.md.deaths = 5; m.md.slain = ["thief"]; m.md.met = ["thief"]; m.md.lose = {archer=2}; m.md.stone = {d=7, p={}}; m.scr = "mode"; await snap("p_mode")

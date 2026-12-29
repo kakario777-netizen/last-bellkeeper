@@ -14,7 +14,7 @@ var tx := {}
 var s = null
 const ST := preload("res://story.gd")
 var meta := {note={}, pick=[], mix={}, friend=false, vow="", vows={}, trace={}, relic={}, weight=0, gift={}, cred=0, pas={}, start="", best=0, deep=0, runs=0, story={}}
-const STORY0 := {friend=false, title="", ends={}, jd=0, hint={}, boon={}, lose={}, weight=0, gift={}, cred=0, pas={}, start="", best=0, deep=0, runs=0, slain=[], met=[], deaths=0, intro=false, revived=false, clear=false, turns=0}
+const STORY0 := {friend=false, title="", ends={}, jd=0, stone={}, hint={}, boon={}, lose={}, weight=0, gift={}, cred=0, pas={}, start="", best=0, deep=0, runs=0, slain=[], met=[], deaths=0, intro=false, revived=false, clear=false, turns=0}
 var md := meta          # 지금 고른 모드의 기록
 var mode := "free"
 var cutx                # 이야기 장면
@@ -120,9 +120,9 @@ func back() -> void: # 폰의 뒤로 가기: 한 단계씩만 물러난다. 이�
 	elif scr == "note": scr = nback
 	else: scr = "title" if scr in ["mode", "help"] else "mode"; sure = ""
 
-func start_run() -> void:
-	if mode == "story" and md.slain.size() >= 5: md.slain = []; md.met = []; md.jd = 0 # 결말을 본 뒤 다시 오르기
-	s = Sim.new(); var cfg := md.duplicate(); cfg.bonus = records() / 25; cfg.mode = mode; cfg.vow = meta.vow; cfg.trace = meta.trace; cfg.relic = meta.relic; cfg.note = meta.note; cfg.pick = meta.pick; s.new_run(randi() % 1000000000, cfg)
+func start_run(from := "") -> void:
+	if mode == "story" and md.slain.size() >= 5: md.slain = []; md.met = []; md.jd = 0; md.stone = {} # 결말을 본 뒤 다시 오르기
+	s = Sim.new(); var cfg := md.duplicate(); cfg.bonus = records() / 25; cfg.mode = mode; cfg.vow = meta.vow; cfg.trace = meta.trace; cfg.relic = meta.relic; cfg.note = meta.note; cfg.pick = meta.pick; cfg.from = from; s.new_run(randi() % 1000000000, cfg)
 	md.start = ""; md.friend = false; md.runs += 1; save_meta(); _enter()
 	add_log("눈을 떠 보니 던전이다. 살아서 나가자." if mode == "free" else "위로 올라가야 한다. 출구는 지하 1층이다.", INK)
 func load_run() -> void:
@@ -138,6 +138,7 @@ func records() -> int: # 모은 기록: 수첩 40 + 섞기 10 + 유품 20 + 짐�
 	for k in meta.trace: n += meta.trace[k]
 	for k in meta.story.hint: n += meta.story.hint[k]
 	return n
+func stoned() -> int: return ST.LAST + 1 - int(md.stone.d) if md.get("stone", {}).size() and md.slain.size() < 5 else 0 # 석상이 선 층
 func pickmax() -> int: return 3 + maxi(int(meta.pas.get("note4", 0)), int(meta.story.pas.get("note4", 0)))
 func which_end() -> String: # 반지가 무거우면 어두운 결말, 세 사람을 다 찾고 가벼우면 진짜 결말
 	if s.p.w >= 15: return "ending_dark"
@@ -174,10 +175,10 @@ func keep_finds() -> void: # 찾은 흔적과 돌려준 유품은 죽어도, 그
 	if mode == "story": md.hint = s.hint.duplicate(); md.boon = s.boon.duplicate(); md.lose = s.lose.duplicate()
 func keep_story() -> void: # 쓰러뜨린 동료는 죽어도 남는다
 	if mode != "story" or s == null: return
-	md.slain = s.slain.duplicate(); md.met = s.met.duplicate(); keep_finds()
+	md.slain = s.slain.duplicate(); md.met = s.met.duplicate(); md.stone = s.stone.duplicate(true); keep_finds()
 func tale(n: String, cb: Callable) -> void: scr = "scene"; cutx.start(n, func(): scr = "title"; cb.call())
-func story_go() -> void: # 이야기 시작: 처음이면 인트로부터
-	if md.intro: start_run()
+func story_go(from := "") -> void: # 이야기 시작: 처음이면 인트로부터
+	if md.intro: start_run(from)
 	else: tale("intro", func(): md.intro = true; save_meta(); start_run())
 
 # ------------------------------------------------ 연출 순서
@@ -192,6 +193,7 @@ func mact(m: Dictionary) -> Dictionary: return {k=m.k, p=Vector2(m.x, m.y), hp=m
 func play_events() -> void:
 	tl = []; tt = 0.0
 	if s.ev.any(func(e): return e.t == "floor"): # 다른 층으로 넘어갔다(계단, 구덩이)
+		if mode == "story": keep_story(); save_meta() # 석상이 섰을 수 있다
 		for e in s.ev: if e.t == "say": add_log(e.s, COL[e.c])
 		if not s.ev.any(func(e): return e.t == "snd" and e.k == "fall"): snd.play("stairs")
 		else: snd.play("fall")
@@ -244,9 +246,9 @@ func ambience() -> void: # 지금 화면에 맞는 바닥 소리와 음악
 		var c: String = cutx.bg; b = {"rain": {"a_rain": 1.0}, "campnight": {"a_fire": 1.0, "a_wind": .4}, "cliff": {"a_wind": 1.0}, "tomb": {"a_drops": .9}, "deep": {"a_deep": .8}, "gate": {"a_wind": .8}, "void": {"a_deep": 1.0}, "tavern": {"a_fire": .5, "a_tavern": 1.0}, "store": {"a_drops": .6, "a_wind": .4}, "bridge": {"a_wind": 1.0}, "shields": {"a_fire": .3, "a_deep": .5}, "ritual": {"a_deep": .8}, "exit": {"a_wind": .9}, "smith": {"a_fire": .8}, "town": {"a_night": .8}, "market": {"a_market": 1.0}, "guild": {"a_tavern": .7}, "train": {"a_night": 1.0}, "shallow": {"a_drops": .8, "a_wind": .5}, "inn": {"a_night": .6}, "shrine": {"a_forest": .9}, "forest": {"a_forest": 1.0}, "dawn": {"a_forest": .7, "a_wind": .4}}.get(c, {})
 		g = {"town": "town", "guild": "town", "market": "town", "smith": "town", "train": "town", "shallow": "town", "forest": "town", "inn": "lonely", "rain": "lonely", "shrine": "lonely", "tavern": "tavern", "campnight": "tavern", "gate": "betray", "deep": "betray", "cliff": "betray", "tomb": "ring", "void": "ring", "dawn": "ending", "store": "betray", "bridge": "betray", "shields": "betray", "ritual": "betray", "exit": "betray"}.get(c, snd.song)
 	elif scr == "play":
-		var dp: int = s.floor_no(); b = {"a_wind": .8, "a_drops": .7} if dp <= 4 else {"a_deep": .8, "a_drops": .5}
+		var dp: int = s.floor_no(); b = {"a_wind": .8, "a_drops": .7} if dp <= (8 if s.mode == "story" else 4) else {"a_deep": .8, "a_drops": .5}
 		for i in s.objs: if s.objs[i].k == "event" and s.objs[i].s == "fire": var q: Vector2i = s.pos(i) - s.pv(); var d := q.length(); if d < 7: b.a_fire = 1 - d / 7.5
-		g = "dungeon1" if dp <= 4 else "dungeon2"
+		g = "dungeon1" if dp <= (8 if s.mode == "story" else 4) else "dungeon2"
 		if s.mons.any(func(m): return (m.foe or m.boss) and m.st == "hunt" and s.sees(Vector2i(m.x, m.y))) or (snd.song == "boss" and s.mons.any(func(m): return (m.foe or m.boss) and m.st == "hunt")): g = "boss"
 		elif s.pend.get("k", "") == "shop": g = "shop"
 	elif scr == "dead": g = "dead" if not last.get("won", false) else "ending"
@@ -292,6 +294,7 @@ func fire(e: Dictionary) -> void:
 			pushf("+%d" % e.v, Vector2(e.x, e.y), GRN); fxs.append({k="mheal", x=e.x, y=e.y, t=clock})
 		"spawn": if not a.is_empty(): a.hide = false; fxs.append({k="die", x=e.x, y=e.y, t=clock})
 		"alert": if not a.is_empty(): pushf("!", a.p, RED)
+		"open": if not a.is_empty(): pushf("빈틈!", a.p, GOLD); snd.play("good")
 		"flash": flash = .18
 		"slain": keep_story(); save_meta()
 		"night": flash = -.5
@@ -416,7 +419,7 @@ func tap(n: String, v) -> void:
 		"dir": held = v; trav = -1; want = ["dir", v]
 		"mode": set_mode(v); scr = "mode"
 		"new":
-			if mode == "story": story_go()
+			if mode == "story": story_go(str(v) if v != null else "")
 			else: start_run()
 		"talk": cutx.tap()
 		"skip":
@@ -602,10 +605,10 @@ func d_world() -> void:
 	for z in s.mine:
 		for i in z.c: if s.vis.has(i): var zq := off + Vector2(i % s.W, i / s.W) * T16; cv.draw_rect(Rect2(zq + Vector2(1, 1), Vector2(14, 14)), Color(.25, .5, 1, .3 + .2 * sin(clock * 8))); cv.draw_rect(Rect2(zq + Vector2(1, 1), Vector2(14, 14)), Color(.5, .75, 1, .9), false, 1)
 	for z in s.zone:
-		var zk := .35 + .25 * sin(clock * 9)
+		var soon: bool = z.get("n", 0) == 0; var zk := .35 + .25 * sin(clock * 9) if soon else .22 # 주황은 한 턴 더 남았다
 		for i in z.c:
 			if not s.vis.has(i): continue
-			var zp := off + Vector2(i % s.W, i / s.W) * T16; cv.draw_rect(Rect2(zp + Vector2(1, 1), Vector2(14, 14)), Color(1, .18, .12, zk)); cv.draw_rect(Rect2(zp + Vector2(1, 1), Vector2(14, 14)), Color(1, .5, .3, .9), false, 1)
+			var zp := off + Vector2(i % s.W, i / s.W) * T16; cv.draw_rect(Rect2(zp + Vector2(1, 1), Vector2(14, 14)), Color(1, .18, .12, zk) if soon else Color(1, .6, .1, zk)); cv.draw_rect(Rect2(zp + Vector2(1, 1), Vector2(14, 14)), Color(1, .5, .3, .9) if soon else Color(1, .75, .3, .55), false, 1)
 	L = act.values().filter(func(a): return not a.get("hide", false) and not a.get("gone", false) and (a.k == "hero" or s.sees(Vector2i(a.p.round()))))
 	L.sort_custom(func(a, b): return a.p.y < b.p.y)
 	for a in L: d_act(a, off)
@@ -626,6 +629,11 @@ func d_over() -> void: # 어둠 위에 또렷하게 보여야 하는 것
 		if a.get("guard", false): ic("i_def", q + Vector2(12, -22))
 		if a.k == "hero" or a.hp >= a.mhp: continue
 		bar(Rect2(q + Vector2(0, -12), Vector2(24, 5)), float(a.hp) / a.mhp, RED)
+	for m in s.mons: # 우두머리: 단단한 자세와 빈틈
+		if not s.pat(m) or m.st in ["stand", "sleep", "roam"] or not act.has(m.id) or not s.sees(Vector2i(m.x, m.y)): continue
+		var q: Vector2 = ((woff + act[m.id].p * T16) / US).round()
+		if m.get("open", 0) > 0: txt(q.x + 12, q.y - 27 - (1 if fmod(clock, .4) < .2 else 0), "빈틈 %d" % m.open, GOLD, 1, 12)
+		else: ic("i_def", q + Vector2(12, -22))
 	for f in flo:
 		var k: float = (clock - f.t) / .8; var q: Vector2 = (woff + f.p * T16) / US; var num: bool = f.s.length() < 5
 		txt(q.x + 12, q.y - 22 - roundf(k * 16), f.s, Color(f.c, 1.0 if k < .7 else (1 - k) / .3), 1, 14 if num else 12)
@@ -840,7 +848,7 @@ func d_hud() -> void:
 	if not foe.is_empty():
 		var a: Dictionary = act[foe.id]; var r := Rect2(x, 84, 124, 27); nine("plate", r) # 길을 가리지 않게 왼쪽에
 		var cc: Dictionary = PX.CHARS[mk(foe.k)]; cv.draw_texture_rect_region(tx["c_" + mk(foe.k)], Rect2(r.position + Vector2(4, 3), Vector2(20, 20)), Rect2(cc.cx - 10, mini(cc.top - 1, cc.foot - 20), 20, 20))
-		txt(r.position.x + 28, r.position.y + 5, D.MON[foe.k].n if not foe.boss else "우두머리 " + D.MON[foe.k].n, INK if not (foe.boss or foe.foe) else Color("f08a7a"), 0, 9); txt(r.end.x - 6, r.position.y + 5, "%d" % maxi(0, a.hp), Color("f0a08e"), 2, 9)
+		txt(r.position.x + 28, r.position.y + 5, cutw(D.MON[foe.k].n, 74, 9), INK if not (foe.boss or foe.foe) else Color("f08a7a"), 0, 9); txt(r.end.x - 6, r.position.y + 5, "%d" % maxi(0, a.hp), Color("f0a08e"), 2, 9)
 		bar(Rect2(r.position.x + 27, r.position.y + 16, 91, 6), float(a.hp) / a.mhp, RED)
 	# 오른쪽 위: 작은 지도, 가방, 메뉴
 	var mr := Rect2(UV.x - UR - 6 - 94, 6, 94, 64); nine("slot", mr); hits.append([mr, "pop", "map"]); mini_map(mr.grow(-5))
@@ -1001,7 +1009,6 @@ func d_pop() -> void:
 			"trinket":
 				var a: Dictionary = D.TRINK[q.s]; var b: Dictionary = D.TRINK[s.p.tr]
 				ask(a.n, a.i, "%s. 지금 찬 %s: %s." % [a.d, b.n, b.d], W.ink, [["바꿔 찬다", 0, true], ["그냥 판다 (동전 8)", 1, true]])
-			"finish": ask("이름 없는 어둠", "stairs", "여기서 돌아갈 수 있다. 하지만 아래에는 아직 아무도 이름 붙이지 않은 층이 있다.", W.ink, [["빛을 따라 돌아간다", 0, true], ["더 깊이 내려간다", 1, true]])
 			"read": ask(q.n, q.pic, q.t, W.ink, [[q.b, 0, true]])
 			"spoil":
 				var u: Array = D.SPOIL[q.s]; var sk: Dictionary = D.SKILL[u[1]]; var fn: String = D.MON[q.s].n
@@ -1166,14 +1173,16 @@ func d_mode() -> void:
 	var a := []
 	if has_run(): a.append(["이어하기", "cont"])
 	if st:
-		if not has_run(): a.append(["이야기 시작" if not md.intro else ("다시 일어난다" if md.slain.size() < 5 else "다시 오른다"), "new"])
+		if not has_run():
+			if stoned(): a.append(["석상에서 (지하 %d층)" % stoned(), "new", "stone"])
+			a.append(["이야기 시작" if not md.intro else ("다시 오른다" if md.slain.size() >= 5 else ("다시 일어난다" if not stoned() else "맨 아래부터 (지하 %d층)" % ST.LAST)), "new"])
 		if md.intro: a.append(["몸에 남은 경험", "altar"]); if meta.note.size(): a.append(["살아남는 법", "note"])
 		if md.intro: a.append(["인트로 다시 보기", "intro"]); a.append(["처음부터 다시" if sure == "" else "정말요? 기록이 지워져요", "reset"])
 	else: a.append(["새로 시작", "new"]); a.append(["각오: " + (D.VOW[meta.vow][0] if meta.vow != "" else "없음"), "vow"]); a.append(["부활 제단", "altar"]); if meta.note.size(): a.append(["살아남는 법", "note"])
 	a.append(["뒤로", "title"])
 	var h := 34 if a.size() > 6 else (38 if a.size() > 4 else 43); var y := floorf((UV.y - a.size() * h) / 2); var bx := UV.x - UR - 206
 	for i in a.size():
-		var r := Rect2(bx, y, 176, h - 6); tbtn(r, a[i][0], a[i][1], null, true, i == 0); y += h
+		var r := Rect2(bx, y, 176, h - 6); tbtn(r, a[i][0], a[i][1], a[i][2] if a[i].size() > 2 else null, true, i == 0); y += h
 		if a[i][1] == "note": txt(r.end.x - 20, r.get_center().y - 5, "%d/%d" % [meta.note.size(), D.NOTE.size()], GOLD, 2, 9)
 		if a[i][1] == "altar": ic("i_soul", Vector2(r.end.x - 32, r.get_center().y - 1)); txt(r.end.x - 20, r.get_center().y - 5, str(md.cred), BLU, 0, 12)
 func dust(c: Color) -> void:
@@ -1182,6 +1191,7 @@ func dust(c: Color) -> void:
 func d_dead() -> void:
 	dust(Color(.8, .28, .22)); var cx := floorf(UV.x / 2); var y := floorf(UV.y / 2) - 116; var big: bool = last.won and mode == "story"
 	var sub: String = ("끝까지 버텼다" if mode == "free" else "%d번 죽고, %d턴 만에 나왔다" % [md.deaths, md.turns]) if last.won else ("원인: " + last.why if mode == "free" else ["...속닥... 일어나라, 약한 자여.", "...속닥... 죽음은 너를 붙잡지 못한다.", "...속닥... 아직 끝나지 않았다.", "...속닥... 조금은 나아졌구나."][md.deaths % 4])
+	if D.PAT.has(last.who) and not last.won and (mode == "free" or md.lose.get(last.who, 0) >= 2): sub = ("" if mode == "free" else "...속닥... ") + D.PAT[last.who].tip # 두 번 지면 반지가 귀띔한다
 	txt(cx, y, ("쓰러졌다" if mode == "free" else "또 한 번 죽었다") if not last.won else "살아 나왔다", RED if not last.won else GOLD, 1, 12, 2); txt(cx, y + 29, sub, DIM, 1); y += 50
 	# 왼쪽: 마지막 다섯 턴과 수첩
 	var r := Rect2(cx - 256, y, 268, 118); nine("win", r); txt(r.position.x + 14, r.position.y + 11, "마지막 다섯 턴", W.hi, 0, 12)
@@ -1215,7 +1225,9 @@ func d_dead() -> void:
 		for i in 3:
 			var gk: String = D.GIFT.keys()[i]; var on: bool = gk != "weak" or last.who != ""; tbtn(Rect2(x + i * 79, y, 77, 25), D.GIFT[gk][0], "gift", gk, on, last.gave == gk)
 		y += 29
-	tbtn(Rect2(x, y, w, 36), "바로 다시 시작" if mode == "free" else "다시 일어난다", "new", null, true, true); y += 39
+	if mode == "story" and stoned(): tbtn(Rect2(x, y, 140, 36), "석상에서 (지하 %d층)" % stoned(), "new", "stone", true, true); tbtn(Rect2(x + 143, y, 93, 36), "맨 아래부터", "new")
+	else: tbtn(Rect2(x, y, w, 36), "바로 다시 시작" if mode == "free" else "다시 일어난다", "new", null, true, true)
+	y += 39
 	for a in [["부활 제단" if mode == "free" else "남은 경험", "altar", null, 82], ["수첩", "note", null, 74], ["나가기", "title", true, 74]]: tbtn(Rect2(x, y, a[3], 36), a[0], a[1], a[2]); x += a[3] + 3
 static func s_j(w: String) -> String: return Sim._j(w, "을", "를")
 func d_vow() -> void: # 각오 고르기
@@ -1302,7 +1314,7 @@ func d_altar() -> void:
 		if own: txt(x + 191, y + 6, "챙겼다", W.good, 2, 12)
 		else: cost(Rect2(x + 149, y, 49, 20), str(u.c), "sitem", k, md.start == "" and md.cred >= u.c)
 		y += 22
-	y = r.end.y - 41; tbtn(Rect2(x, y, 98, 33), "뒤로", "title", true); tbtn(Rect2(x + 102, y, 98, 33), "이어하기" if has_run() else ("새로 시작" if mode == "free" else "다시 일어난다"), "cont" if has_run() else "new", null, true, true)
+	y = r.end.y - 41; tbtn(Rect2(x, y, 98, 33), "뒤로", "title", true); tbtn(Rect2(x + 102, y, 98, 33), "이어하기" if has_run() else ("새로 시작" if mode == "free" else "다시 일어난다"), "cont" if has_run() else "new", "stone" if mode == "story" and stoned() else null, true, true)
 func cost(r: Rect2, t: String, n: String, v, on: bool, done := false) -> void:
 	btn(r, n, v, on)
 	if done: mid(r, t, DIM if SK != "b" else Color("3d2d1b"), 9); return
