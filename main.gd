@@ -13,8 +13,8 @@ var fnt := {}
 var tx := {}
 var s = null
 const ST := preload("res://story.gd")
-var meta := {note={}, pick=[], mix={}, trace={}, relic={}, weight=0, gift={}, cred=0, pas={}, start="", best=0, deep=0, runs=0, story={}}
-const STORY0 := {hint={}, boon={}, lose={}, weight=0, gift={}, cred=0, pas={}, start="", best=0, deep=0, runs=0, slain=[], met=[], deaths=0, intro=false, revived=false, clear=false, turns=0}
+var meta := {note={}, pick=[], mix={}, friend=false, vow="", vows={}, trace={}, relic={}, weight=0, gift={}, cred=0, pas={}, start="", best=0, deep=0, runs=0, story={}}
+const STORY0 := {friend=false, title="", ends={}, jd=0, hint={}, boon={}, lose={}, weight=0, gift={}, cred=0, pas={}, start="", best=0, deep=0, runs=0, slain=[], met=[], deaths=0, intro=false, revived=false, clear=false, turns=0}
 var md := meta          # 지금 고른 모드의 기록
 var mode := "free"
 var cutx                # 이야기 장면
@@ -116,12 +116,14 @@ func back() -> void: # 폰의 뒤로 가기: 한 단계씩만 물러난다. 이�
 	if pop != "": pop = ""
 	elif scr == "play": pop = "menu"
 	elif scr == "title": save_meta(); get_tree().quit()
+	elif scr == "vow": scr = "mode"
 	elif scr == "note": scr = nback
 	else: scr = "title" if scr in ["mode", "help"] else "mode"; sure = ""
 
 func start_run() -> void:
-	s = Sim.new(); var cfg := md.duplicate(); cfg.mode = mode; cfg.trace = meta.trace; cfg.relic = meta.relic; cfg.note = meta.note; cfg.pick = meta.pick; s.new_run(randi() % 1000000000, cfg)
-	md.start = ""; md.runs += 1; save_meta(); _enter()
+	if mode == "story" and md.slain.size() >= 5: md.slain = []; md.met = []; md.jd = 0 # 결말을 본 뒤 다시 오르기
+	s = Sim.new(); var cfg := md.duplicate(); cfg.bonus = records() / 25; cfg.mode = mode; cfg.vow = meta.vow; cfg.trace = meta.trace; cfg.relic = meta.relic; cfg.note = meta.note; cfg.pick = meta.pick; s.new_run(randi() % 1000000000, cfg)
+	md.start = ""; md.friend = false; md.runs += 1; save_meta(); _enter()
 	add_log("눈을 떠 보니 던전이다. 살아서 나가자." if mode == "free" else "위로 올라가야 한다. 출구는 지하 1층이다.", INK)
 func load_run() -> void:
 	var f := FileAccess.open(rf(), FileAccess.READ)
@@ -131,13 +133,23 @@ func load_run() -> void:
 func _enter() -> void:
 	zlast = -1; scr = "play"; pop = ""; held = -1; want = []; tl = []; tend = 0; fxs = []; flo = []; logs = []; sync()
 	save_run()
+func records() -> int: # 모은 기록: 수첩 40 + 섞기 10 + 유품 20 + 짐꾼 15 + 동료의 흔적 15
+	var n: int = meta.note.size() + meta.mix.size() + meta.relic.size()
+	for k in meta.trace: n += meta.trace[k]
+	for k in meta.story.hint: n += meta.story.hint[k]
+	return n
+func pickmax() -> int: return 3 + maxi(int(meta.pas.get("note4", 0)), int(meta.story.pas.get("note4", 0)))
+func which_end() -> String: # 반지가 무거우면 어두운 결말, 세 사람을 다 찾고 가벼우면 진짜 결말
+	if s.p.w >= 15: return "ending_dark"
+	return "ending_true" if s.p.w <= 4 and D.PORTER.keys().all(func(k): return s.trace.get(k, 0) >= 5) else "ending"
 func finish() -> void:
+	var en := which_end() if s.won and mode == "story" else ""
 	var c: int = s.credit() + (20 if s.won else 0)
 	var nl := []
 	for k in s.learn: # 수첩에 적는다. 같은 까닭이 또 나오면 밑줄
 		var n: int = meta.note.get(k, 0); meta.note[k] = mini(9, n + 1)
 		if n < 2: nl.append([k, n + 1])
-		if n == 0 and meta.pick.size() < 3: meta.pick.append(k)
+		if n == 0 and meta.pick.size() < pickmax(): meta.pick.append(k)
 	for k in s.found: meta.mix[k] = true
 	keep_finds()
 	md.weight = int(s.p.w * .6); md.gift = s.gift.duplicate() if not s.won else {}
@@ -145,11 +157,17 @@ func finish() -> void:
 	for k in D.MON: if s.killer.ends_with(D.MON[k].n): gw = k
 	var dk: String = s.why_key(s.killer); nl.sort_custom(func(a, b): return a[0] == dk and b[0] != dk)
 	last = {who=gw, depth=s.depth, gave="", w0=s.p.w, five=s.rec, notes=nl, won=s.won, why=s.killer, turn=s.turn, deep=s.floor_no(), lv=s.p.lv, kills=s.kills, cred=c, rec=s.turn > md.best}
+	if s.p.friend: md.friend = true
+	if mode == "free" and s.p.vow != "": var vb: Array = meta.vows.get(s.p.vow, [0, 0]); meta.vows[s.p.vow] = [maxi(vb[0], s.depth), maxi(vb[1], s.turn)]
+	if en != "": # 적게 죽은 사람에게 이름을 붙여 준다
+		var tb: Array = ["죽음이 낯선 사람", 60] if md.jd <= 3 else (["빨리 배우는 사람", 30] if md.jd <= 8 else ["악으로 깡으로", 10])
+		if not md.ends.has(en): c += 20
+		md.ends[en] = true; c += tb[1]; last.cred = c; md.title = tb[0]
 	md.cred += c; md.best = maxi(md.best, s.turn); md.deep = maxi(md.deep, s.depth); keep_story()
-	if mode == "story": md.turns += s.turn; md.deaths += 0 if s.won else 1; md.clear = md.clear or s.won
+	if mode == "story": md.turns += s.turn; md.deaths += 0 if s.won else 1; md.jd += 0 if s.won else 1; md.clear = md.clear or s.won
 	save_meta(); kill_run(); pop = ""; pop_t = clock; held = -1; scr = "dead"
 	if mode == "story":
-		if s.won: tale("ending", func(): scr = "dead")
+		if s.won: tale(en, func(): scr = "dead")
 		elif not md.revived: md.revived = true; save_meta(); tale("first_death", func(): scr = "dead")
 func keep_finds() -> void: # 찾은 흔적과 돌려준 유품은 죽어도, 그만두어도 남는다
 	meta.trace = s.trace.duplicate(); meta.relic = s.gave.duplicate()
@@ -170,7 +188,7 @@ func sync() -> void:
 	act[0] = {k="hero", p=Vector2(s.p.x, s.p.y), dir=s.p.dir, an="idle", at=0.0, sh=0.0, fz=0}
 	for m in s.mons: act[m.id] = mact(m)
 	view_hp = s.p.hp
-func mact(m: Dictionary) -> Dictionary: return {k=m.k, p=Vector2(m.x, m.y), hp=m.hp, mhp=m.mhp, fl=m.fl, fz=m.fz, boss=m.boss, foe=m.foe, guard=m.get("guard", false), st=m.st, an="idle", at=0.0, sh=0.0, aw=m.aw, dir=0}
+func mact(m: Dictionary) -> Dictionary: return {k=m.k, p=Vector2(m.x, m.y), hp=m.hp, mhp=m.mhp, fl=m.fl, fz=m.fz, boss=m.boss, foe=m.foe, guard=m.get("guard", false) or m.get("sh", false), st=m.st, an="idle", at=0.0, sh=0.0, aw=m.aw, dir=0}
 func play_events() -> void:
 	tl = []; tt = 0.0
 	if s.ev.any(func(e): return e.t == "floor"): # 다른 층으로 넘어갔다(계단, 구덩이)
@@ -432,11 +450,13 @@ func tap(n: String, v) -> void:
 		"gift":
 			last.gave = v; md.gift = {k=v, depth=last.depth, who=last.who}; save_meta(); snd.play("page")
 		"nclose": scr = nback
+		"vow": scr = "vow"
+		"vset": meta.vow = "" if meta.vow == v else v; save_meta()
 		"npage": npage = v; nread = ""
 		"nread": nread = v
 		"npick":
 			if v in meta.pick: meta.pick.erase(v)
-			elif meta.pick.size() < 3: meta.pick.append(v)
+			elif meta.pick.size() < pickmax(): meta.pick.append(v)
 			else: snd.play("no"); nfull = clock; return
 			save_meta()
 		"hpage": hpage = v
@@ -555,6 +575,7 @@ func _draw_ui() -> void:
 		"altar": d_altar()
 		"help": d_help()
 		"note": d_note()
+		"vow": d_vow()
 
 # ------------------------------------------------ 길과 괴물
 func d_world() -> void:
@@ -635,6 +656,10 @@ func d_cell(x: int, y: int, p: Vector2) -> void:
 				if not g[j] in [0, 3] or front: cv.draw_rect(Rect2(p + e[1].position, e[1].size), ZONE[s.zone_no()][1])
 			if t == 3: obj("crack", p)
 		return
+	if t == 7: # 낭떠러지
+		rc(p.x, p.y, 16, 16, Color("07070f")); if g[i - W] != 7: tile(2, 0, p); rc(p.x, p.y + 4, 16, 12, Color("07070f")); rc(p.x, p.y + 4, 16, 2, Color("1a2234"))
+		for e in [[-1, 0], [1, 15]]: if g[i + e[0]] != 7: rc(p.x + e[1], p.y + 4, 1, 12, Color("2a3850"))
+		return
 	var fk := rnd % 2
 	if t == 5: fk = 15 if s.mode != "story" else (12 if s.depth > 1 else fk)
 	elif t == 6: fk = 12 if s.mode != "story" else 15
@@ -668,6 +693,15 @@ func d_obj(o: Dictionary, p: Vector2) -> void:
 		"event":
 			if o.s == "fire": lamps.append(Vector3((p.x - woff.x) / 16 + .5, (p.y - woff.y) / 16 + .5, 4.2))
 			wobj(D.EVENT[o.s].get("pic", o.s) if o.s != "fire" else "fire%d" % (int(clock * 5) % 2), p)
+		"rune":
+			var rcol: Color = [Color("ff6a5a"), Color("6ab0ff"), Color("ffd060")][o.c]; var ra := .55 + .25 * sin(clock * 3 + o.c * 2)
+			for q in [[4, 2, 8, 1], [4, 13, 8, 1], [2, 4, 1, 8], [13, 4, 1, 8], [3, 3, 1, 1], [12, 3, 1, 1], [3, 12, 1, 1], [12, 12, 1, 1]]: rc(p.x + q[0], p.y + q[1], q[2], q[3], Color(rcol, ra))
+			match int(o.c): # 색을 못 가려도 모양으로 알 수 있게
+				0: rc(p.x + 7, p.y + 5, 2, 6, Color(rcol, ra)); rc(p.x + 5, p.y + 7, 6, 2, Color(rcol, ra))
+				1: rc(p.x + 5, p.y + 5, 6, 1, Color(rcol, ra)); rc(p.x + 5, p.y + 10, 6, 1, Color(rcol, ra)); rc(p.x + 5, p.y + 5, 1, 6, Color(rcol, ra)); rc(p.x + 10, p.y + 5, 1, 6, Color(rcol, ra))
+				2: rc(p.x + 7, p.y + 4, 2, 2, Color(rcol, ra)); rc(p.x + 4, p.y + 9, 2, 2, Color(rcol, ra)); rc(p.x + 10, p.y + 9, 2, 2, Color(rcol, ra))
+		"light":
+			var la: float = (.16 + .05 * sin(clock * 2)) * clampf(o.n / 6.0, .3, 1); lamps.append(Vector3((p.x - woff.x) / 16 + .5, (p.y - woff.y) / 16 + .5, 2.4)); rc(p.x, p.y, 16, 16, Color(1, .92, .6, la)); rc(p.x + 3, p.y + 3, 10, 10, Color(1, .95, .7, la))
 		"relic": wobj(D.SCROLL[o.s].i, p + Vector2(0, roundf(sin(clock * 3)))); if fmod(clock, 1.6) < .5: px(p + Vector2(12, 1), 2, Color("bfe6ff"))
 		"trace", "hint": wobj(o.k, p); if fmod(clock, 1.4) < .7: px(p + Vector2(7, -3), 2, Color("7fe0d0") if o.k == "trace" else Color("ff8a70"))
 		"coin", "potion": wobj(o.k, p + Vector2(0, roundf(sin(clock * 4))))
@@ -802,7 +836,7 @@ func d_hud() -> void:
 	var foe := {}; var fd := 99.0
 	for m in s.mons:
 		var q := Vector2i(m.x, m.y); var di: float = absi(q.x - s.p.x) + absi(q.y - s.p.y) + float(m.hp) / m.mhp * .5 # 같은 거리면 다친 쪽
-		if di < fd and di < 6 and m.st != "sleep" and s.sees(q) and act.has(m.id): fd = di; foe = m
+		if di < fd and di < 6 and m.k != "hollow" and m.st != "sleep" and s.sees(q) and act.has(m.id): fd = di; foe = m
 	if not foe.is_empty():
 		var a: Dictionary = act[foe.id]; var r := Rect2(x, 84, 124, 27); nine("plate", r) # 길을 가리지 않게 왼쪽에
 		var cc: Dictionary = PX.CHARS[mk(foe.k)]; cv.draw_texture_rect_region(tx["c_" + mk(foe.k)], Rect2(r.position + Vector2(4, 3), Vector2(20, 20)), Rect2(cc.cx - 10, mini(cc.top - 1, cc.foot - 20), 20, 20))
@@ -813,6 +847,7 @@ func d_hud() -> void:
 	for k in 2:
 		var r := Rect2(mr.position.x - 36 - k * 36, 6, 33, 33); nine("slot", r); hits.append([r, "pop", ["menu", "info"][k]]); gly(["menu", "bag"][k], r.get_center(), INK)
 	d_log(); d_gutbtn()
+	if s.rnd.get("sense", {}).size() and s.ft < 12: txt(mr.position.x + 47, mr.end.y + 4, "낌새 %d곳" % s.rnd.sense.size(), Color("d9c4f2"), 1, 9)
 	if s.zone_no() != zlast: zlast = s.zone_no(); zt = clock
 	if clock - zt < 3.0: var za := clampf(minf((clock - zt) * 2, 3.0 - (clock - zt)), 0, 1); txt(cx, 48, ZONE[zlast][0], Color(1, .9, .7, za), 1, 14)
 	# 왼손: 이동판
@@ -883,7 +918,7 @@ func mcol(i: int) -> Color:
 	if t == 2: return Color("c08048")
 	return Color("8f98b0") if s.vis.has(i) else Color("5d6580")
 func mpoi(i: int) -> bool:
-	var q: Dictionary = s.objs.get(i, {}); return q.get("k", "") in ["chest", "event", "shop", "shrine", "potion", "scroll", "relic", "trace", "hint"] and not q.get("open", false) and not q.get("done", false)
+	var q: Dictionary = s.objs.get(i, {}); return q.get("k", "") in ["chest", "event", "shop", "shrine", "potion", "scroll", "relic", "trace", "hint", "light"] and not q.get("open", false) and not q.get("done", false)
 func mini_map(r: Rect2) -> void: # 내 둘레만, 한 칸 = 2점
 	cv.draw_rect(r, Color("07060b")); var hw := int(r.size.x / 4); var hh := int(r.size.y / 4)
 	for dy in range(-hh, hh):
@@ -966,6 +1001,7 @@ func d_pop() -> void:
 			"trinket":
 				var a: Dictionary = D.TRINK[q.s]; var b: Dictionary = D.TRINK[s.p.tr]
 				ask(a.n, a.i, "%s. 지금 찬 %s: %s." % [a.d, b.n, b.d], W.ink, [["바꿔 찬다", 0, true], ["그냥 판다 (동전 8)", 1, true]])
+			"finish": ask("이름 없는 어둠", "stairs", "여기서 돌아갈 수 있다. 하지만 아래에는 아직 아무도 이름 붙이지 않은 층이 있다.", W.ink, [["빛을 따라 돌아간다", 0, true], ["더 깊이 내려간다", 1, true]])
 			"read": ask(q.n, q.pic, q.t, W.ink, [[q.b, 0, true]])
 			"spoil":
 				var u: Array = D.SPOIL[q.s]; var sk: Dictionary = D.SKILL[u[1]]; var fn: String = D.MON[q.s].n
@@ -1008,6 +1044,7 @@ func d_map() -> void:
 	var r := win(470, 222, "", true); var q := Rect2(r.position + Vector2(12, 12), Vector2(312, 198)); nine("inset", q)
 	var a := Vector2i(99, 99); var b := Vector2i(-1, -1)
 	for i in s.W * s.W: if s.seen[i]: var v := Vector2i(i % s.W, i / s.W); a = a.min(v); b = b.max(v)
+	for k in s.rnd.get("sense", {}): var rq: Rect2i = s.du.rooms[k].r; a = a.min(rq.position); b = b.max(rq.end)
 	var n := b - a + Vector2i.ONE; var z := clampi(int(minf(300.0 / n.x, 186.0 / n.y)), 3, 7); var o := (q.get_center() - Vector2(n) * z / 2).round() - Vector2(a) * z
 	for i in s.W * s.W: if s.seen[i]: rc(o.x + i % s.W * z, o.y + i / s.W * z, z, z, mcol(i))
 	for i in s.W * s.W:
@@ -1016,6 +1053,10 @@ func d_map() -> void:
 		if s.grid[i] == 6: gly("stair", c, GOLD)
 		elif s.grid[i] == 5: rc(c.x - 2, c.y - 2, 5, 5, Color("7fb0ea"))
 		elif mpoi(i): rc(c.x - 3, c.y - 3, 6, 6, Color.BLACK); rc(c.x - 2, c.y - 2, 4, 4, Color("9fe070"))
+	for k in s.rnd.get("sense", {}): # 아직 안 가 본 방의 낌새
+		if s.been.has(k) or k >= s.du.rooms.size(): continue
+		var rq: Rect2i = s.du.rooms[k].r; var c := o + Vector2(rq.get_center()) * z; var tx0: String = s.rnd.sense[k]; var w0 := tw(tx0, 9) + 8; c.x = clampf(c.x, q.position.x + w0 / 2 + 3, q.end.x - w0 / 2 - 3); c.y = clampf(c.y, q.position.y + 9, q.end.y - 9)
+		rc(c.x - w0 / 2, c.y - 7, w0, 13, Color(.10, .08, .14, .92)); cv.draw_rect(Rect2(c.x - w0 / 2, c.y - 7, w0, 13).abs(), Color("8a6fb0"), false, 1); txt(c.x, c.y - 5, tx0, Color("d9c4f2"), 1, 9)
 	for m in s.mons: if s.sees(Vector2i(m.x, m.y)): var c := o + (Vector2(m.x, m.y) + Vector2(.5, .5)) * z; rc(c.x - 3, c.y - 3, 6, 6, Color.BLACK); rc(c.x - 2, c.y - 2, 4, 4, Color("ff5a48"))
 	var hc: Dictionary = PX.CHARS[hero_look()]; var h := o + (Vector2(s.p.x, s.p.y) + Vector2(.5, .5)) * z + Vector2(0, roundf(sin(clock * 5)))
 	cv.draw_texture_rect_region(tx["c_" + hero_look()], Rect2((h - Vector2(10, 12)).round(), Vector2(20, 17)), Rect2(hc.cx - 10, hc.top, 20, 17)) # 내 얼굴이 내 자리
@@ -1114,19 +1155,21 @@ func sbtn(r: Rect2, k: String) -> void: # 소리 켜고 끄기
 func d_mode() -> void:
 	backdrop(); var st: bool = mode == "story"; logo(UL + 34, 60)
 	if st and md.intro:
-		txt(UL + 36, 110, "죽음 %d번" % md.deaths, Color("b5a994")) # 옛 동료 다섯: 쓰러뜨리면 얼굴이 흐려진다
+		txt(UL + 36, 110, "죽음 %d번" % md.deaths + (" · " + md.title if md.title != "" else ""), Color("b5a994")) # 옛 동료 다섯: 쓰러뜨리면 얼굴이 흐려진다
 		for k in 5:
 			var f: String = ST.FOES.values()[k]; var c: Dictionary = PX.CHARS["m_" + f]; var q := Rect2(UL + 36 + k * 30, 128, 27, 27); var dn: bool = f in md.slain; var kn: bool = f in md.met or dn
 			nine("slot" if not dn else "off", q); cv.draw_texture_rect_region(tx["c_m_" + f], Rect2(q.position + Vector2(4, 4), Vector2(19, 19)), Rect2(c.cx - 10, c.top, 19, 19), Color(.32, .3, .36) if dn else (Color.WHITE if kn else Color(.12, .1, .16)))
 			if dn: gly("x", q.get_center(), RED)
+		if md.clear: # 본 결말
+			for i in 3: var ek: String = ["ending", "ending_true", "ending_dark"][i]; txt(UL + 36, 164 + i * 14, ["이름표", "다녀왔습니다", "아무도 모르는 사람"][i] if md.ends.has(ek) else "??? - " + ["가온을 넘어선다", "세 사람을 모두 찾고, 반지를 가볍게", "반지를 아주 무겁게"][i], GOLD if md.ends.has(ek) else DIM, 0, 9)
 	elif md.runs: txt(UL + 36, 110, "최고 %d턴 · 지하 %d층" % [md.best, md.deep], Color("b5a994"))
 	var a := []
 	if has_run(): a.append(["이어하기", "cont"])
 	if st:
-		if not has_run() and not (md.clear and md.slain.size() >= 5): a.append(["이야기 시작" if not md.intro else "다시 일어난다", "new"])
+		if not has_run(): a.append(["이야기 시작" if not md.intro else ("다시 일어난다" if md.slain.size() < 5 else "다시 오른다"), "new"])
 		if md.intro: a.append(["몸에 남은 경험", "altar"]); if meta.note.size(): a.append(["살아남는 법", "note"])
 		if md.intro: a.append(["인트로 다시 보기", "intro"]); a.append(["처음부터 다시" if sure == "" else "정말요? 기록이 지워져요", "reset"])
-	else: a.append(["새로 시작", "new"]); a.append(["부활 제단", "altar"]); if meta.note.size(): a.append(["살아남는 법", "note"])
+	else: a.append(["새로 시작", "new"]); a.append(["각오: " + (D.VOW[meta.vow][0] if meta.vow != "" else "없음"), "vow"]); a.append(["부활 제단", "altar"]); if meta.note.size(): a.append(["살아남는 법", "note"])
 	a.append(["뒤로", "title"])
 	var h := 34 if a.size() > 6 else (38 if a.size() > 4 else 43); var y := floorf((UV.y - a.size() * h) / 2); var bx := UV.x - UR - 206
 	for i in a.size():
@@ -1175,6 +1218,16 @@ func d_dead() -> void:
 	tbtn(Rect2(x, y, w, 36), "바로 다시 시작" if mode == "free" else "다시 일어난다", "new", null, true, true); y += 39
 	for a in [["부활 제단" if mode == "free" else "남은 경험", "altar", null, 82], ["수첩", "note", null, 74], ["나가기", "title", true, 74]]: tbtn(Rect2(x, y, a[3], 36), a[0], a[1], a[2]); x += a[3] + 3
 static func s_j(w: String) -> String: return Sim._j(w, "을", "를")
+func d_vow() -> void: # 각오 고르기
+	dust(Color(.9, .4, .3)); var r := Rect2(floorf(UV.x / 2) - 258, floorf(UV.y / 2) - 112, 516, 232); nine("win", r); var t := Rect2(UV.x / 2 - 66, r.position.y - 9, 132, 22); nine("tag", t); mid(t, "각오", W.tag, 12)
+	txt(r.position.x + 14, r.position.y + 14, "하나를 걸고 시작한다. 크레딧이 1.5배, 기록은 따로 남는다.", W.dim, 0, 9)
+	var ks: Array = D.VOW.keys()
+	for i in ks.size():
+		var u: Array = D.VOW[ks[i]]; var on: bool = meta.vow == ks[i]; var c := Rect2(r.position + Vector2(12 + i % 2 * 247, 28 + i / 2 * 33), Vector2(245, 31)); nine("btn" if on else "inset", c); hits.append([c, "vset", ks[i]])
+		if on: cv.draw_rect(c.grow(-2), Color(GOLD, .8), false, 1)
+		ic(u[1], c.position + Vector2(18, 15), .8); txt(c.position.x + 36, c.position.y + 3, u[0], GOLD if on else W.ink, 0, 12); txt(c.position.x + 36, c.position.y + 18, u[2], INK if on else W.dim, 0, 9)
+		var vb: Array = meta.vows.get(ks[i], [0, 0]); if vb[0] > 0: txt(c.end.x - 10, c.position.y + 5, "지하 %d층" % vb[0], W.good, 2, 9)
+	tbtn(Rect2(r.end.x - 132, r.end.y - 37, 120, 28), "돌아가기", "title", true, true, true); txt(r.position.x + 14, r.end.y - 27, "다시 누르면 내려놓는다", W.dim, 0, 9)
 func d_people(r: Rect2) -> void: # 앞선 짐꾼 셋, 옛 동료 다섯, 소문
 	var y := r.position.y + 28
 	for i in 3:
@@ -1202,22 +1255,22 @@ func d_note() -> void: # 살아남는 법 수첩: 세 줄까지 되새긴다
 	dust(Color(.9, .7, .3)); var r := Rect2(floorf(UV.x / 2) - 258, floorf(UV.y / 2) - 112, 516, 232); nine("win", r)
 	var t := Rect2(UV.x / 2 - 66, r.position.y - 9, 132, 22); nine("tag", t); mid(t, "살아남는 법", W.tag, 12)
 	var full := clock - nfull < 1.2
-	txt(r.position.x + 14, r.position.y + 14, "세 줄을 골라 되새긴다. 다음 판부터 몸이 기억한다." if npage < 3 else ["던전과 물건이 서로 부딪치면 일이 생긴다.", "모닥불에 내려놓은 유품이 사연을 들려준다.", "앞서 간 사람과, 두고 간 사람."][npage - 3], W.dim, 0, 9); txt(r.end.x - 14, r.position.y + 13, "되새긴 줄 %d/3" % meta.pick.size(), RED if full else W.hi, 2)
+	txt(r.position.x + 14, r.position.y + 14, "%d줄을 골라 되새긴다. 다음 판부터 몸이 기억한다." % pickmax() if npage < 4 else ["던전과 물건이 서로 부딪치면 일이 생긴다.", "모닥불에 내려놓은 유품이 사연을 들려준다.", "모닥불에 내려놓은 유품이 사연을 들려준다.", "앞서 간 사람과, 두고 간 사람."][npage - 4], W.dim, 0, 9); txt(r.end.x - 14, r.position.y + 13, "되새긴 줄 %d/%d" % [meta.pick.size(), pickmax()] if npage < 4 else "모은 기록 %d/100" % records(), RED if full else W.hi, 2)
 	var all: Array = D.NOTE.keys(); var ks: Array = all.filter(func(k): return meta.note.has(k)) + all.filter(func(k): return not meta.note.has(k))
-	if npage == 3:
+	if npage == 4:
 		var mk2: Array = D.MIX.keys()
 		for i in mk2.size():
 			var c := Rect2(r.position + Vector2(12 + i % 2 * 247, 28 + i / 2 * 33), Vector2(245, 31)); var have: bool = meta.mix.has(mk2[i]); nine("inset" if have else "off", c)
 			txt(c.position.x + 12, c.position.y + (3 if have else 11), D.MIX[mk2[i]][0] if have else "? + ?", W.hi if have else DIM, 0, 12)
 			if have: txt(c.position.x + 12, c.position.y + 18, D.MIX[mk2[i]][1], W.dim, 0, 9)
-	if npage == 4:
-		var rl: Array = D.SCROLL.keys().filter(func(k): return D.SCROLL[k].has("relic"))
+	if npage in [5, 6]:
+		var rl: Array = D.SCROLL.keys().filter(func(k): return D.SCROLL[k].has("relic")).slice((npage - 5) * 10, (npage - 4) * 10)
 		for i in rl.size():
 			var c := Rect2(r.position + Vector2(12 + i % 2 * 247, 28 + i / 2 * 33), Vector2(245, 31)); var have: bool = meta.relic.has(rl[i]); var u: Dictionary = D.SCROLL[rl[i]]; nine("inset" if have else "off", c)
 			if not have: txt(c.position.x + 12, c.position.y + 11, "?", DIM, 0, 12); continue
 			ic(u.i, c.position + Vector2(17, 15), .8); txt(c.position.x + 33, c.position.y + 3, u.n, W.hi, 0, 12); hits.append([c, "nread", rl[i]]); txt(c.position.x + 33, c.position.y + 18, cutw(u.s, 204, 9), W.dim, 0, 9)
-	if npage == 5: d_people(r)
-	if nread != "" and npage == 4: # 사연 전체
+	if npage == 7: d_people(r)
+	if nread != "" and npage in [5, 6]: # 사연 전체
 		var u: Dictionary = D.SCROLL[nread]; var ls := bal(u.s, 290); var b := Rect2(floorf(UV.x / 2) - 170, r.position.y + 60, 340, 44 + ls.size() * 16); hits.append([Rect2(Vector2.ZERO, UV), "nread", ""]); cv.draw_rect(Rect2(Vector2.ZERO, UV), Color(0, 0, 0, .6)); nine("win", b); txt(UV.x / 2, b.position.y + 13, u.n, W.hi, 1, 12)
 		for j in ls.size(): txt(UV.x / 2, b.position.y + 32 + j * 16, ls[j], W.ink, 1)
 		return
@@ -1231,24 +1284,24 @@ func d_note() -> void: # 살아남는 법 수첩: 세 줄까지 되새긴다
 		txt(c.position.x + 12, c.position.y + 3, u[0], GOLD if on else W.ink, 0, 12); if n > 1: rc(c.position.x + 12, c.position.y + 15, tw(u[0], 12), 1, RED)
 		txt(c.position.x + 12, c.position.y + 18, u[n], INK if on else W.dim, 0, 9)
 	var y := r.end.y - 37
-	for k in 6: tbtn(Rect2(r.position.x + 12 + k * 41, y, 39, 28), ["1", "2", "3", "섞기", "유품", "사람"][k], "npage", k, true, npage == k)
-	txt(UV.x / 2 + 60, y + 10, "적힌 줄 %d/%d" % [meta.note.size(), ks.size()] if npage < 3 else ["섞기 %d/%d" % [meta.mix.size(), D.MIX.size()], "유품 %d/10" % meta.relic.size(), ""][npage - 3], W.dim, 1); tbtn(Rect2(r.end.x - 132, y, 120, 28), "돌아가기", "nclose", null, true, true)
+	for k in 8: tbtn(Rect2(r.position.x + 12 + k * 28 + maxi(0, k - 4) * 8, y, 27 if k < 4 else 35, 28), ["1", "2", "3", "4", "섞기", "유품", "유품", "사람"][k], "npage", k, true, npage == k)
+	txt(UV.x / 2 + 82, y + 10, "적힌 줄 %d/%d" % [meta.note.size(), ks.size()] if npage < 4 else ["섞기 %d/10" % meta.mix.size(), "유품 %d/20" % meta.relic.size(), "유품 %d/20" % meta.relic.size(), ""][npage - 4], W.dim, 1); tbtn(Rect2(r.end.x - 106, y, 94, 28), "돌아가기", "nclose", null, true, true)
 func d_altar() -> void:
-	dust(Color(.35, .5, .9)); var r := Rect2(floorf(UV.x / 2) - 254, floorf(UV.y / 2) - 110, 508, 230); nine("win", r)
+	dust(Color(.35, .5, .9)); var r := Rect2(floorf(UV.x / 2) - 254, floorf(UV.y / 2) - 112, 508, 234); nine("win", r)
 	var t := Rect2(r.position.x + 206, r.position.y - 9, 96, 22); nine("tag", t); mid(t, "부활 제단" if mode == "free" else "남은 경험", W.tag, 12)
 	var x := r.position.x + 14; var y := r.position.y + 15; txt(x, y, "몸에 새기는 힘", W.hi, 0, 12); y += 17
 	for k in D.PASSIVE:
 		var u: Dictionary = D.PASSIVE[k]; var l := int(md.pas.get(k, 0)); var mx: bool = l >= u.c.size()
-		nine("inset", Rect2(x, y, 268, 36)); ic(u.i, Vector2(x + 18, y + 18)); txt(x + 35, y + 6, u.n, W.ink, 0, 12); txt(x + 35, y + 21, u.d, W.dim, 0, 9)
-		for i in u.c.size(): rc(x + 162 + i * 9, y + 9, 7, 7, Color("050409")); rc(x + 163 + i * 9, y + 10, 5, 5, Color("e8b04c") if i < l else Color("3a3344"))
-		cost(Rect2(x + 214, y + 4, 50, 28), "끝" if mx else str(u.c[l]), "pas", k, not mx and md.cred >= u.c[l], mx); y += 38
+		nine("inset", Rect2(x, y, 268, 26)); ic(u.i, Vector2(x + 16, y + 13), .8); txt(x + 32, y + 2, u.n, W.ink, 0, 12); txt(x + 32, y + 15, u.d, W.dim, 0, 9)
+		for i in u.c.size(): rc(x + 166 + i * 9, y + 10, 7, 7, Color("050409")); rc(x + 167 + i * 9, y + 11, 5, 5, Color("e8b04c") if i < l else Color("3a3344"))
+		cost(Rect2(x + 216, y + 2, 49, 23), "끝" if mx else str(u.c[l]), "pas", k, not mx and md.cred >= u.c[l], mx); y += 28 if y < r.position.y + 100 else 27
 	x += 280; y = r.position.y + 15; txt(x, y, "챙겨 갈 물건", W.hi, 0, 12); ic("i_soul", Vector2(r.end.x - 48, y + 5)); txt(r.end.x - 15, y, str(md.cred), W.blu, 2, 12); y += 17
 	for k in D.START:
 		var u: Dictionary = D.START[k]; var own: bool = md.start == k
-		nine("inset", Rect2(x, y, 200, 29)); ic(u.i, Vector2(x + 16, y + 14)); txt(x + 32, y + 9, u.n, W.ink)
-		if own: txt(x + 191, y + 9, "챙겼다", W.good, 2, 12)
-		else: cost(Rect2(x + 147, y + 2, 50, 25), str(u.c), "sitem", k, md.start == "" and md.cred >= u.c)
-		y += 31
+		nine("inset", Rect2(x, y, 200, 20)); ic(u.i, Vector2(x + 14, y + 11), .7); txt(x + 28, y + 6, u.n, W.ink)
+		if own: txt(x + 191, y + 6, "챙겼다", W.good, 2, 12)
+		else: cost(Rect2(x + 149, y, 49, 20), str(u.c), "sitem", k, md.start == "" and md.cred >= u.c)
+		y += 22
 	y = r.end.y - 41; tbtn(Rect2(x, y, 98, 33), "뒤로", "title", true); tbtn(Rect2(x + 102, y, 98, 33), "이어하기" if has_run() else ("새로 시작" if mode == "free" else "다시 일어난다"), "cont" if has_run() else "new", null, true, true)
 func cost(r: Rect2, t: String, n: String, v, on: bool, done := false) -> void:
 	btn(r, n, v, on)

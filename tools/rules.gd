@@ -94,6 +94,19 @@ func _init() -> void:
 		s = prep([[bk, Vector2i(2, 0)]]); s.mons[0].boss = true; for i in 30: s.wait(); s.p.hp = maxi(s.p.hp, 90)
 		ok("우두머리 " + bk, s.p.hp < 200); s._hurt(s.mons.filter(func(m): return m.k == bk)[0], 9999, false); ok("  쓰러짐", s.bosses == 1)
 	for h in D.HABIT: s = prep([["skel", Vector2i(2, 0)]]); s._habit(s.mons[0], h); ok("버릇 " + s.mname(s.mons[0]), s.why_key(s.mname(s.mons[0])) == "skel"); for i in 8: Bot.step(s)
+	# 마무리: 구역 규칙, 새 방, 새 물건, 각오, 결말
+	s = prep([["skel", Vector2i(1, 0)]]); s.p.skill = {"smash": 1}; s.p.dir = 3; s.grid[s.ix(s.p.x + 2, s.p.y)] = 7; s.skill("smash"); ok("낭떠러지로 밀기", s.mons.is_empty())
+	s = prep([]); s.grid[s.ix(s.p.x + 1, s.p.y)] = 7; hp = s.p.hp; s._fall(); ok("낭떠러지에 떨어짐", s.p.hp < hp and s.pv() == s.du.start)
+	s = prep([["skel", Vector2i(2, 1)]]); s.depth = 5; s.ft = 14; s.rnd.wd = 3; hp = s.p.x; s._wind(); s.ft = 14; s.depth = 5; s.ft = 15; s._wind(); ok("바람이 민다", s.p.x == hp + 1)
+	s = prep([]); for c in [0, 1, 1]: s.objs[s.ix(s.p.x, s.p.y)] = {k="rune", c=c}; hp = s.p.hp; s._step()
+	ok("마법진: 같은 색이면 터짐", s.p.hp < hp)
+	s = prep([["hollow", Vector2i(1, 0)]]); s.mons[0].st = "hollow"; s.objs[s.ix(s.p.x + 2, s.p.y)] = {k="trap", s="spike", seen=true}; s.move(3); ok("빈 갑옷: 가시로 밀면 무너짐", s.mons.is_empty())
+	for it in ["stone", "salve", "rope", "oil", "horn", "dice"]: for r3 in 4: s = prep([["skel", Vector2i(2, 0)], ["rat", Vector2i(-2, 0)]]); s.p.scr = [it]; s.p.buff = {"weak": 5}; ok("물건 " + it, s.scroll(0)); for i in 5: Bot.step(s)
+	for tk in D.TRINK: s = S.new(); s.new_run(91, {pas={hp=5, atk=2}}); s._wear(tk); for i in 120: Bot.step(s)
+	for v in D.VOW: s = S.new(); s.new_run(92, {vow=v, mode="free"}); ok("각오 " + v, s.p.vow == v and s.p.hp == s.p.mhp); for i in 200: Bot.step(s)
+	for dp in range(1, 24): for sd in 6:
+		s = S.new(); s.new_run(sd * 13 + dp, {}); s.depth = dp; s.enter_floor(); if not s.du.reach(s.du.start).has(s.ix(s.du.exit.x, s.du.exit.y)): ok("길이 끊김 %d" % dp, false)
+	s = room([["whisper", Vector2i(1, 0)]], 6); s.depth = 20; s.mons[0].boss = true; s._hurt(s.mons[0], 9999, false); var se: String = s.pend.get("s", ""); s.choose(0); var fi: bool = s.pend.get("k", "") == "finish"; s.choose(0); ok("20층 마무리", se == "free_end" and fi and s.won)
 	# 유품·흔적·동료의 기술
 	for k in D.SCROLL: if D.SCROLL[k].has("relic"): s = prep([]); s.p.scr = [k]; s.p.w = 5; s.objs[s.ix(s.p.x, s.p.y)] = {k="event", s="fire"}; s.pend = {k="event", s="fire", c=s.ix(s.p.x, s.p.y)}; var cn: bool = s.can(2); s.choose(2); ok("유품 " + k, cn and s.gave.has(k) and s.p.w < 5 and not k in s.p.scr and s.pend.get("k", "") in ["read", "level", "trinket"])
 	s = prep([]); for i in 5: s.pend = {}; s.objs[s.ix(s.p.x, s.p.y)] = {k="trace", s="tae"}; s._step()
@@ -108,8 +121,8 @@ func _init() -> void:
 	for k in D.NOTE: for lv in [1, 2]: # 모든 줄을 넣고 오류 없이 돌아가나
 		s = S.new(); s.new_run(77, {note={k: lv}, pick=[k], pas={hp=5, atk=2}}); for i in 60: Bot.step(s)
 		if s.nt != {k: lv}: ok("수첩 줄 " + k, false)
-	for kir in 18 * D.EVENT.size():
-		var k: String = D.EVENT.keys()[kir / 18]; var i: int = kir % 18 / 6; var r: int = kir % 6
+	for kir in 24 * D.EVENT.size():
+		var k: String = D.EVENT.keys()[kir / 24]; var i: int = kir % 24 / 6; var r: int = kir % 6
 		if i >= D.EVENT[k].o.size(): continue
 		s = room([]); s.p.coin = 50; s.p.pot = 2; s.p.tr = ["", "fang"][r % 2]; s.objs[s.ix(s.p.x, s.p.y)] = {k="event", s=k}; s.pend = {k="event", s=k, c=s.ix(s.p.x, s.p.y)}; s.choose(i)
 		var z := 0

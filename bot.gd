@@ -26,6 +26,7 @@ static func step(s) -> void:
 		match s.pend.k:
 			"level": s.choose(s.rng.randi() % 3)
 			"stairs", "scene", "trinket", "read": s.choose(0)
+			"finish": s.choose(1)
 			"spoil": s.choose(s.rng.randi() % 2)
 			"event" when s.pend.s == "fire" and s.relics().size(): s.choose(2)
 			"event": s.choose(0 if s.can(0) and s.p.hp > s.p.mhp * .5 or s.pend.s == "fire" else s.Dlast())
@@ -38,8 +39,8 @@ static func step(s) -> void:
 			var q: Vector2i = s.pv() + s.DIRS[k]
 			if s.open(q) and s.mon_at(q).is_empty() and not s.danger(s.ix(q.x, q.y)): s.move(k); return
 	var adj := -1
-	for k in 4: if not s.mon_at(s.pv() + s.DIRS[k]).is_empty(): adj = k
-	var near: Array = s.seen_mons(7)
+	for k in 4: if not s.mon_at(s.pv() + s.DIRS[k]).is_empty() and s.mon_at(s.pv() + s.DIRS[k]).k != "hollow": adj = k
+	var near: Array = s.seen_mons(7).filter(func(q): return q.k != "hollow")
 	if s.p.hp < s.p.mhp * .4:
 		if s.p.pot > 0 and s.potion(): return
 		var h: int = s.p.scr.find("heal")

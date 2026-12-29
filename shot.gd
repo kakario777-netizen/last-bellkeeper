@@ -73,7 +73,7 @@ func st(dep: int, foes: Array) -> void:
 func news() -> void: # 새 몬스터·함정·물건
 	m.meta.note = {"rat": 2, "skel": 1, "spike": 1, "acorn": 3, "explore": 1, "edge": 1, "slime": 1}; m.meta.pick = ["rat", "skel"]
 	m.meta.trace = {"tae": 3, "so": 5}; m.meta.relic = {"r_bell": true, "r_diary": true, "r_shoe": true}; m.meta.story.merge({hint={"thief": 3, "archer": 1}, boon={"thief": "wep"}, lose={"archer": 2}, slain=["thief"], met=["thief", "archer"], deaths=9}, true)
-	m.scr = "note"; m.npage = 4; await snap("83_relic"); m.nread = "r_diary"; await snap("84_relic2"); m.nread = ""; m.npage = 5; await snap("85_people"); m.npage = 0; await snap("70_note"); m.npage = 3; await snap("71_note3"); m.npage = 0
+	m.scr = "note"; m.npage = 5; await snap("83_relic"); m.nread = "r_diary"; await snap("84_relic2"); m.nread = ""; m.npage = 7; await snap("85_people"); m.npage = 0; await snap("70_note"); m.npage = 4; await snap("71_note3"); m.npage = 0
 	for w in ["free", "story"]:
 		m.set_mode(w); m.s = m.Sim.new(); m.s.new_run(12, {mode=w, note=m.meta.note, pick=m.meta.pick})
 		if w == "story": m.md.merge({intro=true, revived=true}, true)
@@ -94,6 +94,21 @@ func news() -> void: # 새 몬스터·함정·물건
 	for q in [[5, "bridge", "chain", "lampthief", "goblinking"], [9, "shields", "mask", "packrat", "facestone"], [13, "library", "bookworm", "mask", "threeshade"], [17, "dawn", "moth", "chain", "whisper"]]:
 		st(q[0], [[q[2], V.call(-2, -1)], [q[3], V.call(2, 0)], [q[4], V.call(0, -2)]])
 		m.s.p.wep = [0, 2, 0, 2][zi]; m.s.p.arm = [0, 0, 1, 1][zi]; m.s.mons[2].boss = true; m.sync(); zi += 1; await snap("91_zone_" + q[1])
+	m.meta.vows = {"fist": [7, 900]}; m.meta.vow = "glass"; m.scr = "vow"; await snap("92_vow"); m.meta.vow = ""; m.scr = "altar"; await snap("93_altar"); m.set_mode("story"); m.md.clear = true; m.md.ends = {"ending": true}; m.md.title = "빨리 배우는 사람"; m.scr = "mode"; await snap("94_story_menu"); m.set_mode("free"); m.scr = "mode"; await snap("95_free_menu")
+	for q in [[13, "rune"], [17, "light"], [6, "armor"]]:
+		st(q[0], [["hollow", V.call(1, 1)]] if q[1] == "armor" else []); var i2 := 0
+		for y in range(-2, 3): for x in range(-3, 4):
+			if (x + y * 2) % 3 != 0 or (x == 0 and y == 0): continue
+			i2 += 1; m.s.objs[m.s.ix(m.s.p.x + x, m.s.p.y + y)] = {"rune": {k="rune", c=i2 % 3}, "light": {k="light", n=10}, "armor": {k="trap", s="spike", seen=true, ph=0}}[q[1]]
+		if q[1] == "armor": m.s.mons[0].st = "hollow"
+		m.s.look(); m.sync(); await snap("96_" + q[1])
+	for sd in range(1, 60): # 낭떠러지가 있는 층
+		m.s = m.Sim.new(); m.s.new_run(sd, m.meta); m.s.depth = 5; m.s.enter_floor(); var hl: Array = range(m.s.W * m.s.W).filter(func(i): return m.s.grid[i] == 7)
+		if hl.size() < 6: continue
+		for i in hl: for d in [1, -1, m.s.W, -m.s.W]: if m.s.grid[i + d] == 1 and m.s.mon_at(m.s.pos(i + d)).is_empty(): m.s.p.x = (i + d) % m.s.W; m.s.p.y = (i + d) / m.s.W
+		m.s.look(); m.s.ev.clear(); m._enter(); break
+	await snap("97_hole"); m.pop = "map"; await snap("98_sense"); m.pop = ""
+	st(6, []); m.s.pend = {k="finish"}; await snap("99_finish"); m.s.pend = {}
 	st(6, []); m.s.ft = 205; await snap("77_hunter")
 	st(4, [["acorn", V.call(1, 0)], ["rat", V.call(2, 0)]]); m.s.wait(); m.play_events(); await snap("52_fuse")
 	st(4, [["slime", V.call(-2, 0)]]); var i := 0
@@ -116,6 +131,18 @@ func run() -> void:
 	if "stouch" in OS.get_cmdline_user_args(): await story_touch(); await ending(); quit(); return
 	if "new" in OS.get_cmdline_user_args(): await news(); quit(); return
 	if "bgs" in OS.get_cmdline_user_args(): await bgs(); quit(); return
+	if "ends" in OS.get_cmdline_user_args():
+		var c = m.cutx; m.set_mode("story")
+		for n0 in ["ending_dark", "ending_true", "free_end"]:
+			c.start(n0, func(): pass); m.scr = "scene"
+			for k in c.l.size():
+				RenderingServer.render_loop_enabled = false
+				while c.t < c.dur() - .62: await process_frame
+				RenderingServer.render_loop_enabled = true
+				for z in 2: await process_frame
+				root.get_texture().get_image().save_png("res://shots/anim_e_%s_%02d.png" % [n0, k])
+				if k < c.l.size() - 1: c.next()
+		quit(); return
 	if "only" in OS.get_cmdline_user_args(): await story(); quit(); return
 	await snap("01_title")
 	m.scr = "altar"; await snap("02_altar"); m.scr = "help"; await snap("03_help")

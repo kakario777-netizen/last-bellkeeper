@@ -66,4 +66,28 @@ for k,(z,f,w) in enumerate((('bridge',21,7),('shields',7,21),('library',21,21),(
 for n,s in dict(i_bow=2,i_steal=1,i_brace=3,i_circle=2,scale=2,doors=1,notes=1,party=1,hurtman=1,hunterman=2,hint=2,r_letter=3,r_lunch=1,r_shoe=1,r_herb=2,r_knife=2,r_diary=2,r_coin=3,i_note=1).items():
     im=clean(op(f'{O}f_{n}_{s}/img.png')); im=im.crop(im.getbbox()); im.save(f'{DST}o_{n}.png'); img['o_'+n]=[im.width,im.height]
 im=clean(op(f'{O}f_notes_2/img.png')); im=im.crop(im.getbbox()); im.save(f'{DST}o_trace.png'); img['o_trace']=[im.width,im.height]
+# 5단계 물건
+def put(n,im): im=im.crop(im.getbbox()); im.save(f'{DST}o_{n}.png'); img['o_'+n]=[im.width,im.height]
+for n,s in dict(r_pipe=3,r_cup=1,r_button=1,r_doll=2,r_glove=2,r_lamp=3,r_seed=2,r_ledger=3,c_stone=1,c_salve=1,c_rope=2,c_oil=1,c_horn=2,c_dice=1,t_anklet=2,t_sand=3,t_mask=1,t_glove=1,t_scarf=1,t_purse=2,t_needle=1,t_herb=2,t_stone=2,captive=2,hawkcamp=2,namewall=3,collapse=3).items(): put(n,clean(op(f'{O}f_{n}_{s}/img.png')))
+h=clean(op(f'{O}f_r_hat_3/img.png')); b=h.getbbox(); px=h.load() # 모자만: 얼굴이 시작되는 줄부터 지운다
+sk=[y for y in range(b[1],b[3]) if sum(1 for x in range(24) if px[x,y][3] and px[x,y][0]>225 and 165<px[x,y][1]<215 and px[x,y][2]>130)>=3]
+cut=(sk[0] if sk else b[1]+(b[3]-b[1])//2); h=h.crop((0,0,24,cut)); b=h.getbbox(); px=h.load()
+for x in range(b[0],b[2]):
+    if px[x,b[3]-1][3]: px[x,b[3]-1]=(16,13,22,255)
+put('r_hat',h)
+R=['.kkkk......kkkk.','krrrrk....krrrrk','kRrrrrkkkkrrrrRk','kRRrrrkrrkrrrRRk','.kRRrrkRRkrrRRk.','..kkkkkRRkkkkk..','....krrkkrrk....','...krrk..krrk...','..kRRk....kRRk..','..kkk......kkk..']
+c=Image.new('RGBA',(16,10))
+for y,l in enumerate(R):
+    for x,ch in enumerate(l):
+        if ch!='.': c.putpixel((x,y),{'k':(16,13,22,255),'r':(222,62,66,255),'R':(160,36,48,255)}[ch])
+put('r_ribbon',c)
+f=clean(op(f'{O}f_coldfire_3/img.png')); px=f.load() # 꺼진 불: 불꽃 색을 재와 연기 색으로
+for y in range(24):
+    for x in range(24):
+        r,g,b,a=px[x,y]
+        if a and r>150 and r>b+60: v=(r+g+b)//5; px[x,y]=(v,v,v+6,255)
+put('coldfire',f)
+k=clean(op(f'{O}f_hollow_2/img.png')); T=Image.new('RGBA',(48,144))
+for r in range(3): T.paste(k,(12,r*48+14))
+T.save(DST+'m_hollow.png'); b=k.getbbox(); chars['m_hollow']=dict(w=48,h=48,foot=b[3]+14,cx=24,top=b[1]+14,a=dict(idle=[0,1]))
 open('px_index.gd','w').write('extends RefCounted\n# tools/pack_field.py + pack_four.py 가 만든다\nconst CHARS := '+json.dumps(chars)+'\nconst IMG := '+json.dumps(img)+'\n'); print(len(chars),len(img))

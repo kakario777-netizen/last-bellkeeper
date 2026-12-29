@@ -6,7 +6,7 @@ const BASE := {} # 배경마다 발 디딜 높이(아래에서부터). 없으면
 const ONCE := {"Z": .62, "V": 9.0, "M": 2.6, "P1": .62} # 한 번만 하는 동작의 길이
 const CPS := 16.0      # 1초에 찍히는 글자
 const HOLD := 1.48     # 다 찍힌 뒤 머무는 시간
-const AUTO := ["intro", "first_death", "ending"] # 저절로 넘어가는 장면. 나머지(옛 동료)는 눌러야 넘어간다
+const AUTO := ["intro", "first_death", "ending", "ending_dark", "ending_true"] # 저절로 넘어가는 장면. 나머지(옛 동료)는 눌러야 넘어간다
 const OUT := 1.0; const HUSH := .5; const IN := 1.1 # 장소가 바뀔 때: 어두워지고, 멈췄다가, 밝아진다
 var m                  # main.gd
 var id := ""; var l := []; var i := 0; var t := 0.0; var after := Callable()

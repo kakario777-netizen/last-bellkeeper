@@ -9,6 +9,7 @@ const SECRET := 3   # 금 간 벽: 부딪히면 부서진다
 const BLOCK := 4    # 책장·통처럼 못 지나가는 물건(시야는 안 막음)
 const UP := 5
 const DOWN := 6
+const HOLE := 7     # 낭떠러지: 걸어서는 못 가고, 밀리면 떨어진다
 const N4 := [Vector2i(0, 1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(1, 0)]
 var g := PackedByteArray()
 var rooms: Array = []   # {r: Rect2i(안쪽), k: 종류, deg: 문 수, doors: []}
@@ -86,7 +87,7 @@ func _attempt(depth: int) -> bool:
 		var i: int = ends[rng.randi() % ends.size()]; ends.erase(i)
 		rooms[i].k = "shop"; g[ix(rooms[i].doors[0])] = SECRET
 	for i in ends: rooms[i].k = "treasure"
-	var kinds := ["grass", "library", "store", "pillar", "camp", "plain", "shrine", "event", "event", "event", "snore", "runner", "flood"]
+	var kinds := ["grass", "library", "store", "pillar", "camp", "plain", "shrine", "event", "event", "event", "snore", "runner", "flood", "echo", "armor"]
 	for a in rooms: if a.k == "": a.k = kinds[rng.randi() % kinds.size()]
 	for a in rooms: _dress(a)
 	return true
