@@ -16,10 +16,10 @@ func _init() -> void:
 		ts.sort(); fs.sort(); cs.sort(); lv.sort()
 		print("%s | 턴 %d/%d/%d | 층 %d/%d/%d | 레벨 %d/%d | 크레딧 %d/%d/%d | %s" % [name, ts[n / 10], ts[n / 2], ts[n * 9 / 10], fs[n / 10], fs[n / 2], fs[n * 9 / 10], lv[n / 2], lv[-1], cs[n / 10], cs[n / 2], cs[n * 9 / 10], ks])
 	quit()
-static func play(s, lim := 12000) -> void:
+static func play(s, lim := 5000) -> void:
 	var guard := 0
 	while not s.dead and not s.won and guard < lim: guard += 1; step(s)
-	if guard >= lim: print("멈춤! seed ", s.seed_, " turn ", s.turn, " pos ", s.pv(), " 층 ", s.depth, " pend ", s.pend)
+	if guard >= lim: print("멈춤! ", s.rec.slice(-2), " w ", s.p.w, " tt ", s.p.tt.keys(), " fl ", s.rnd.flood, " hp ", s.p.hp, "/", s.p.mhp, " near ", s.seen_mons(7).map(func(q): return [q.k, q.st, q.hp, q.x, q.y]), " g ", goal(s), " ", s.p.buff, " seed ", s.seed_, " turn ", s.turn, " pos ", s.pv(), " 층 ", s.depth, " pend ", s.pend)
 static func step(s) -> void:
 	s.ev.clear()
 	if not s.pend.is_empty():
@@ -64,7 +64,7 @@ static func step(s) -> void:
 		if s.p.skill.has("frost") and s.p.mp >= 5 and s.skill("frost"): return
 		s.move(adj); return
 	if s.foe_key() != "" and s.grid[s.ix(s.p.x, s.p.y)] == 6 and near.is_empty(): s.wait(); return
-	if near.is_empty() and s.p.hp < s.p.mhp * .45 and s.ft < 140: s.wait(); return
+	if near.is_empty() and s.p.hp < s.p.mhp * .45 and s.ft < 140 and s.zone_room("flood").is_empty(): s.wait(); return
 	var k := goal(s)
 	if k < 0: s.wait(); return
 	var c: Vector2i = s.pv() + s.DIRS[k]
@@ -77,10 +77,13 @@ static func goal(s) -> int: # 보이는 물건 → 안 가 본 곳 → 계단. �
 static func _goal(s, safe: bool) -> int:
 	var w: int = s.W; var st: int = s.ix(s.p.x, s.p.y)
 	var from := {st: -1}; var q := [st]; var h := 0; var tgt := -1; var fr := -1; var ex := -1
+	var fl := Rect2i()
+	if s.rnd.get("flood", -1) >= 0 and s.turn - s.rnd.flood > 11:
+		for r in s.du.rooms: if r.k == "flood": fl = r.r
 	while h < q.size():
 		var a: int = q[h]; h += 1
 		var o: Dictionary = s.objs.get(a, {})
-		if a != st:
+		if a != st and not fl.has_point(s.pos(a)):
 			if tgt < 0 and s.seen[a] and (o.get("k", "") in ["coin", "potion", "scroll", "event", "shop"] or (o.get("k", "") in ["chest", "shrine"] and not o.get("open", false) and not o.get("done", false))): tgt = a; break
 			if fr < 0 and not s.seen[a]: fr = a
 			if s.grid[a] == 6: ex = a; continue
@@ -103,7 +106,7 @@ static func story(n: int, base := 0) -> void: # 한 사람이 처음부터 끝�
 			var s := Sim.new(); s.new_run((i + base) * 1000 + die, meta); play(s); tt += s.turn
 			if OS.has_environment("DBG"): print(die, " 턴 ", s.turn, " 층 ", s.depth, " ", s.killer, " 동료 ", s.slain, " 만남 ", s.met, " ", s.won)
 			for k in s.slain: if not k in meta.slain: log[k] = log.get(k, []) + [die]
-			for k in s.learn: meta.note[k] = int(meta.note.get(k, 0)) + 1
+			meta.weight = int(s.p.w * .6); for k in s.learn: meta.note[k] = int(meta.note.get(k, 0)) + 1
 			var nk: Array = meta.note.keys(); nk.sort_custom(func(a, b): return meta.note[a] > meta.note[b]); meta.pick = nk.slice(0, 3); fl.append(float(s.turn) / s.depth)
 			meta.slain = s.slain; meta.met = s.met; meta.start = ""
 			if s.won: break

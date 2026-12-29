@@ -72,7 +72,7 @@ func st(dep: int, foes: Array) -> void:
 	print("방 못 찾음")
 func news() -> void: # 새 몬스터·함정·물건
 	m.meta.note = {"rat": 2, "skel": 1, "spike": 1, "acorn": 3, "explore": 1, "edge": 1, "slime": 1}; m.meta.pick = ["rat", "skel"]
-	m.scr = "note"; await snap("70_note"); m.npage = 2; await snap("71_note3"); m.npage = 0
+	m.scr = "note"; await snap("70_note"); m.npage = 3; await snap("71_note3"); m.npage = 0
 	for w in ["free", "story"]:
 		m.set_mode(w); m.s = m.Sim.new(); m.s.new_run(12, {mode=w, note=m.meta.note, pick=m.meta.pick})
 		if w == "story": m.md.merge({intro=true, revived=true}, true)
@@ -83,6 +83,10 @@ func news() -> void: # 새 몬스터·함정·물건
 	st(5, [["wisp", V.call(-2, -1)], ["frog", V.call(0, -2)], ["acorn", V.call(2, -1)], ["snail", V.call(2, 1)]]); m.s.p.tr = "candle"; m.s.p.scr = ["bomb", "smoke", "bread", "map"]; await snap("50_mobs1")
 	st(7, [["shaman", V.call(-2, -1)], ["ghost", V.call(0, -2)], ["knight", V.call(1, 0)], ["mimic", V.call(2, 2)]]); m.s.p.tr = "thorn"; m.s.p.scr = ["bolt", "bomb"]; m.s.p.wep = 6; await snap("51_mobs2")
 	st(6, [["skel", V.call(1, 0)]]); m.s.p.hp = 12; m.s.p.grit = 9.5; m.s.p.skill = {"smash": 1}; m.s.p.scr = ["bomb"]; m.sync(); await snap("74_gutbtn"); m.pop = "gut"; await snap("75_gut"); m.pop = "info"; m.info_tab = 2; m.s.nt = {"rat": 2, "skel": 1}; await snap("76_info3"); m.info_tab = 0; m.pop = ""
+	st(6, [["shadow", V.call(2, 0)], ["runner", V.call(-2, 1)]]); for y in range(-2, 3): for x in range(-3, 1): m.s.haz[m.s.ix(m.s.p.x + x, m.s.p.y + y)] = {k="water", n=99}
+	m.s.p.tt = {"back": true, "chip": true, "grudge": true, "five": true}; m.s.p.scr = ["bomb", "bread", "bolt", "map", "smoke"]; m.s.p.w = 7; await snap("78_water"); m.pop = "info"; m.info_tab = 1; await snap("79_traits"); m.info_tab = 0; m.pop = ""
+	m.s.pend = {k="level", o=["fist", "attic", "grudge"]}; await snap("80_level"); m.s.pend = {k="level", o=["fire", "heart", "payback"]}; await snap("81_level")
+	for e in ["scale", "doors", "notes", "party", "hurtman", "ringroom", "fire"]: m.s.pend = {k="event", s=e, c=0}; await snap("82_" + e)
 	st(6, []); m.s.ft = 205; await snap("77_hunter")
 	st(4, [["acorn", V.call(1, 0)], ["rat", V.call(2, 0)]]); m.s.wait(); m.play_events(); await snap("52_fuse")
 	st(4, [["slime", V.call(-2, 0)]]); var i := 0
@@ -100,7 +104,7 @@ func run() -> void:
 	m = load("res://main.tscn").instantiate(); root.add_child(m)
 	for a in OS.get_cmdline_user_args(): if a.begins_with("skin="): m.SK = a.substr(5)
 	await process_frame
-	m.meta = {note={}, pick=[], cred=9, pas={hp=2, atk=1}, start="", best=512, deep=4, runs=4, story=m.STORY0.duplicate(true)}
+	m.meta = {note={}, pick=[], mix={"gasfire": true, "icepush": true}, weight=0, gift={}, cred=9, pas={hp=2, atk=1}, start="", best=512, deep=4, runs=4, story=m.STORY0.duplicate(true)}
 	m.md = m.meta
 	if "stouch" in OS.get_cmdline_user_args(): await story_touch(); await ending(); quit(); return
 	if "new" in OS.get_cmdline_user_args(): await news(); quit(); return

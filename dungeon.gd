@@ -86,7 +86,7 @@ func _attempt(depth: int) -> bool:
 		var i: int = ends[rng.randi() % ends.size()]; ends.erase(i)
 		rooms[i].k = "shop"; g[ix(rooms[i].doors[0])] = SECRET
 	for i in ends: rooms[i].k = "treasure"
-	var kinds := ["grass", "library", "store", "pillar", "camp", "plain", "shrine", "event", "event", "plain"]
+	var kinds := ["grass", "library", "store", "pillar", "camp", "plain", "shrine", "event", "event", "event", "snore", "runner", "flood"]
 	for a in rooms: if a.k == "": a.k = kinds[rng.randi() % kinds.size()]
 	for a in rooms: _dress(a)
 	return true

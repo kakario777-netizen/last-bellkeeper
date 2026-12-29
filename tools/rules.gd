@@ -17,6 +17,10 @@ func room(foes: Array, dep := 6) -> Variant: # 텅 빈 넓은 방
 			for f in foes: var m: Dictionary = s._mon(f[0], c + f[1], true); m.st = "hunt"; m.met = true; m.aw = true
 			s.look(); s.ev.clear(); return s
 	return null
+func prep(foes: Array) -> Variant:
+	var q0 = room(foes); q0.p.lv = 5; q0.p.mp = 30; q0.p.mmp = 30
+	for m in q0.mons: m.hp = 400; m.mhp = 400
+	return q0
 func ev(s, t: String) -> bool: return s.ev.any(func(e): return e.t == t)
 func _init() -> void:
 	var s
@@ -64,6 +68,21 @@ func _init() -> void:
 	s = room([]); s.ft = s.hunt_at() - 1; s.wait(); ok("추격자", s.mons.size() == 1 and s.mname(s.mons[0]).begins_with("추격자")); s.p.hp = 1; s._harm(9, s.mname(s.mons[0])); ok("추격자 줄", s.learn == ["hunter"])
 	s = room([]); for i in s.du.rooms.size(): if s.du.rooms[i].k != "shop" and not s.du.rooms[i].r.has_point(s.pv()): s.been[i] = true
 	s.wait(); ok("다 살피면 상자", s.objs.values().any(func(o): return o.k == "chest") and "explore" in s.learn)
+	# 특성·섞기·새 방
+	s = prep([["skel", Vector2i(1, 0)]]); s.p.skill = {"smash": 1}; s.p.dir = 3; s.objs[s.ix(s.p.x + 2, s.p.y)] = {k="ice"}; s.skill("smash"); ok("섞기 얼음", "icepush" in s.found)
+	s = prep([["skel", Vector2i(1, 0)]]); s.p.skill = {"smash": 1}; s.p.dir = 3; s.objs[s.ix(s.p.x + 2, s.p.y)] = {k="trap", s="spike", seen=true}; s.skill("smash"); ok("섞기 가시", "spikepush" in s.found)
+	s = prep([["skel", Vector2i(2, 0)]]); s.haz[s.ix(s.p.x + 2, s.p.y)] = {k="water", n=99}; s.p.scr = ["bolt"]; s.scroll(0); s.p.skill = {"frost": 1}; s.haz[s.ix(s.mons[0].x, s.mons[0].y)] = {k="water", n=99}; s.skill("frost"); ok("섞기 물", "waterbolt" in s.found and "waterfrost" in s.found)
+	s = prep([["rat", Vector2i(2, 0)], ["rat", Vector2i(2, 1)]]); s.p.hp = 90; s.p.scr = ["bread", "smoke"]; s.scroll(0); s.scroll(0); ok("섞기 빵·연막", "breadrat" in s.found and "smoke" in s.found)
+	s = prep([["mimic", Vector2i(2, 0)]]); s.mons[0].hp = 20; s.p.scr = ["bomb"]; s.scroll(0); ok("섞기 덥석", "bombmimic" in s.found and s.mons.is_empty())
+	s = prep([["acorn", Vector2i(3, 0)]]); s.p.skill = {"fire": 1}; s.p.dir = 3; s.skill("fire"); ok("섞기 도토리", "fireacorn" in s.found and s.mons.is_empty())
+	s = prep([]); s._spread("gas", 2, 7); s.p.x += 3; s.haz[s.ix(s.p.x - 1, s.p.y)] = {k="fire", n=3}; s.wait(); ok("섞기 독안개", "gasfire" in s.found and not s.haz.values().any(func(z): return z.k == "gas"))
+	s = prep([]); s.objs[s.ix(s.p.x + 2, s.p.y)] = {k="trap", s="web", seen=true}; s.haz[s.ix(s.p.x + 3, s.p.y)] = {k="fire", n=3}; s.wait(); ok("섞기 거미줄", "webfire" in s.found)
+	s = prep([["runner", Vector2i(1, 0)]]); for i in 12: s.wait()
+	ok("달아나는 상자가 사라짐", s.mons.is_empty())
+	s = prep([]); s._trait("heart"); s.p.hp = 5; s._harm(50, "생쥐"); ok("두 번째 심장", not s.dead and s.p.hp > 5); s._harm(999, "생쥐"); ok("심장은 한 번뿐", s.dead)
+	for g0 in ["item", "map"]: s = S.new(); s.new_run(5, {gift={k=g0, depth=1, who="rat"}}); ok("다음의 나 " + g0, s.gift.is_empty() and s.ev.any(func(e): return e.t == "say" and "지난번" in e.s))
+	for k in D.TRAIT: for sd in 3: # 특성 하나씩 넣고 돌려 본다
+		s = S.new(); s.new_run(70 + sd, {pas={hp=5, atk=2}, weight=12}); s._trait(k); for i in 80: Bot.step(s)
 	for k in D.NOTE: for lv in [1, 2]: # 모든 줄을 넣고 오류 없이 돌아가나
 		s = S.new(); s.new_run(77, {note={k: lv}, pick=[k], pas={hp=5, atk=2}}); for i in 60: Bot.step(s)
 		if s.nt != {k: lv}: ok("수첩 줄 " + k, false)
