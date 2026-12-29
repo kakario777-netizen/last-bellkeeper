@@ -15787,6 +15787,1984 @@
     "initial_pose": "standing still",
     "seed": 17
    }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "fl_bridge_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, dark slate blue stone and old wooden planks (#34435c, #2b384e, #465876), no black outlines, the surface fills the whole tile. 1). plain large square floor slabs seen from directly above 2). the same floor with one thin crack 3). the same floor with a small puddle of water in one corner 4). the same floor with three tiny pebbles 5). the same floor slightly worn and lighter 6). round iron drain grate set in the floor 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "wl_bridge_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, cold dark blue rough rock blocks (#44587a, #35466a, #5c7296), lighter top row, darker bottom row, all tiles match each other seamlessly. 1). plain wall 2). wall with a few cracks 3). wall with long icicles and a frayed rope hanging from the top 4). wall with a blue hanging lamp with a pale blue flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the wall 6). open doorway in the wall, pitch dark inside 7). wall with a small barred window 8). wall with a torn dark blue cloth banner",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "fl_bridge_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, dark slate blue stone and old wooden planks (#34435c, #2b384e, #465876), no black outlines, the surface fills the whole tile. 1). plain large square floor slabs seen from directly above 2). the same floor with one thin crack 3). the same floor with a small puddle of water in one corner 4). the same floor with three tiny pebbles 5). the same floor slightly worn and lighter 6). round iron drain grate set in the floor 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "wl_bridge_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, cold dark blue rough rock blocks (#44587a, #35466a, #5c7296), lighter top row, darker bottom row, all tiles match each other seamlessly. 1). plain wall 2). wall with a few cracks 3). wall with long icicles and a frayed rope hanging from the top 4). wall with a blue hanging lamp with a pale blue flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the wall 6). open doorway in the wall, pitch dark inside 7). wall with a small barred window 8). wall with a torn dark blue cloth banner",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "fl_shields_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, worn brown-grey iron plates and stone slabs with rivets (#575049, #48423d, #686058), no black outlines, the surface fills the whole tile. 1). plain large square floor slabs seen from directly above 2). the same floor with one thin crack 3). the same floor with a small rust stain in one corner 4). the same floor with three tiny pebbles 5). the same floor slightly worn and lighter 6). round iron drain grate set in the floor 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "wl_shields_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, heavy grey-brown stone blocks with rusty iron bands (#7a6c5e, #64584c, #96867a), lighter top row, darker bottom row, all tiles match each other seamlessly. 1). plain wall 2). wall with a few cracks 3). wall with rusty chains hanging from the top 4). wall with a small iron torch bracket and a bright orange flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the wall 6). open doorway in the wall, pitch dark inside 7). wall with a small barred window 8). wall with a round dented iron shield hanging in the middle",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "fl_shields_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, worn brown-grey iron plates and stone slabs with rivets (#575049, #48423d, #686058), no black outlines, the surface fills the whole tile. 1). plain large square floor slabs seen from directly above 2). the same floor with one thin crack 3). the same floor with a small rust stain in one corner 4). the same floor with three tiny pebbles 5). the same floor slightly worn and lighter 6). round iron drain grate set in the floor 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "wl_shields_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, heavy grey-brown stone blocks with rusty iron bands (#7a6c5e, #64584c, #96867a), lighter top row, darker bottom row, all tiles match each other seamlessly. 1). plain wall 2). wall with a few cracks 3). wall with rusty chains hanging from the top 4). wall with a small iron torch bracket and a bright orange flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the wall 6). open doorway in the wall, pitch dark inside 7). wall with a small barred window 8). wall with a round dented iron shield hanging in the middle",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "fl_library_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, dark wine-red wooden parquet (#573642, #482c38, #69434f), no black outlines, the surface fills the whole tile. 1). plain large square floor slabs seen from directly above 2). the same floor with one thin crack 3). the same floor with a small faint violet rune in one corner 4). the same floor with three tiny pebbles 5). the same floor slightly worn and lighter 6). round iron drain grate set in the floor 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "wl_library_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, dark violet wood panels filled with rows of old books in dull red, green and gold (#5c3f6b, #4a3158, #76558a), lighter top row, darker bottom row, all tiles match each other seamlessly. 1). plain wall 2). wall with a few cracks 3). wall with thick spider webs hanging from the top 4). wall with a candle holder with a violet flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the wall 6). open doorway in the wall, pitch dark inside 7). wall with a small barred window 8). wall with a dark red cloth banner with a gold edge",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "fl_library_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, dark wine-red wooden parquet (#573642, #482c38, #69434f), no black outlines, the surface fills the whole tile. 1). plain large square floor slabs seen from directly above 2). the same floor with one thin crack 3). the same floor with a small faint violet rune in one corner 4). the same floor with three tiny pebbles 5). the same floor slightly worn and lighter 6). round iron drain grate set in the floor 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "wl_library_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, dark violet wood panels filled with rows of old books in dull red, green and gold (#5c3f6b, #4a3158, #76558a), lighter top row, darker bottom row, all tiles match each other seamlessly. 1). plain wall 2). wall with a few cracks 3). wall with thick spider webs hanging from the top 4). wall with a candle holder with a violet flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the wall 6). open doorway in the wall, pitch dark inside 7). wall with a small barred window 8). wall with a dark red cloth banner with a gold edge",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "fl_dawn_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, pale warm sandy stone (#6e685c, #5e594f, #807a6c), no black outlines, the surface fills the whole tile. 1). plain large square floor slabs seen from directly above 2). the same floor with one thin crack 3). the same floor with a small patch of grass with one tiny white flower in one corner 4). the same floor with three tiny pebbles 5). the same floor slightly worn and lighter 6). round iron drain grate set in the floor 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "wl_dawn_7",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, light beige old stone bricks (#968a78, #7e7364, #b2a690), lighter top row, darker bottom row, all tiles match each other seamlessly. 1). plain wall 2). wall with a few cracks 3). wall with green ivy with small leaves hanging from the top 4). wall with a small iron torch bracket and a bright yellow flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the wall 6). open doorway in the wall, pitch dark inside 7). wall with a small barred window 8). wall with a faded golden cloth banner",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "fl_dawn_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, soft low contrast so characters stand out, pale warm sandy stone (#6e685c, #5e594f, #807a6c), no black outlines, the surface fills the whole tile. 1). plain large square floor slabs seen from directly above 2). the same floor with one thin crack 3). the same floor with a small patch of grass with one tiny white flower in one corner 4). the same floor with three tiny pebbles 5). the same floor slightly worn and lighter 6). round iron drain grate set in the floor 7). dark square hole in the floor with stone steps going down 8). stone steps going up, seen from above",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "CA_구역타일",
+   "name": "wl_dawn_21",
+   "kind": "tiles",
+   "path": "/create-tiles-pro",
+   "est": 25,
+   "body": {
+    "description": "Cute Japanese RPG dungeon pixel art, 24x24 tiles, few flat colors, each tile is a flat straight-on front view of a dungeon wall that fills the whole tile, light beige old stone bricks (#968a78, #7e7364, #b2a690), lighter top row, darker bottom row, all tiles match each other seamlessly. 1). plain wall 2). wall with a few cracks 3). wall with green ivy with small leaves hanging from the top 4). wall with a small iron torch bracket and a bright yellow flame in the middle 5). closed wooden plank door with iron bands and a round handle set in the wall 6). open doorway in the wall, pitch dark inside 7). wall with a small barred window 8). wall with a faded golden cloth banner",
+    "tile_type": "square_topdown",
+    "tile_size": 24,
+    "tile_view": "top-down",
+    "tile_depth_ratio": 0.0,
+    "outline_mode": "segmentation",
+    "seed": 21
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_packrat_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. chubby grey mouse standing on two legs, carrying a huge bulging brown cloth sack on its back tied with a rope, big pink ears, one front tooth. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_packrat_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_packrat_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. chubby grey mouse standing on two legs, carrying a huge bulging brown cloth sack on its back tied with a rope, big pink ears, one front tooth. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_packrat_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_packrat_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. chubby grey mouse standing on two legs, carrying a huge bulging brown cloth sack on its back tied with a rope, big pink ears, one front tooth. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_packrat_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_lampthief_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small round black shadow imp with two big round yellow eyes, thin arms hugging a glowing little lantern in front of its belly, tiny pointed ears. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_lampthief_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_lampthief_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small round black shadow imp with two big round yellow eyes, thin arms hugging a glowing little lantern in front of its belly, tiny pointed ears. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_lampthief_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_lampthief_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small round black shadow imp with two big round yellow eyes, thin arms hugging a glowing little lantern in front of its belly, tiny pointed ears. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_lampthief_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_mask_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. floating white theater mask with a wide frozen smile and two black eye holes, a short ragged dark purple cloak hanging below the mask, no legs, no arms. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_mask_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_mask_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. floating white theater mask with a wide frozen smile and two black eye holes, a short ragged dark purple cloak hanging below the mask, no legs, no arms. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_mask_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_mask_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. floating white theater mask with a wide frozen smile and two black eye holes, a short ragged dark purple cloak hanging below the mask, no legs, no arms. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_mask_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_chain_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small creature made of a coiled rusty iron chain, round chain-ball body with one big yellow eye in the middle, one loose chain end with an iron hook held up beside it. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_chain_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_chain_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small creature made of a coiled rusty iron chain, round chain-ball body with one big yellow eye in the middle, one loose chain end with an iron hook held up beside it. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_chain_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_chain_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small creature made of a coiled rusty iron chain, round chain-ball body with one big yellow eye in the middle, one loose chain end with an iron hook held up beside it. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_chain_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_bookworm_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. fat pale green caterpillar wearing tiny round glasses, crawling out of an old open red book, two short feelers. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_bookworm_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_bookworm_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. fat pale green caterpillar wearing tiny round glasses, crawling out of an old open red book, two short feelers. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_bookworm_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_bookworm_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. fat pale green caterpillar wearing tiny round glasses, crawling out of an old open red book, two short feelers. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_bookworm_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_moth_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small fluffy cream moth hovering in the air, wide soft wings with pale orange eye spots, feathery feelers, round dark eyes, no legs visible. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_moth_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_moth_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small fluffy cream moth hovering in the air, wide soft wings with pale orange eye spots, feathery feelers, round dark eyes, no legs visible. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_moth_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_moth_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. small fluffy cream moth hovering in the air, wide soft wings with pale orange eye spots, feathery feelers, round dark eyes, no legs visible. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_moth_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 32,
+     "height": 32
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_goblinking_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. big fat round dokkaebi goblin with blue-grey skin and one short horn, big belly, short brown cloth, carrying a mountain of tied bundles, pots and boxes on his back, grumpy face with two small tusks. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_goblinking_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_goblinking_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. big fat round dokkaebi goblin with blue-grey skin and one short horn, big belly, short brown cloth, carrying a mountain of tied bundles, pots and boxes on his back, grumpy face with two small tusks. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_goblinking_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_goblinking_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. big fat round dokkaebi goblin with blue-grey skin and one short horn, big belly, short brown cloth, carrying a mountain of tied bundles, pots and boxes on his back, grumpy face with two small tusks. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_goblinking_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_facestone_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. tall mossy dark grey stone statue standing upright, smooth head with absolutely no face, no eyes, no mouth, both stone hands folded in front, thin cracks glowing faint violet. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_facestone_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_facestone_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. tall mossy dark grey stone statue standing upright, smooth head with absolutely no face, no eyes, no mouth, both stone hands folded in front, thin cracks glowing faint violet. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_facestone_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_facestone_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. tall mossy dark grey stone statue standing upright, smooth head with absolutely no face, no eyes, no mouth, both stone hands folded in front, thin cracks glowing faint violet. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_facestone_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_threeshade_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. three small hooded porter shadows standing tightly side by side as one group, dark blue-violet see-through bodies, each with two pale round eyes and a small bundle on the back. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_threeshade_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_threeshade_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. three small hooded porter shadows standing tightly side by side as one group, dark blue-violet see-through bodies, each with two pale round eyes and a small bundle on the back. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_threeshade_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_threeshade_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. three small hooded porter shadows standing tightly side by side as one group, dark blue-violet see-through bodies, each with two pale round eyes and a small bundle on the back. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_threeshade_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_whisper_1",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. tall hooded dark figure in a long flowing black-violet robe, hood completely black inside with two violet glowing eyes, both long pale hands open in front, a violet ring-shaped light behind the head. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_whisper_1",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 173
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_whisper_2",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. tall hooded dark figure in a long flowing black-violet robe, hood completely black inside with two violet glowing eyes, both long pale hands open in front, a violet ring-shaped light behind the head. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_whisper_2",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 346
+   }
+  },
+  {
+   "batch": "CB_새괴물",
+   "name": "p_whisper_3",
+   "kind": "char",
+   "path": "/create-character-v3",
+   "est": 4,
+   "body": {
+    "description": "cute Japanese and Korean indie game style pixel art monster, tiny low-resolution sprite, simple rounded readable silhouette, big simple dark eyes, bold 1px near-black outline, few flat colors with one shadow tone, colors that stand out on a dark dungeon floor, a little mischievous, not scary, no gore, no dithering, no background, no shadow. tall hooded dark figure in a long flowing black-violet robe, hood completely black inside with two violet glowing eyes, both long pale hands open in front, a violet ring-shaped light behind the head. Standing still facing the viewer. Exactly one creature, centered.",
+    "name": "p_whisper_3",
+    "view": "low top-down",
+    "image_size": {
+     "width": 48,
+     "height": 48
+    },
+    "template_id": "mannequin",
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "seed": 519
+   }
+  },
+  {
+   "batch": "CC_장비주인공",
+   "name": "s_hero_a0w1",
+   "kind": "state",
+   "path": "/create-character-state",
+   "est": 10,
+   "body": {
+    "edit_description": "He holds one short iron sword in his right hand, blade pointing down beside his leg. Keep the same face, chestnut hair, teal scarf, body size, pose and pixel style.",
+    "state_name": "hero_a0w1",
+    "no_background": true,
+    "use_color_palette_from_reference": false
+   },
+   "char": "hero_n44"
+  },
+  {
+   "batch": "CC_장비주인공",
+   "name": "s_hero_a1w0",
+   "kind": "state",
+   "path": "/create-character-state",
+   "est": 10,
+   "body": {
+    "edit_description": "He now wears a sturdy brown leather armor vest with two shiny steel shoulder guards over the shirt. The hands are empty. Keep the same face, chestnut hair, teal scarf, body size, pose and pixel style.",
+    "state_name": "hero_a1w0",
+    "no_background": true,
+    "use_color_palette_from_reference": false
+   },
+   "char": "hero_n44"
+  },
+  {
+   "batch": "CC_장비주인공",
+   "name": "s_hero_a1w1",
+   "kind": "state",
+   "path": "/create-character-state",
+   "est": 10,
+   "body": {
+    "edit_description": "He now wears a sturdy brown leather armor vest with two shiny steel shoulder guards over the shirt, and holds one short iron sword in his right hand, blade pointing down beside his leg. Keep the same face, chestnut hair, teal scarf, body size, pose and pixel style.",
+    "state_name": "hero_a1w1",
+    "no_background": true,
+    "use_color_palette_from_reference": false
+   },
+   "char": "hero_n44"
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_bow_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small wooden bow with one arrow ready",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_bow_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small wooden bow with one arrow ready",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_bow_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small wooden bow with one arrow ready",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_steal_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: open hand grabbing a gold coin, short dark navy sleeve",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_steal_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: open hand grabbing a gold coin, short dark navy sleeve",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_steal_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: open hand grabbing a gold coin, short dark navy sleeve",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_brace_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: round iron shield seen from the front with two small white impact lines",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_brace_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: round iron shield seen from the front with two small white impact lines",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_brace_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: round iron shield seen from the front with two small white impact lines",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_circle_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: glowing blue magic circle with a star inside",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_circle_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: glowing blue magic circle with a star inside",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_circle_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: glowing blue magic circle with a star inside",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_scale_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: old brass balance scale with two hanging plates",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_scale_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: old brass balance scale with two hanging plates",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_scale_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: old brass balance scale with two hanging plates",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_doors_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: two narrow wooden doors side by side in one stone frame",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_doors_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: two narrow wooden doors side by side in one stone frame",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_doors_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: two narrow wooden doors side by side in one stone frame",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_notes_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: three yellowed paper notes pinned one over the other with a red pin",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_notes_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: three yellowed paper notes pinned one over the other with a red pin",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_notes_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: three yellowed paper notes pinned one over the other with a red pin",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_party_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small round wooden table with three foaming beer mugs",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_party_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small round wooden table with three foaming beer mugs",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_party_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small round wooden table with three foaming beer mugs",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_hurtman_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: wounded young adventurer sitting on the floor leaning on a backpack, bandage around the head",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_hurtman_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: wounded young adventurer sitting on the floor leaning on a backpack, bandage around the head",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_hurtman_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: wounded young adventurer sitting on the floor leaning on a backpack, bandage around the head",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_hunterman_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: bounty hunter man in a long brown coat and a wide hat, arms crossed, crossbow on his back",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_hunterman_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: bounty hunter man in a long brown coat and a wide hat, arms crossed, crossbow on his back",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_hunterman_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: bounty hunter man in a long brown coat and a wide hat, arms crossed, crossbow on his back",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_trace_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small torn page with a charcoal drawing, held down by a pebble",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_trace_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small torn page with a charcoal drawing, held down by a pebble",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_trace_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small torn page with a charcoal drawing, held down by a pebble",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_hint_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: torn red cloth band with a black hawk mark lying on the ground",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_hint_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: torn red cloth band with a black hawk mark lying on the ground",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_hint_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: torn red cloth band with a black hawk mark lying on the ground",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_letter_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: closed old envelope with a brown wax seal",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_letter_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: closed old envelope with a brown wax seal",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_letter_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: closed old envelope with a brown wax seal",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_lunch_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small wooden lunch box wrapped in a checkered blue cloth",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_lunch_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small wooden lunch box wrapped in a checkered blue cloth",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_lunch_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small wooden lunch box wrapped in a checkered blue cloth",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_shoe_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: one single worn brown leather shoe",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_shoe_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: one single worn brown leather shoe",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_shoe_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: one single worn brown leather shoe",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_herb_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: bundle of dried green herbs tied with a string",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_herb_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: bundle of dried green herbs tied with a string",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_herb_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: bundle of dried green herbs tied with a string",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_knife_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: broken knife with a short snapped blade and a wooden handle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_knife_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: broken knife with a short snapped blade and a wooden handle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_knife_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: broken knife with a short snapped blade and a wooden handle",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_diary_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small old blue diary book with a strap",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_diary_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small old blue diary book with a strap",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_diary_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small old blue diary book with a strap",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_coin_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: copper coin with a square hole on a red string loop",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_coin_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: copper coin with a square hole on a red string loop",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_r_coin_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: copper coin with a square hole on a red string loop",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_note_1",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small open brown leather notebook with a pencil",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 47
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_note_2",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small open brown leather notebook with a pencil",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 94
+   }
+  },
+  {
+   "batch": "CD_새물건",
+   "name": "f_i_note_3",
+   "kind": "img",
+   "path": "/create-image-pixen",
+   "est": 1,
+   "body": {
+    "description": "tiny game object icon, cute Japanese indie game style pixel art, flat straight-on front view, no side faces, solid 1px black outline, few flat colors, simple bold shape filling the canvas, no background, no text: small open brown leather notebook with a pencil",
+    "image_size": {
+     "width": 24,
+     "height": 24
+    },
+    "outline": "single color black outline",
+    "detail": "low detail",
+    "no_background": true,
+    "seed": 141
+   }
   }
  ]
 }
