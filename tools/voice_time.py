@@ -34,7 +34,7 @@ P=lambda s:[i for i,ch in enumerate(s) if ch not in ' .,!?\'"()']
 out={}; exact=0
 for k,s in T.items():
     if not os.path.exists(f'voice/{k}.ogg'): continue
-    y=V.load(f'voice/{k}.ogg'); L=len(y)/SR; idx=P(s); tag=lines.get(k,''); t=[None]*len(s)
+    dry=f'tools/ring_dry/{k}.ogg'; rg=os.path.exists(dry); y=V.load(dry if rg else f'voice/{k}.ogg'); L=len(y)/SR; idx=P(s); tag=lines.get(k,''); t=[None]*len(s)
     src=f'/home/claude/vraw2/{k}.mp3' if os.path.exists(f'/home/claude/vraw2/{k}.mp3') else raw.get(tag,'')
     if idx and tag in W and os.path.exists(src):
         m=mapper(V.load(src)); ws=[w for w in W[tag] if w.get('type')=='word']; seq=[]; dep=0
@@ -56,6 +56,6 @@ for k,s in T.items():
     for i in range(len(s)):
         if t[i] is None: t[i]=last+(.03 if idx else L/len(s)*.7)
         t[i]=last=max(last,min(float(t[i]),L))
-    out[k]=t
+    out[k]=[v+.35 for v in t] if rg else t # 반지 목소리는 앞에 울림이 .35초 붙는다(voice_ring.py)
 open('voice_time.gd','w').write('extends RefCounted\n# tools/voice_time.py 가 만든다. 글자마다 소리가 나는 시각(1/100초)\nconst T := {\n'+',\n'.join(f'"{k}": {[round(v*100) for v in t]}' for k,t in out.items())+'\n}\n')
 print(len(out),'줄, 단어 시각 있음',exact,'| 목소리 없는 줄',[k for k in T if k not in out])

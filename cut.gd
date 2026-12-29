@@ -28,6 +28,7 @@ func shown() -> int: # 지금까지 나온 글자 수
 var vl := 0.0 # 지금 줄의 목소리 길이. voice/<장면>_<세 자리 번호>.mp3(.ogg)가 있으면 저절로 읽는다
 func say() -> void:
 	vl = m.snd.speak("" if i >= l.size() else "%s_%03d" % [id, i]); tm = VT.get("%s_%03d" % [id, i], []); all = false
+	if vl > 2.5 and i < l.size() and l[i][0] == "v": vl -= 1.0; m.snd.ring = true # 반지의 말은 울림이 남은 채 다음 줄로 이어진다
 func cue() -> Dictionary: return l[i][2] if l[i].size() > 2 else {}
 func next() -> void:
 	if i >= 0 and i + 1 < l.size() and cues.size() and not (l[i + 1].size() > 2 and l[i + 1][2].has("bg")): for q in cues: _do(q[1]) # 빨리 넘겨도 자리는 맞춘다

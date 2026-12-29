@@ -27,9 +27,13 @@ func voice(kind: String, die := false, boss := false) -> void:
 	var g: String = ("d_" if die else "v_") + VOICE.get(kind, kind)
 	if boss: play("d_boss" if die else "v_boss")
 	if N.has(g): play(g, 0.0, .8 if boss else 1.0)
-var mouth: AudioStreamPlayer; var duck := 1.0 # 말하는 동안 배경 소리와 음악을 살짝 낮춘다
+var mouth: AudioStreamPlayer; var ring := false; var duck := 1.0 # 말하는 동안 배경 소리와 음악을 살짝 낮춘다
 func speak(n: String) -> float: # 대사 읽기. 돌려주는 값은 길이(초)
-	if mouth: mouth.stop()
+	if mouth: # 다음 줄로 넘어가도 남은 울림은 뚝 끊지 않고 스르르
+		var old := mouth; mouth = null
+		if old.playing: var tw := old.create_tween(); tw.tween_property(old, "volume_db", -45.0, .9 if ring else .06); tw.tween_callback(old.queue_free)
+		else: old.queue_free()
+	ring = false
 	if n == "" or not on.sfx: return 0.0
 	for e in [".ogg", ".mp3"]:
 		var f: String = "res://voice/" + n + e
