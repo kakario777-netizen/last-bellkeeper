@@ -17,12 +17,12 @@ def sh(x,s): return np.pad(x,(int(s*SR),0))
 def ring(x):
     n=len(x)+int((LEAD+TAIL)*SR); d=fit(sh(x,LEAD),n); rms=lambda y:np.sqrt((y**2).mean()); sub=fit(sh(low(x,-5),LEAD+.018),n); out=[]
     for c in (0,1):
-        dry=bp(d,90,6500)*.82+fit(sh(d,(.011,.017)[c]),n)*.30+sub*.42
+        dry=bp(d,90,6500)*.82+fit(sh(d,(.011,.017)[c]),n)*.30+sub*.36
         src=bp(d+sub*.7,150,4200); wet=fftconvolve(src,ir(2.4,11+c))[:n]; wet=fit(sh(wet,.035),n)*rms(d)/rms(wet)
         ec=np.zeros(n)
-        for k in (1,2,3,4): ec+=fit(sh(bp(d,220,2600/k**.5),(.31,.37)[c]*k),n)*.34**k*1.25
+        for k in (1,2,3,4): ec+=fit(sh(bp(d,220,2600/k**.5),(.31,.37)[c]*k),n)*.34**k*.80
         rv=fftconvolve(d[::-1],ir(1.1,31+c))[:n][::-1]; rv=bp(rv,200,2600)*rms(d)/rms(rv) # 말보다 먼저 스며드는 울림
-        y=dry+wet*.62+ec+rv*.34; k=int(.7*SR); y[-k:]*=np.linspace(1,0,k)**1.5; k=int(.08*SR); y[:k]*=np.linspace(0,1,k); out.append(y)
+        y=dry+wet*.42+ec+rv*.24; k=int(.7*SR); y[-k:]*=np.linspace(1,0,k)**1.5; k=int(.08*SR); y[:k]*=np.linspace(0,1,k); out.append(y)
     return np.stack(out,1)
 if __name__=='__main__':
     os.makedirs(D,exist_ok=True); only=sys.argv[1:]
