@@ -3,7 +3,7 @@ extends Node
 const N := preload("res://sfx_index.gd").N
 const JIT := {"step": .10, "grass": .08, "swing": .08, "punch": .07, "blade": .07, "hurt": .06, "coin": .05, "tap": .04} # 칠 때마다 조금씩 다른 높이
 const GAP := {"boom": .5, "bolt": .3, "soft": .09, "alert": .25, "good": .3, "bad": .3, "equip": .3} # 한꺼번에 여럿이 나도 한 번만
-const VOICE := {"thief": "man", "archer": "woman", "guard": "man", "mage": "man", "leader": "man"}
+const VOICE := {"packrat": "rat", "lampthief": "wisp", "mask": "ghost", "chain": "knight", "bookworm": "snail", "moth": "bat", "shadow": "ghost", "runner": "mimic", "goblinking": "mimic", "facestone": "snail", "threeshade": "ghost", "whisper": "ghost", "thief": "man", "archer": "woman", "guard": "man", "mage": "man", "leader": "man"}
 const FALL := {"stab": "slash", "mug": "block", "collapse": "thud", "v_woman": "v_man", "d_woman": "d_man"} # 새 소리가 아직 없으면 대신 내는 것
 var on := {sfx=true, bgm=true}
 var st := {}; var pool := []; var k := 0; var lastv := {}; var at := {}; var clock := 0.0

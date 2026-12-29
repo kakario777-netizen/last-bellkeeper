@@ -52,6 +52,7 @@ func _ready() -> void:
 		var f: FontFile = load(FN[k][0]); fnt[k] = f
 		f.antialiasing = TextServer.FONT_ANTIALIASING_NONE; f.hinting = TextServer.HINTING_NONE; f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
 	tx["dungeon"] = load("res://art/px/dungeon.png")
+	for k in ZONE.size(): tx["zone%d" % k] = load("res://art/px/zone%d.png" % k) if k and ResourceLoader.exists("res://art/px/zone%d.png" % k) else tx.dungeon
 	for n in ["objs"]: tx[n] = load("res://art/%s.png" % n)
 	for n in PX.CHARS: tx["c_" + n] = load("res://art/px/%s.png" % n)
 	for n in PX.IMG: tx["p_" + n] = load("res://art/px/%s.png" % n)
@@ -128,7 +129,7 @@ func load_run() -> void:
 	if s.restore(f.get_var()): _enter()
 	else: kill_run()
 func _enter() -> void:
-	scr = "play"; pop = ""; held = -1; want = []; tl = []; tend = 0; fxs = []; flo = []; logs = []; sync()
+	zlast = -1; scr = "play"; pop = ""; held = -1; want = []; tl = []; tend = 0; fxs = []; flo = []; logs = []; sync()
 	save_run()
 func finish() -> void:
 	var c: int = s.credit() + (20 if s.won else 0)
@@ -631,7 +632,7 @@ func d_cell(x: int, y: int, p: Vector2) -> void:
 				var j: int = i + e[0]
 				if j < 0 or j >= W * W or not s.seen[j]: continue
 				var front: bool = e[0] == W and g[j] in [0, 3] and j + W < W * W and not g[j + W] in [0, 3]
-				if not g[j] in [0, 3] or front: cv.draw_rect(Rect2(p + e[1].position, e[1].size), Color("6f6786"))
+				if not g[j] in [0, 3] or front: cv.draw_rect(Rect2(p + e[1].position, e[1].size), ZONE[s.zone_no()][1])
 			if t == 3: obj("crack", p)
 		return
 	var fk := rnd % 2
@@ -647,7 +648,7 @@ func d_cell(x: int, y: int, p: Vector2) -> void:
 		if g[i - 1] in [0, 3] and g[i + 1] in [0, 3]: tile(8 if shut else 11, 1, p)
 		else: cv.draw_texture_rect(tx["p_o_door_side" if shut else "p_o_door_side_open"], Rect2(p, Vector2(16, 16)), false)
 	elif g[i - W] in [0, 3]: cv.draw_rect(Rect2(p, Vector2(16, 2)), Color(0, 0, 0, .28)) # 벽 그림자
-func tile(k: int, row: int, p: Vector2) -> void: cv.draw_texture_rect_region(tx.dungeon, Rect2(p, Vector2(16, 16)), Rect2(k * 24, row * 24, 24, 24))
+func tile(k: int, row: int, p: Vector2) -> void: cv.draw_texture_rect_region(tx["zone%d" % s.zone_no()], Rect2(p, Vector2(16, 16)), Rect2(k * 24, row * 24, 24, 24))
 func d_obj(o: Dictionary, p: Vector2) -> void:
 	match o.k:
 		"trap":
@@ -695,6 +696,9 @@ func d_act(a: Dictionary, off: Vector2) -> void:
 	if a.k == "hero" and s.p.buff.has("bind"): # 발을 감은 거미줄
 		for k in 3: cv.draw_line(p + Vector2(1, 9 + k * 3), p + Vector2(15, 11 + k * 2 - k % 2 * 3), Color(.92, .92, .96, .8), 1)
 		cv.draw_line(p + Vector2(5, 7), p + Vector2(3, 15), Color(.92, .92, .96, .6), 1); cv.draw_line(p + Vector2(11, 7), p + Vector2(13, 15), Color(.92, .92, .96, .6), 1)
+# 다섯 구역: 이름, 벽 위 테두리 색
+const ZONE := [["버려진 창고", Color("6f6786")], ["끊어진 다리", Color("4f6788")], ["방패의 방", Color("7d6e60")], ["붉은 서고", Color("6d4a78")], ["새벽 계단", Color("9a8d78")]]
+var zt := 0.0; var zlast := -1 # 구역 이름을 띄운 때
 static func mk(k) -> String: return {"shadow": "hero_a0w0", "runner": "m_mimic"}.get(k, "m_" + str(k)) # 그림을 함께 쓰는 괴물
 func hero_look() -> String: # 갑옷·무기에 맞는 모습, 아직 없으면 가까운 것
 	var ar := 1 if s.p.arm > 0 else 0; var we := 1 if s.p.wep > 0 else 0
@@ -809,6 +813,8 @@ func d_hud() -> void:
 	for k in 2:
 		var r := Rect2(mr.position.x - 36 - k * 36, 6, 33, 33); nine("slot", r); hits.append([r, "pop", ["menu", "info"][k]]); gly(["menu", "bag"][k], r.get_center(), INK)
 	d_log(); d_gutbtn()
+	if s.zone_no() != zlast: zlast = s.zone_no(); zt = clock
+	if clock - zt < 3.0: var za := clampf(minf((clock - zt) * 2, 3.0 - (clock - zt)), 0, 1); txt(cx, 74, ZONE[zlast][0], Color(1, .93, .78, za), 1, 12, 2)
 	# 왼손: 이동판
 	var o := Vector2(UL + 8, UV.y - 118); cv.draw_texture(tx[SK + "_pad"], o)
 	for d in [[1, 36, 0], [2, 0, 36], [3, 72, 36], [0, 36, 72]]:
@@ -1152,7 +1158,7 @@ func d_dead() -> void:
 		txt(q.position.x + 44, q.position.y + 9, ("수첩에 새 줄을 적었다" if n[1] == 1 else "수첩의 줄에 밑줄을 그었다") + (" (%d줄)" % last.notes.size() if last.notes.size() > 1 else ""), W.dim, 0, 9)
 		txt(q.position.x + 44, q.position.y + 23, u[0], W.hi, 0, 12); if n[1] > 1: rc(q.position.x + 44, q.position.y + 36, tw(u[0], 12), 1, RED)
 		txt(q.position.x + 44, q.position.y + 41, u[n[1]], W.ink, 0, 9)
-	else: ic(NI, q.position + Vector2(24, 30), 1, Color(.5, .48, .5)); txt(q.position.x + 44, q.position.y + 25, "이미 아는 까닭이었다.", W.dim)
+	else: ic(NI, q.position + Vector2(24, 30), 1, Color(.5, .48, .5)); txt(q.position.x + 44, q.position.y + 25, "이번에는 새로 적을 것이 없었다.", W.dim)
 	# 오른쪽: 결과와 단추
 	var x := cx + 20; var w := 236.0; r = Rect2(x, y, w, 62); nine("win", r)
 	for i in 4: # 두 칸씩

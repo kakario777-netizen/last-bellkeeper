@@ -129,6 +129,16 @@ const MON := {
 	"shaman": {n="꼬마 주술사", hp=14, atk=4, def=0, xp=16, tr="heal"},
 	"ghost": {n="이불 유령", hp=14, atk=5, def=0, xp=14, tr="phase"},
 	"knight": {n="깡통 기사", hp=23, atk=7, def=2, xp=20, tr="guard"},
+	"packrat": {n="짐 진 쥐", hp=16, atk=4, def=0, xp=14, tr="loot"},
+	"lampthief": {n="등불 도둑", hp=13, atk=5, def=0, xp=13, tr="douse"},
+	"mask": {n="웃는 가면", hp=19, atk=6, def=0, xp=18, tr="copy"},
+	"chain": {n="매달린 사슬", hp=20, atk=6, def=2, xp=17, tr="chain"},
+	"bookworm": {n="책벌레", hp=17, atk=5, def=0, xp=17, tr="book"},
+	"moth": {n="새벽 나방", hp=14, atk=5, def=0, xp=15, tr="flit"},
+	"goblinking": {n="짐 도깨비", hp=35, atk=6, def=1, xp=80, tr="king"},
+	"facestone": {n="얼굴 없는 석상", hp=46, atk=7, def=2, xp=110, tr="face"},
+	"threeshade": {n="앞선 세 사람", hp=44, atk=7, def=0, xp=140, tr="three"},
+	"whisper": {n="약한 자여", hp=56, atk=7, def=1, xp=200, tr="whisper"},
 	"runner": {n="달아나는 상자", hp=30, atk=3, def=0, xp=14, tr="run"},
 	"shadow": {n="원망의 그림자", hp=26, atk=7, def=1, xp=30, tr=""},
 	"mimic": {n="덥석 상자", hp=22, atk=7, def=1, xp=22, tr=""},
@@ -141,7 +151,11 @@ const MON := {
 }
 # 이름, 나오는 층(처음, 끝), 흔한 정도
 const POOL := [["slime", 1, 6, 4], ["rat", 1, 8, 4], ["bat", 2, 12, 3], ["wisp", 2, 99, 2], ["shroom", 3, 99, 3], ["frog", 3, 99, 3], ["acorn", 3, 99, 2],
-	["skel", 4, 99, 3], ["snail", 4, 99, 2], ["shaman", 5, 99, 2], ["ghost", 5, 99, 3], ["knight", 7, 99, 3]]
+	["skel", 4, 99, 3], ["snail", 4, 99, 2], ["shaman", 5, 99, 2], ["ghost", 5, 99, 3], ["knight", 7, 99, 3],
+	["packrat", 2, 6, 3], ["lampthief", 4, 99, 2], ["chain", 5, 99, 3], ["mask", 7, 99, 2], ["bookworm", 9, 99, 3], ["moth", 11, 99, 3]]
+const BOSS := ["goblinking", "facestone", "threeshade", "whisper"] # 일반 모드 5층마다
+# 보통 괴물에 가끔 붙는 버릇: [이름, 생명력, 공격, 경험]
+const HABIT := {"hungry": ["굶주린", .8, 1.25, 1.2], "tough": ["끈질긴", 1.4, 1.0, 1.4], "full": ["배부른", 1.1, .9, 1.0], "sleepy": ["졸린", 1.0, 1.0, 1.0], "scared": ["겁먹은", .9, 1.0, 1.0], "twin": ["쌍둥이", .7, .85, .8], "grudge": ["원망하는", 1.0, 1.0, 1.3], "famous": ["소문난", 1.3, 1.1, 2.0]}
 # 이름, 공격, 특성, 설명
 const WEP := [["맨손",0,"",""],["녹슨 단검",2,"sneak","잠든 적에게 두 배로 아프다"],["낡은 검",4,"",""],["벌목 도끼",6,"sweep","옆에 붙은 다른 적도 함께 벤다"],["쇠망치",8,"stun","가끔 적을 기절시킨다"],["축복받은 검",11,"crit","치명타가 자주 터진다"],["은빛 창",13,"reach","한 칸 뒤의 적까지 꿰뚫는다"],["용비늘 검",16,"burn","벤 자리가 불타오른다"]]
 const ARM := [["맨몸",0],["가죽옷",1],["사슬 갑옷",3],["판금 갑옷",5],["수정 갑옷",7]]
