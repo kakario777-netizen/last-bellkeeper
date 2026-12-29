@@ -81,6 +81,19 @@ func _init() -> void:
 	ok("달아나는 상자가 사라짐", s.mons.is_empty())
 	s = prep([]); s._trait("heart"); s.p.hp = 5; s._harm(50, "생쥐"); ok("두 번째 심장", not s.dead and s.p.hp > 5); s._harm(999, "생쥐"); ok("심장은 한 번뿐", s.dead)
 	for g0 in ["item", "map"]: s = S.new(); s.new_run(5, {gift={k=g0, depth=1, who="rat"}}); ok("다음의 나 " + g0, s.gift.is_empty() and s.ev.any(func(e): return e.t == "say" and "지난번" in e.s))
+	# 새 괴물·우두머리·버릇
+	s = prep([["packrat", Vector2i(1, 0)]]); s.p.coin = 40; for i in 3: s.wait()
+	ok("짐 진 쥐: 훔침", s.p.coin < 40); var pk = s.mons[0] if s.mons.size() else null; hp = s.p.coin; if pk != null: pk.hp = 1; s._hurt(pk, 99, false)
+	ok("짐 진 쥐: 되찾음", s.p.coin > hp)
+	s = prep([["bookworm", Vector2i(1, 0)]]); s.p.scr = ["bomb"]; for i in 3: s.wait()
+	ok("책벌레: 먹음", s.p.scr.is_empty()); s._hurt(s.mons[0], 999, false); ok("책벌레: 뱉음", s.p.scr == ["bomb"])
+	s = prep([["chain", Vector2i(3, 0)]]); for i in 3: s.wait()
+	ok("사슬: 당김", ev(s, "pull"))
+	s = prep([["moth", Vector2i(1, 0)]]); s.wait(); s.wait(); ok("나방: 때리고 물러남", s.p.hp < 200)
+	for bk in D.BOSS:
+		s = prep([[bk, Vector2i(2, 0)]]); s.mons[0].boss = true; for i in 30: s.wait(); s.p.hp = maxi(s.p.hp, 90)
+		ok("우두머리 " + bk, s.p.hp < 200); s._hurt(s.mons.filter(func(m): return m.k == bk)[0], 9999, false); ok("  쓰러짐", s.bosses == 1)
+	for h in D.HABIT: s = prep([["skel", Vector2i(2, 0)]]); s._habit(s.mons[0], h); ok("버릇 " + s.mname(s.mons[0]), s.why_key(s.mname(s.mons[0])) == "skel"); for i in 8: Bot.step(s)
 	# 유품·흔적·동료의 기술
 	for k in D.SCROLL: if D.SCROLL[k].has("relic"): s = prep([]); s.p.scr = [k]; s.p.w = 5; s.objs[s.ix(s.p.x, s.p.y)] = {k="event", s="fire"}; s.pend = {k="event", s="fire", c=s.ix(s.p.x, s.p.y)}; var cn: bool = s.can(2); s.choose(2); ok("유품 " + k, cn and s.gave.has(k) and s.p.w < 5 and not k in s.p.scr and s.pend.get("k", "") in ["read", "level", "trinket"])
 	s = prep([]); for i in 5: s.pend = {}; s.objs[s.ix(s.p.x, s.p.y)] = {k="trace", s="tae"}; s._step()

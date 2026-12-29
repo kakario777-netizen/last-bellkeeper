@@ -712,7 +712,7 @@ func _step() -> void:
 		"hint":
 			objs.erase(c); var n: int = hint.get(o.s, 0); if n >= 3: return
 			hint[o.s] = n + 1; snd("page")
-			_read("붉은 매의 흔적 %d/3" % (n + 1), {"thief": "coin", "archer": "w_6", "guard": "i_def", "mage": "scroll", "leader": "idol"}[o.s], D.HINT[o.s][n] + ("  " + D.HINT[o.s][3] + "." if n == 2 else ""))
+			_read("붉은 매의 흔적 %d/3" % (n + 1), {"thief": "coin", "archer": "i_bow", "guard": "i_brace", "mage": "scroll", "leader": "idol"}[o.s], D.HINT[o.s][n] + ("  " + D.HINT[o.s][3] + "." if n == 2 else ""))
 		"potion": p.pot += 1; objs.erase(c); ev.append({t="pick", k="potion", s="물약"}); say("물약을 주웠다.", "g")
 		"chest":
 			if o.get("open", false): return

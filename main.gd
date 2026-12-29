@@ -7,7 +7,7 @@ const PX := preload("res://px_index.gd")
 const T16 := 16
 const PS := 2.0 / 3.0   # 새 그림 24점 = 한 칸(16)
 const INK := Color("e8e0cc"); const DIM := Color("8c8494"); const GOLD := Color("e6b450"); const RED := Color("e4574a"); const GRN := Color("8fc26a"); const BLU := Color("6fa0e0")
-const NI := "scroll" # 수첩 그림
+const NI := "i_note" # 수첩 그림
 const COL := {"w": INK, "y": GOLD, "r": RED, "g": GRN}
 var fnt := {}
 var tx := {}
@@ -648,7 +648,7 @@ func d_cell(x: int, y: int, p: Vector2) -> void:
 		if g[i - 1] in [0, 3] and g[i + 1] in [0, 3]: tile(8 if shut else 11, 1, p)
 		else: cv.draw_texture_rect(tx["p_o_door_side" if shut else "p_o_door_side_open"], Rect2(p, Vector2(16, 16)), false)
 	elif g[i - W] in [0, 3]: cv.draw_rect(Rect2(p, Vector2(16, 2)), Color(0, 0, 0, .28)) # 벽 그림자
-func tile(k: int, row: int, p: Vector2) -> void: cv.draw_texture_rect_region(tx["zone%d" % s.zone_no()], Rect2(p, Vector2(16, 16)), Rect2(k * 24, row * 24, 24, 24))
+func tile(k: int, row: int, p: Vector2) -> void: cv.draw_texture_rect_region(tx["zone%d" % (s.zone_no() if s != null and scr == "play" else 0)], Rect2(p, Vector2(16, 16)), Rect2(k * 24, row * 24, 24, 24))
 func d_obj(o: Dictionary, p: Vector2) -> void:
 	match o.k:
 		"trap":
@@ -669,7 +669,7 @@ func d_obj(o: Dictionary, p: Vector2) -> void:
 			if o.s == "fire": lamps.append(Vector3((p.x - woff.x) / 16 + .5, (p.y - woff.y) / 16 + .5, 4.2))
 			wobj(D.EVENT[o.s].get("pic", o.s) if o.s != "fire" else "fire%d" % (int(clock * 5) % 2), p)
 		"relic": wobj(D.SCROLL[o.s].i, p + Vector2(0, roundf(sin(clock * 3)))); if fmod(clock, 1.6) < .5: px(p + Vector2(12, 1), 2, Color("bfe6ff"))
-		"trace", "hint": wobj("scroll" if o.k == "trace" else "bones", p); if fmod(clock, 1.4) < .7: px(p + Vector2(7, -3), 2, Color("7fe0d0") if o.k == "trace" else Color("ff8a70"))
+		"trace", "hint": wobj(o.k, p); if fmod(clock, 1.4) < .7: px(p + Vector2(7, -3), 2, Color("7fe0d0") if o.k == "trace" else Color("ff8a70"))
 		"coin", "potion": wobj(o.k, p + Vector2(0, roundf(sin(clock * 4))))
 		_: wobj(o.k, p)
 func d_act(a: Dictionary, off: Vector2) -> void:
@@ -691,7 +691,7 @@ func d_act(a: Dictionary, off: Vector2) -> void:
 		if st < .09: mod = Color(5, 5, 5)
 	p = p.round()
 	cv.draw_rect(Rect2(p + Vector2(3, 14), Vector2(10, 2)), Color(0, 0, 0, .4))
-	if a.get("boss", false) and mod == Color.WHITE: mod = Color(1.25, .8, .8)
+	if a.get("boss", false) and mod == Color.WHITE and not a.k in D.BOSS: mod = Color(1.25, .8, .8)
 	d_px(a, p, el, mod)
 	if a.k == "hero" and s.p.buff.has("bind"): # 발을 감은 거미줄
 		for k in 3: cv.draw_line(p + Vector2(1, 9 + k * 3), p + Vector2(15, 11 + k * 2 - k % 2 * 3), Color(.92, .92, .96, .8), 1)
@@ -814,7 +814,7 @@ func d_hud() -> void:
 		var r := Rect2(mr.position.x - 36 - k * 36, 6, 33, 33); nine("slot", r); hits.append([r, "pop", ["menu", "info"][k]]); gly(["menu", "bag"][k], r.get_center(), INK)
 	d_log(); d_gutbtn()
 	if s.zone_no() != zlast: zlast = s.zone_no(); zt = clock
-	if clock - zt < 3.0: var za := clampf(minf((clock - zt) * 2, 3.0 - (clock - zt)), 0, 1); txt(cx, 74, ZONE[zlast][0], Color(1, .93, .78, za), 1, 12, 2)
+	if clock - zt < 3.0: var za := clampf(minf((clock - zt) * 2, 3.0 - (clock - zt)), 0, 1); txt(cx, 48, ZONE[zlast][0], Color(1, .9, .7, za), 1, 14)
 	# 왼손: 이동판
 	var o := Vector2(UL + 8, UV.y - 118); cv.draw_texture(tx[SK + "_pad"], o)
 	for d in [[1, 36, 0], [2, 0, 36], [3, 72, 36], [0, 36, 72]]:

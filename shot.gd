@@ -90,6 +90,10 @@ func news() -> void: # 새 몬스터·함정·물건
 	for e in ["scale", "doors", "notes", "party", "hurtman", "ringroom", "fire"]: m.s.pend = {k="event", s=e, c=0}; await snap("82_" + e)
 	st(6, [["skel", V.call(2, 0)]]); m.s.p.skill = {"fire": 1, "frost": 1, "smash": 1, "steal": 1, "shot": 1, "brace": 1, "circle": 1}; m.s.p.scr = ["r_bell", "bomb"]; m.s.objs[m.s.ix(m.s.p.x - 2, m.s.p.y)] = {k="relic", s="r_shoe"}; m.s.objs[m.s.ix(m.s.p.x - 2, m.s.p.y + 1)] = {k="trace", s="tae"}; m.s.objs[m.s.ix(m.s.p.x - 1, m.s.p.y + 1)] = {k="hint", s="thief"}; m.s.skill("circle"); m.s.ev.clear(); m.sync(); await snap("86_skills")
 	m.s.pend = {k="spoil", s="archer"}; await snap("87_spoil"); m.s.pend = {}; m.s.objs[m.s.ix(m.s.p.x, m.s.p.y)] = {k="trace", s="do"}; m.s.trace = {"do": 4}; m.s._step(); m.s.ev.clear(); await snap("88_trace"); m.s.pend = {}; m.s._effect(["relic", 1]); m.s.ev.clear(); await snap("89_story"); m.s.pend = {k="level", o=["shield", "hp", "blood"]}; await snap("90_name"); m.s.pend = {}
+	var zi := 0
+	for q in [[5, "bridge", "chain", "lampthief", "goblinking"], [9, "shields", "mask", "packrat", "facestone"], [13, "library", "bookworm", "mask", "threeshade"], [17, "dawn", "moth", "chain", "whisper"]]:
+		st(q[0], [[q[2], V.call(-2, -1)], [q[3], V.call(2, 0)], [q[4], V.call(0, -2)]])
+		m.s.p.wep = [0, 2, 0, 2][zi]; m.s.p.arm = [0, 0, 1, 1][zi]; m.s.mons[2].boss = true; m.sync(); zi += 1; await snap("91_zone_" + q[1])
 	st(6, []); m.s.ft = 205; await snap("77_hunter")
 	st(4, [["acorn", V.call(1, 0)], ["rat", V.call(2, 0)]]); m.s.wait(); m.play_events(); await snap("52_fuse")
 	st(4, [["slime", V.call(-2, 0)]]); var i := 0
