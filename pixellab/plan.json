@@ -17765,6 +17765,1631 @@
     "no_background": true,
     "seed": 141
    }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_packrat_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/packrat_south.png"
+    },
+    "description": "scurries in place on two short legs, the big sack bounces. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chubby grey mouse with big pink ears carrying a huge brown sack on its back",
+    "initial_pose": "standing on two legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_packrat_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/packrat_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. scurries in place on two short legs, the big sack bounces. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chubby grey mouse with big pink ears carrying a huge brown sack on its back, seen from behind, back view, face not visible",
+    "initial_pose": "standing on two legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_packrat_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/packrat_west.png"
+    },
+    "description": "scurries in place on two short legs, the big sack bounces. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chubby grey mouse with big pink ears carrying a huge brown sack on its back",
+    "initial_pose": "standing on two legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_packrat_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/packrat_south.png"
+    },
+    "description": "leans back, then lunges forward and snatches with both paws, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a chubby grey mouse with big pink ears carrying a huge brown sack on its back",
+    "initial_pose": "standing on two legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_packrat_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/packrat_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. leans back, then lunges forward and snatches with both paws, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a chubby grey mouse with big pink ears carrying a huge brown sack on its back, seen from behind, back view, face not visible",
+    "initial_pose": "standing on two legs",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/packrat_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_packrat_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/packrat_west.png"
+    },
+    "description": "leans back, then lunges forward and snatches with both paws, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a chubby grey mouse with big pink ears carrying a huge brown sack on its back",
+    "initial_pose": "standing on two legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_lampthief_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/lampthief_south.png"
+    },
+    "description": "tiptoes in place with sneaky little steps, the lantern swings. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small round black shadow imp with big yellow eyes holding a tiny lantern",
+    "initial_pose": "standing still hugging a lantern",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_lampthief_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/lampthief_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. tiptoes in place with sneaky little steps, the lantern swings. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small round black shadow imp with big yellow eyes holding a tiny lantern, seen from behind, back view, face not visible",
+    "initial_pose": "standing still hugging a lantern",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_lampthief_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/lampthief_west.png"
+    },
+    "description": "tiptoes in place with sneaky little steps, the lantern swings. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small round black shadow imp with big yellow eyes holding a tiny lantern",
+    "initial_pose": "standing still hugging a lantern",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_lampthief_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/lampthief_south.png"
+    },
+    "description": "crouches, then jumps forward and swipes with one arm while hugging the lantern, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small round black shadow imp with big yellow eyes holding a tiny lantern",
+    "initial_pose": "standing still hugging a lantern",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_lampthief_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/lampthief_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. crouches, then jumps forward and swipes with one arm while hugging the lantern, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small round black shadow imp with big yellow eyes holding a tiny lantern, seen from behind, back view, face not visible",
+    "initial_pose": "standing still hugging a lantern",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/lampthief_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_lampthief_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/lampthief_west.png"
+    },
+    "description": "crouches, then jumps forward and swipes with one arm while hugging the lantern, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a small round black shadow imp with big yellow eyes holding a tiny lantern",
+    "initial_pose": "standing still hugging a lantern",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_mask_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mask_south.png"
+    },
+    "description": "floats in place, the ragged cloak hem ripples, the mask tilts left and right. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a white smiling theater mask in a ragged purple hooded cloak",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_mask_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mask_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. floats in place, the ragged cloak hem ripples, the mask tilts left and right. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a white smiling theater mask in a ragged purple hooded cloak, seen from behind, back view, face not visible",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_mask_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mask_west.png"
+    },
+    "description": "floats in place, the ragged cloak hem ripples, the mask tilts left and right. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a white smiling theater mask in a ragged purple hooded cloak",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_mask_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mask_south.png"
+    },
+    "description": "tilts the mask back, then thrusts it forward in a headbutt, cloak flaring, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a white smiling theater mask in a ragged purple hooded cloak",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_mask_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mask_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. tilts the mask back, then thrusts it forward in a headbutt, cloak flaring, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a white smiling theater mask in a ragged purple hooded cloak, seen from behind, back view, face not visible",
+    "initial_pose": "floating in the air",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/mask_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_mask_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/mask_west.png"
+    },
+    "description": "tilts the mask back, then thrusts it forward in a headbutt, cloak flaring, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a white smiling theater mask in a ragged purple hooded cloak",
+    "initial_pose": "floating in the air",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_chain_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/chain_south.png"
+    },
+    "description": "waddles in place on short legs, the chain arms swing. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a round iron ball creature with one big yellow eye and two rusty chain arms with hooks",
+    "initial_pose": "standing on two short chain legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_chain_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/chain_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. waddles in place on short legs, the chain arms swing. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a round iron ball creature with one big yellow eye and two rusty chain arms with hooks, seen from behind, back view, face not visible",
+    "initial_pose": "standing on two short chain legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_chain_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/chain_west.png"
+    },
+    "description": "waddles in place on short legs, the chain arms swing. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round iron ball creature with one big yellow eye and two rusty chain arms with hooks",
+    "initial_pose": "standing on two short chain legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_chain_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/chain_south.png"
+    },
+    "description": "swings one chain arm back, then whips the hook forward, then pulls it back to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a round iron ball creature with one big yellow eye and two rusty chain arms with hooks",
+    "initial_pose": "standing on two short chain legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_chain_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/chain_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. swings one chain arm back, then whips the hook forward, then pulls it back to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a round iron ball creature with one big yellow eye and two rusty chain arms with hooks, seen from behind, back view, face not visible",
+    "initial_pose": "standing on two short chain legs",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/chain_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_chain_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/chain_west.png"
+    },
+    "description": "swings one chain arm back, then whips the hook forward, then pulls it back to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a round iron ball creature with one big yellow eye and two rusty chain arms with hooks",
+    "initial_pose": "standing on two short chain legs",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_bookworm_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bookworm_south.png"
+    },
+    "description": "wiggles in place, the body stretches and shrinks, feelers sway. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a fat pale green caterpillar with round glasses in an open red book",
+    "initial_pose": "sitting inside the open book",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_bookworm_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bookworm_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. wiggles in place, the body stretches and shrinks, feelers sway. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a fat pale green caterpillar with round glasses in an open red book, seen from behind, back view, face not visible",
+    "initial_pose": "sitting inside the open book",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_bookworm_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bookworm_west.png"
+    },
+    "description": "wiggles in place, the body stretches and shrinks, feelers sway. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a fat pale green caterpillar with round glasses in an open red book",
+    "initial_pose": "sitting inside the open book",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_bookworm_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bookworm_south.png"
+    },
+    "description": "leans back, then bites forward with an open mouth while the book claps, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a fat pale green caterpillar with round glasses in an open red book",
+    "initial_pose": "sitting inside the open book",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_bookworm_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bookworm_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. leans back, then bites forward with an open mouth while the book claps, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a fat pale green caterpillar with round glasses in an open red book, seen from behind, back view, face not visible",
+    "initial_pose": "sitting inside the open book",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/bookworm_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_bookworm_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/bookworm_west.png"
+    },
+    "description": "leans back, then bites forward with an open mouth while the book claps, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a fat pale green caterpillar with round glasses in an open red book",
+    "initial_pose": "sitting inside the open book",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_moth_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/moth_south.png"
+    },
+    "description": "flaps its wide wings up and down while hovering in place. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small fluffy cream moth with orange wing spots",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_moth_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/moth_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. flaps its wide wings up and down while hovering in place. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small fluffy cream moth with orange wing spots, seen from behind, back view, face not visible",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_moth_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/moth_south.png"
+    },
+    "description": "raises both wings, then dives forward, then returns to hovering. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a small fluffy cream moth with orange wing spots",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_moth_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/moth_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. raises both wings, then dives forward, then returns to hovering. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a small fluffy cream moth with orange wing spots, seen from behind, back view, face not visible",
+    "initial_pose": "hovering in the air with wings spread",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/moth_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_goblinking_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/goblinking_south.png"
+    },
+    "description": "stomps in place with heavy steps, the pile of bundles wobbles. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a big fat blue-grey horned goblin carrying a mountain of bundles on his back",
+    "initial_pose": "standing still with arms hanging",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_goblinking_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/goblinking_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. stomps in place with heavy steps, the pile of bundles wobbles. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a big fat blue-grey horned goblin carrying a mountain of bundles on his back, seen from behind, back view, face not visible",
+    "initial_pose": "standing still with arms hanging",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_goblinking_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/goblinking_west.png"
+    },
+    "description": "stomps in place with heavy steps, the pile of bundles wobbles. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a big fat blue-grey horned goblin carrying a mountain of bundles on his back",
+    "initial_pose": "standing still with arms hanging",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_goblinking_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/goblinking_south.png"
+    },
+    "description": "raises both big fists above his head, then slams them down in front, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a big fat blue-grey horned goblin carrying a mountain of bundles on his back",
+    "initial_pose": "standing still with arms hanging",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_goblinking_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/goblinking_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. raises both big fists above his head, then slams them down in front, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a big fat blue-grey horned goblin carrying a mountain of bundles on his back, seen from behind, back view, face not visible",
+    "initial_pose": "standing still with arms hanging",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/goblinking_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_goblinking_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/goblinking_west.png"
+    },
+    "description": "raises both big fists above his head, then slams them down in front, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a big fat blue-grey horned goblin carrying a mountain of bundles on his back",
+    "initial_pose": "standing still with arms hanging",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_facestone_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/facestone_south.png"
+    },
+    "description": "shuffles in place with slow heavy stone steps. The head stays completely blank and smooth, no eyes, no mouth. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a massive mossy stone statue with a completely smooth blank head without any face",
+    "initial_pose": "standing still with stone hands folded",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_facestone_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/facestone_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. shuffles in place with slow heavy stone steps. The head stays completely blank and smooth, no eyes, no mouth. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a massive mossy stone statue with a completely smooth blank head without any face, seen from behind, back view, face not visible",
+    "initial_pose": "standing still with stone hands folded",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_facestone_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/facestone_west.png"
+    },
+    "description": "shuffles in place with slow heavy stone steps. The head stays completely blank and smooth, no eyes, no mouth. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a massive mossy stone statue with a completely smooth blank head without any face",
+    "initial_pose": "standing still with stone hands folded",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_facestone_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/facestone_south.png"
+    },
+    "description": "lifts one huge stone fist, then slams it forward, then returns to the starting pose. The head stays completely blank and smooth, no eyes, no mouth. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a massive mossy stone statue with a completely smooth blank head without any face",
+    "initial_pose": "standing still with stone hands folded",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_facestone_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/facestone_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. lifts one huge stone fist, then slams it forward, then returns to the starting pose. The head stays completely blank and smooth, no eyes, no mouth. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a massive mossy stone statue with a completely smooth blank head without any face, seen from behind, back view, face not visible",
+    "initial_pose": "standing still with stone hands folded",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/facestone_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_facestone_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/facestone_west.png"
+    },
+    "description": "lifts one huge stone fist, then slams it forward, then returns to the starting pose. The head stays completely blank and smooth, no eyes, no mouth. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a massive mossy stone statue with a completely smooth blank head without any face",
+    "initial_pose": "standing still with stone hands folded",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_whisper_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/whisper_south.png"
+    },
+    "description": "floats in place, the long robe sways, the light ring pulses. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a tall black-violet hooded robe figure with glowing violet eyes and a violet light ring behind the head",
+    "initial_pose": "floating with both pale hands open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_whisper_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/whisper_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. floats in place, the long robe sways, the light ring pulses. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a tall black-violet hooded robe figure with glowing violet eyes and a violet light ring behind the head, seen from behind, back view, face not visible",
+    "initial_pose": "floating with both pale hands open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_whisper_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/whisper_west.png"
+    },
+    "description": "floats in place, the long robe sways, the light ring pulses. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a tall black-violet hooded robe figure with glowing violet eyes and a violet light ring behind the head",
+    "initial_pose": "floating with both pale hands open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_whisper_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/whisper_south.png"
+    },
+    "description": "raises both pale hands high, then pushes both open palms forward, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a tall black-violet hooded robe figure with glowing violet eyes and a violet light ring behind the head",
+    "initial_pose": "floating with both pale hands open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_whisper_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/whisper_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. raises both pale hands high, then pushes both open palms forward, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a tall black-violet hooded robe figure with glowing violet eyes and a violet light ring behind the head, seen from behind, back view, face not visible",
+    "initial_pose": "floating with both pale hands open",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/whisper_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_whisper_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/whisper_west.png"
+    },
+    "description": "raises both pale hands high, then pushes both open palms forward, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a tall black-violet hooded robe figure with glowing violet eyes and a violet light ring behind the head",
+    "initial_pose": "floating with both pale hands open",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a0w1_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a0w1_south.png"
+    },
+    "description": "walking in place with small quick steps, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a0w1_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a0w1_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. walking in place with small quick steps, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, holding a short iron sword, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a0w1_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a0w1_west.png"
+    },
+    "description": "walking in place with small quick steps, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a0w1_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a0w1_south.png"
+    },
+    "description": "raises the short sword, then slashes it down forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a0w1_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a0w1_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. raises the short sword, then slashes it down forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, holding a short iron sword, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/hero_a0w1_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a0w1_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a0w1_west.png"
+    },
+    "description": "raises the short sword, then slashes it down forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a0w1_cast_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a0w1_south.png"
+    },
+    "description": "casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a0w1_cast_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a0w1_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, holding a short iron sword, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/hero_a0w1_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a0w1_cast_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a0w1_west.png"
+    },
+    "description": "casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w0_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w0_south.png"
+    },
+    "description": "walking in place with small quick steps, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w0_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w0_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. walking in place with small quick steps, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, seen from behind, back view, face not visible",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w0_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w0_west.png"
+    },
+    "description": "walking in place with small quick steps, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w0_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w0_south.png"
+    },
+    "description": "throws one quick straight punch forward: pulls the fist back, punches forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w0_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w0_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. throws one quick straight punch forward: pulls the fist back, punches forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, seen from behind, back view, face not visible",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/hero_a1w0_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w0_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w0_west.png"
+    },
+    "description": "throws one quick straight punch forward: pulls the fist back, punches forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w0_cast_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w0_south.png"
+    },
+    "description": "casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w0_cast_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w0_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, seen from behind, back view, face not visible",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/hero_a1w0_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w0_cast_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w0_west.png"
+    },
+    "description": "casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards",
+    "initial_pose": "standing still with empty hands at his sides",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w1_walk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w1_south.png"
+    },
+    "description": "walking in place with small quick steps, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w1_walk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w1_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. walking in place with small quick steps, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, holding a short iron sword, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w1_walk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w1_west.png"
+    },
+    "description": "walking in place with small quick steps, arms swinging a little, body bobbing one pixel. Seamless loop. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w1_atk_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w1_south.png"
+    },
+    "description": "raises the short sword, then slashes it down forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w1_atk_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w1_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. raises the short sword, then slashes it down forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, holding a short iron sword, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/hero_a1w1_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w1_atk_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w1_west.png"
+    },
+    "description": "raises the short sword, then slashes it down forward with a short lunge, holds, then returns to the starting pose. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w1_cast_south",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w1_south.png"
+    },
+    "description": "casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "south",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w1_cast_north",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w1_north.png"
+    },
+    "description": "Seen strictly from behind during the whole motion, the face is never shown. casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "north",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, holding a short iron sword, seen from behind, back view, face not visible",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7,
+    "last_frame": {
+     "file": "pixellab/start/hero_a1w1_north.png"
+    }
+   }
+  },
+  {
+   "batch": "CE_새동작",
+   "name": "c_hero_a1w1_cast_west",
+   "kind": "clip",
+   "path": "/animate-pixminimax",
+   "est": 1,
+   "body": {
+    "first_frame": {
+     "file": "pixellab/start/hero_a1w1_west.png"
+    },
+    "description": "casts a spell: raises both hands above his head, then thrusts both open palms forward, holds, then returns to the starting pose. No magic effects drawn. The character stays in the same spot at the center, same size, same colors, crisp pixel art.",
+    "frame_count": 8,
+    "no_background": true,
+    "direction": "west",
+    "view": "low top-down",
+    "subject_description": "a cute chibi pixel art young man with chestnut hair, teal scarf, orange backpack, brown leather armor with steel shoulder guards, holding a short iron sword",
+    "initial_pose": "standing still holding a short sword low",
+    "seed": 7
+   }
   }
  ]
 }
